@@ -937,8 +937,8 @@ Phase 1 page metadata. SEO titles are limited to 60 characters and meta descript
 | Pillar 12 | Knowledge & Scientific Communication \| Udasina Foundation | Explore plans for scientific publications, educational programmes, interdisciplinary dialogue and accessible knowledge dissemination. |
 | Pillar 13 | Conscious & Ethical AI \| Udasina Foundation | Explore proposed research into ethical AI, scientific data integration, research informatics and human-centred technological innovation. |
 | ANANTA | ANANTA — Research & Scientific Learning \| Udasina Foundation | ANANTA is Udasina Foundation's planned research and scientific-learning initiative. Preview the planned topics; no episodes or dates are announced yet. |
-| Get Involved | Get Involved & Collaborate \| Udasina Foundation | Explore prospective research collaboration, institutional partnerships, academic opportunities, CSR engagement and volunteering. |
-| Contact | Contact Udasina Foundation | Contact Udasina Foundation for research enquiries, institutional collaboration, education, funding and societal participation. |
+| Get Involved | Get Involved & Collaborate \| Udasina Foundation | Explore ways to contribute to Udasina Foundation's proposed research framework: partnerships, volunteering, mentorship and internships. |
+| Contact | Contact Udasina Foundation | Enquiries to Udasina Foundation are not open yet. See the current status and explore the proposed interdisciplinary research framework. |
 
 # INTERNAL EDITORIAL NOTES
 
