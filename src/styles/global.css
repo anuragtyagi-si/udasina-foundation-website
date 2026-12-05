@@ -16,3 +16,29 @@
 .footer-pillar-numbers a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
 .cluster-heading h2{font-size:18px}
 @media(max-width:640px){.cluster-heading h2{font-size:16px;line-height:1.4}}
+
+/* Keep the native category picker, with a wrapping phone-width display. */
+.category-value,.category-chevron{display:none}
+@media(max-width:640px){
+ .mega-grid>div>a{align-items:center;min-height:44px;padding-block:9px;margin-bottom:4px;font-size:13px}
+ .mega-grid>div>a>span{padding-top:0}
+ .mega-grid .mega-title{min-height:44px;margin-bottom:8px;font-size:13px}
+ .mega-menu .mega-all{min-height:48px;font-size:13px}
+ .filters{gap:8px}
+ .filters button{min-height:48px;font-size:11px;padding:11px 10px}
+ .filters button>span:not(.cluster-letter){font-size:10px}
+ .card-link,.compact .card-link,.playlist-card .card-link{min-height:48px;padding-block:14px 8px;font-size:12px}
+ .pillar-card h3 a{display:flex;align-items:center;min-height:44px}
+ .pillar-subnav .container{padding-block:6px;gap:20px}
+ .pillar-subnav a{display:flex;align-items:center;min-height:44px;padding-inline:4px;font-size:12px}
+ .contact-form{padding-inline:16px}
+ .category-select{position:relative}
+ .category-select.is-enhanced select{position:absolute;inset:0;height:100%;opacity:0;cursor:pointer}
+ .is-enhanced .category-value{display:block;min-height:52px;padding:12px 40px 12px 12px;border:1px solid #b9c2be;background:var(--ivory);font-size:16px;line-height:1.6;overflow-wrap:anywhere}
+ .is-enhanced .category-chevron{display:block;position:absolute;right:13px;top:50%;transform:translateY(-50%);pointer-events:none}
+ .category-select:focus-within{outline:3px solid var(--teal);outline-offset:5px}
+ .footer-top>div:not(:first-child)>a,.footer-research>div>a{display:flex;align-items:center;min-height:44px;margin:0;padding-block:10px;font-size:13px}
+ .footer-heading{margin-bottom:12px}
+ .footer-identity>p:last-child{font-size:10px;letter-spacing:.04em}
+ .footer-bottom{font-size:11px;line-height:1.75}
+}
