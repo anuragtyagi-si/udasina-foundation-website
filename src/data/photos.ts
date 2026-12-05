@@ -13,6 +13,6 @@ export const photos = {
   water: {
     alt: 'Flowing freshwater passing over rocks in a forest stream.',
     credit: 'kazuend / Unsplash',
-    source: 'https://images.unsplash.com/photo-1437482078695-73f5ca6c96e2',
+    source: 'https://unsplash.com/photos/mountain-stream-flowing-over-grey-rocks-cCthPLHmrzI',
   },
 } as const;

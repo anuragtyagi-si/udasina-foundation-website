@@ -13,7 +13,7 @@ text and visible credits. Do not replace them with wellness stock imagery.
 | --- | --- | --- | --- |
 | `src/assets/laboratory.jpg` | [Louis Reed](https://unsplash.com/@_louisreed) | [Refill of liquid on tubes](https://unsplash.com/photos/refill-of-liquid-on-tubes-pwcKF7L4-no), CDN ID `photo-1532187863486-abf9dbad1b69` | [Unsplash License](https://unsplash.com/license) |
 | `src/assets/forest.jpg` | [Łukasz Szmigiel](https://unsplash.com/@szmigieldesign) | [Forest trees](https://unsplash.com/photos/forest-trees-jFCViYFYcus), CDN ID `photo-1441974231531-c6227db76b6e` | [Unsplash License](https://unsplash.com/license) |
-| `src/assets/water.jpg` | [kazuend](https://unsplash.com/@kazuend) | [Original stream photograph](https://images.unsplash.com/photo-1437482078695-73f5ca6c96e2), CDN ID `photo-1437482078695-73f5ca6c96e2` | [Unsplash License](https://unsplash.com/license) |
+| `src/assets/water.jpg` | [kazuend](https://unsplash.com/@kazuend) | [Mountain stream flowing over grey rocks](https://unsplash.com/photos/mountain-stream-flowing-over-grey-rocks-cCthPLHmrzI), CDN ID `photo-1437482078695-73f5ca6c96e2` | [Unsplash License](https://unsplash.com/license) |
 
 Source/licence checked 5 December 2026. These are standard Unsplash photographs,
 not Unsplash+ assets. The Unsplash License permits downloading, copying, modifying
