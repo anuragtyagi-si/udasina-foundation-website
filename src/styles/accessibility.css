@@ -1,0 +1,28 @@
+/* Keep the utility text in the banner without pinning it above the navigation. */
+.site-banner { position: sticky; top: -32px; z-index: 50; }
+.site-header { position: relative; top: auto; z-index: auto; }
+
+/* The disclosure follows its trigger in both reading and keyboard order. */
+.mega-menu { top: 100%; max-height: calc(100dvh - 104px); overflow-y: auto; }
+.nav-link.active::after { background: #796013; }
+.field input, .field select, .field textarea { border-color: #737f79; }
+.field input::placeholder, .field textarea::placeholder { color: #606b67; opacity: 1; }
+.filters button { border-color: #737f79; }
+button[aria-disabled="true"] { cursor: wait; }
+
+@media (max-width: 980px) {
+  .research-nav { flex-wrap: wrap; }
+  .research-nav > .mega-menu {
+    position: static; flex-basis: 100%; max-height: none; overflow: visible;
+    padding: 24px 0; box-shadow: none;
+  }
+  .research-nav > .mega-menu > .container { width: 100%; }
+  .mega-menu .mega-all { position: static; }
+  .nav-link.nav-contact.active { color: white; }
+  #main-navigation { max-height: calc(100dvh - 88px); }
+}
+
+@media (max-width: 640px) {
+  .site-banner { top: -28px; }
+  #main-navigation { max-height: calc(100dvh - 82px); }
+}
