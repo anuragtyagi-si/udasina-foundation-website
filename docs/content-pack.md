@@ -22,7 +22,7 @@ SCIENCE • CONSCIOUSNESS • LIFE • NATURE
 
 Headline
 
-Ancient Wisdom • Modern Science
+Ancient Wisdom • Modern Sciences
 
 Subheading
 
@@ -657,7 +657,7 @@ Eyebrow: THE INFINITE JOURNEY OF KNOWLEDGE
 
 Tagline
 
-Ancient Wisdom. Modern Science. Infinite Possibilities.
+Ancient Wisdom. Modern Sciences. Infinite Possibilities.
 
 The official YouTube knowledge channel of Udasina Foundation.
 
@@ -920,7 +920,7 @@ Phase 1 page metadata. SEO titles are limited to 60 characters and meta descript
 
 | Page | SEO title | Meta description |
 |---|---|---|
-| Home | Udasina Foundation \| Ancient Wisdom, Modern Science | Exploring the interconnected dimensions of life, consciousness, health and nature through ancient wisdom and modern scientific inquiry. |
+| Home | Udasina Foundation \| Ancient Wisdom, Modern Sciences | Exploring the interconnected dimensions of life, consciousness, health and nature through ancient wisdom and modern scientific inquiry. |
 | About Us | About Udasina Foundation \| Vision & Mission | Discover the vision, mission and philosophy of Udasina Foundation, connecting traditional knowledge, scientific inquiry and societal welfare. |
 | Research Pillars Index | 13 Research Pillars \| Udasina Foundation | Explore 13 interdisciplinary research pillars spanning consciousness, biology, water science, human health, ecology and ethical AI. |
 | Pillar 01 | Consciousness, Resonance & Bioinformation \| Udasina | Explore proposed research into consciousness, resonance phenomena, biological information transfer and physiological regulation. |
@@ -1000,7 +1000,7 @@ The Foundation's identity must remain consistent across copy, navigation, visual
 
 Udasina Foundation is an interdisciplinary institution for research, innovation, knowledge and human welfare. Traditional wisdom informs its questions; scientific inquiry guides their investigation; human and planetary wellbeing provide its wider purpose.
 
-Ancient Wisdom • Modern Science
+Ancient Wisdom • Modern Sciences
 
 SCIENCE • CONSCIOUSNESS • LIFE • NATURE
 

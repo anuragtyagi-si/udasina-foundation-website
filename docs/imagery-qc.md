@@ -30,7 +30,7 @@ All imagery is the supplied generated v2 set (`src/assets/v2`, 16 masters). No o
 | Pillar 12 | collaboration.jpg | 3:2 | centre |
 | Pillar 13 | pillar13-ai.jpg | 3:2 | centre |
 
-Pillar pages use a 16:9 frame below 1024px. **Pillar 13** has its own plate (`pillar13-ai.jpg`). Home VII is typographic (no photograph). Contact hero uses `collaboration.jpg`; Get Involved hero uses `get-involved.jpg`; the ANANTA page shows `ananta-studio.jpg` at full strength beside "Five learning levels".
+Pillar pages use a 16:9 frame below 1024px. **Pillar 13** has its own plate (`pillar13-ai.jpg`). Home VII is typographic (no photograph). Contact hero uses `collaboration.jpg`; Get Involved hero uses `get-involved.jpg`; the ANANTA page shows `ananta-studio.jpg` at full strength as a full-width band (16:7 desktop, 16:9 mobile) above "Five learning levels".
 
 ## Export
 

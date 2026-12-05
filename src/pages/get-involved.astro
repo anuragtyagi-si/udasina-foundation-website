@@ -7,9 +7,12 @@ import { enquiriesOpen, enquiryCopy } from '../data/enquiries';
 import { Microscope,Building,Stethoscope,GraduationCap,BookOpen,Handshake,Users,Sprout } from '@lucide/astro';
 const icons=[Microscope,Building,Stethoscope,GraduationCap,BookOpen,Handshake,Users,Sprout];
 const id=(i:number)=>`contribute-${i+1}`;
+// The hero sentence frames every route as prospective, so the cards speak plainly.
+const plainly:[string,string][]=[['the Foundation intends to offer prospective internships','the Foundation plans internships'],['intends to open dialogue around','will welcome dialogue around'],['intends to open discussions around','will welcome discussions around'],['The Foundation intends to invite practitioners to contribute','Practitioners will be invited to contribute'],['prospective volunteering activities are planned','volunteering activities are planned'],['prospective ','']];
+const card=(text:string)=>enquiriesOpen?text:plainly.reduce((t,[from,to])=>t.split(from).join(to),enquiryCopy(text));
 ---
 <Layout {...seo('Get Involved')}>
- <PageHero eyebrow="COLLABORATION & SOCIETAL PARTICIPATION" title="Bring Your Knowledge. Contribute to a Shared Purpose." description="The ways the Foundation intends to work with others." plate="involved"/>
- <section class="uf-section uf-ivory uf-collab"><div class="container"><div class="category-grid">{content.categories.map((c,i)=>{const Icon=icons[i];return <article class="category-card" id={id(i)}><Icon size={28} stroke-width={1.4} aria-hidden="true"/><h2>{c.title}</h2><p class="category-subtitle">{c.subtitle}</p><p>{enquiryCopy(c.description)}</p>{enquiriesOpen?<Action href={url(`contact/?category=${encodeURIComponent(c.enquiryCategory)}`)} icon="mail" variant="text">{c.cta}</Action>:null}</article>})}</div>
+ <PageHero eyebrow="COLLABORATION & SOCIETAL PARTICIPATION" title="Bring Your Knowledge. Contribute to a Shared Purpose." description="The ways the Foundation intends to work with others. Every route below is prospective and opens with the Foundation's public launch." plate="involved"/>
+ <section class="uf-section uf-ivory uf-collab"><div class="container"><div class="category-grid">{content.categories.map((c,i)=>{const Icon=icons[i];return <article class="category-card" id={id(i)}><Icon size={28} stroke-width={1.4} aria-hidden="true"/><h2>{c.title}</h2><p class="category-subtitle">{c.subtitle}</p><p>{card(c.description)}</p>{enquiriesOpen?<Action href={url(`contact/?category=${encodeURIComponent(c.enquiryCategory)}`)} icon="mail" variant="text">{c.cta}</Action>:null}</article>})}</div>
  <p class="uf-contact-line"><Action href={url('contact/')} icon="mail" variant="text">{enquiriesOpen?'Contact the Foundation':'Correspondence with the Foundation'}</Action></p></div></section>
 </Layout>

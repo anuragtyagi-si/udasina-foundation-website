@@ -4,14 +4,13 @@ import { pillars, pillarUrl, roleLabel, url, type Role } from '../data/pillars';
 const groups = (['science', 'wisdom', 'nature'] as Role[]).map(role => ({ role, items: pillars.filter(p => p.role === role) }));
 const total = pillars.length;
 const point = (i: number) => { const a = (-90 + i * 360 / total) * Math.PI / 180; return [550 + 440 * Math.cos(a), 350 + 273 * Math.sin(a)]; };
-let index = 0;
 ---
 <div class="uf-eco">
  <svg class="uf-eco-lines" viewBox="0 0 1100 700" preserveAspectRatio="none" aria-hidden="true" focusable="false">
   {pillars.map((_, i) => { const [x, y] = point(i); return <line x1="550" y1="350" x2={x.toFixed(1)} y2={y.toFixed(1)}/>; })}
  </svg>
  <div class="uf-eco-seal">
-  <img src={url('logo.jpg')} width="72" height="72" alt="" loading="lazy" decoding="async"/>
+  <img src={url('logo.jpg')} width="96" height="96" alt="" loading="lazy" decoding="async"/>
   <strong>Udasina Foundation</strong>
   <a href={url('research/')}>13 Research Pillars</a>
   <a href={url('ananta/')}>ANANTA <span aria-hidden="true">∞</span></a>
@@ -19,7 +18,7 @@ let index = 0;
  <nav class="uf-eco-nav" aria-label="The 13 research pillars, grouped by Science, Wisdom and Nature">
   {groups.map(g => <div class="uf-eco-group" data-role={g.role}>
    <h3>{roleLabel[g.role]}</h3>
-   <ul>{g.items.map(p => <li class={`uf-eco-n${++index}`}><a href={pillarUrl(p)} aria-label={`Pillar ${p.number}: ${p.title} (${roleLabel[g.role]})`}><span aria-hidden="true">{String(p.number).padStart(2, '0')}</span>{p.title}</a></li>)}</ul>
+   <ul>{g.items.map(p => <li class={`uf-eco-n${p.number}`}><a href={pillarUrl(p)} aria-label={`Pillar ${p.number}: ${p.title} (${roleLabel[g.role]})`}><span aria-hidden="true">{String(p.number).padStart(2, '0')}</span>{p.title}</a></li>)}</ul>
   </div>)}
  </nav>
  <ul class="uf-eco-legend" aria-hidden="true"><li data-role="science">Science</li><li data-role="wisdom">Wisdom</li><li data-role="nature">Nature</li></ul>
