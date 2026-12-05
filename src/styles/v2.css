@@ -12,7 +12,7 @@ h1,h2{letter-spacing:-.015em;font-weight:400}
 .plate{display:block;position:relative;overflow:hidden;border-radius:var(--uf-radius-plate,10px);background:var(--uf-paper-parchment)}
 .plate img{width:100%;height:100%;object-fit:cover;display:block}
 .ar-4x5{aspect-ratio:4/5}.ar-16x10{aspect-ratio:16/10}.ar-16x9{aspect-ratio:16/9}.ar-21x9{aspect-ratio:21/9}.ar-16x7{aspect-ratio:16/7}.ar-3x2{aspect-ratio:3/2}.ar-1x1{aspect-ratio:1}.ar-4x3{aspect-ratio:4/3}
-@media (min-width:1024px){.ar-lg-4x5{aspect-ratio:4/5}.ar-lg-21x9{aspect-ratio:21/9}.ar-lg-16x7{aspect-ratio:16/7}.ar-lg-16x9{aspect-ratio:16/9}.ar-lg-3x2{aspect-ratio:3/2}}
+@media (min-width:1024px){.ar-lg-4x5{aspect-ratio:4/5}.ar-lg-21x9{aspect-ratio:21/9}.ar-lg-16x7{aspect-ratio:16/7}.ar-lg-3x1{aspect-ratio:3/1}.ar-lg-16x9{aspect-ratio:16/9}.ar-lg-3x2{aspect-ratio:3/2}}
 
 /* ---- Header lockup §2.1 ---- */
 .utility{display:none!important}

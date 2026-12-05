@@ -102,7 +102,7 @@ Never commit private keys, inbox credentials or private API tokens. `.gitignore`
 
 The 52-cell cadence and five learning labels are explicitly **proposed**, not confirmed release dates, produced episodes, approved allocations or an operational studio. No new institutional claims, legal-policy links, research PDFs or imaginary facilities are invented to fill the design mock-up.
 
-All photography is the supplied generated v2 set in `src/assets/v2` (15 masters), mapped to placements in `src/data/plates.ts` and rendered through `src/components/Plate.astro`. No third-party or stock imagery is used and no credit lines appear on pages. Provenance is in [image credits](docs/image-credits.md); placements, crops, exported sizes and master-resolution limits are in [imagery QC](docs/imagery-qc.md).
+All photography is the supplied generated v2 set in `src/assets/v2` (16 masters), mapped to placements in `src/data/plates.ts` and rendered through `src/components/Plate.astro`. No third-party or stock imagery is used and no credit lines appear on pages. Provenance is in [image credits](docs/image-credits.md); placements, crops, exported sizes and master-resolution limits are in [imagery QC](docs/imagery-qc.md).
 
 Benchmarks inspected: Broad Institute research areas, Allen Institute, HHMI, Wellcome Leap and Flatiron/Simons; MIT Media Lab groups returned 403. Applied research-led hierarchy, grouped navigation, real credited photography, method/output transparency, refined editorial typography and generous navy/ivory layouts rather than wellness imagery/gradients. This does not imply comparable institutional scale, facilities or achievements.
 

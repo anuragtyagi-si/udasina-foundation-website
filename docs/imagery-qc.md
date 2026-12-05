@@ -1,6 +1,6 @@
 # Imagery QC — Redesign v2 Stage 2
 
-All imagery is the supplied generated v2 set (`src/assets/v2`, 15 masters). No other image source is used. Provenance: [image-credits.md](image-credits.md).
+All imagery is the supplied generated v2 set (`src/assets/v2`, 16 masters). No other image source is used. Provenance: [image-credits.md](image-credits.md).
 
 ## Placements
 
@@ -11,13 +11,13 @@ All imagery is the supplied generated v2 set (`src/assets/v2`, 15 masters). No o
 | Home I — inset | section1-study.jpg | 16:9 | centre |
 | Home III — panoramic | water-research.jpg | 21:9 desktop, 16:10 mobile | centre |
 | Home IV — portrait | integrative-health-4x5.jpg | 4:5 | centre |
-| Home V — panoramic | regeneration.jpg | 16:7 desktop, 16:10 mobile | centre |
+| Home V — panoramic | regeneration-wide.jpg | 3:1 desktop, 16:10 mobile | centre |
 | Home VI and /ananta backdrop (about 18% opacity, decorative) | ananta-studio.jpg | 16:9 | centre |
 | Home VII, About feature, Get Involved | collaboration.jpg | 16:9 / 21:9 | centre |
 | Research overview hero | hero.jpg | 3:2 desktop, 16:9 mobile | centre |
 | About hero | about-archive.jpg | 3:2 desktop, 16:9 mobile | centre |
-| Pillar 01 | consciousness.jpg | 3:2 | left |
-| Pillar 02 | consciousness.jpg | 3:2 | right |
+| Pillar 01 | section1-study.jpg | 3:2 | centre |
+| Pillar 02 | pillar02-bioinfo.jpg | 3:2 | centre |
 | Pillar 03 | water-research.jpg | 3:2 | centre |
 | Pillar 04 | integrative-health.jpg | 3:2 | left |
 | Pillar 06 | integrative-health.jpg | 3:2 | right |
@@ -36,7 +36,7 @@ Pillar pages use a 16:9 frame below 1024px. **Pillar 13** has its own plate (`pi
 
 - Astro image pipeline (`src/components/Plate.astro`), AVIF then WebP sources, WebP fallback `<img>` with explicit width and height.
 - **Quality first (Anurag, 5 Dec 2026):** every rung is encoded at AVIF q68 / WebP q84, above the q62 / q78 floor. There are no byte budgets and no quality step-down.
-- Width ladder 480 / 768 / 1200 / 1672, never upscaled: a master narrower than a rung ships its own largest crop instead (1121w for the 1122px-wide 4:5 masters, 1448w for water-research).
+- Width ladder 480 / 768 / 1200 / 1672, never upscaled: a master narrower than a rung ships its own largest crop instead (1121w for the 1122px-wide 4:5 masters, 1448w for water-research). A wider master adds its own top rung (2172w for regeneration-wide).
 - The hero image on each page is `loading="eager"` with `fetchpriority="high"`; every other image is lazy.
 
 ## Exported sizes (largest file per master, role, format and width)
@@ -53,8 +53,6 @@ Pillar pages use a 16:9 frame below 1024px. **Pillar 13** has its own plate (`pi
 | collaboration | plate | avif | 480w 32 KB, 768w 60 KB, 1200w 106 KB, 1672w 166 KB |
 | collaboration | hero | webp | 480w 41 KB, 768w 74 KB, 1200w 130 KB, 1411w 152 KB, 1672w 195 KB |
 | collaboration | plate | webp | 480w 38 KB, 768w 73 KB, 1200w 130 KB, 1672w 195 KB |
-| consciousness | hero | avif | 480w 24 KB, 768w 45 KB, 1200w 81 KB, 1411w 105 KB, 1672w 122 KB |
-| consciousness | hero | webp | 480w 28 KB, 768w 54 KB, 1200w 91 KB, 1411w 114 KB, 1672w 134 KB |
 | food-lab | hero | avif | 480w 40 KB, 768w 79 KB, 1200w 144 KB, 1411w 180 KB, 1672w 219 KB |
 | food-lab | hero | webp | 480w 49 KB, 768w 100 KB, 1200w 179 KB, 1411w 224 KB, 1672w 264 KB |
 | get-involved | hero | avif | 480w 27 KB, 768w 53 KB, 1200w 97 KB, 1411w 121 KB, 1672w 156 KB |
@@ -71,10 +69,16 @@ Pillar pages use a 16:9 frame below 1024px. **Pillar 13** has its own plate (`pi
 | integrative-health-4x5 | plate | webp | 480w 67 KB, 768w 136 KB, 1121w 226 KB |
 | pillar13-ai | hero | avif | 480w 20 KB, 768w 37 KB, 1200w 66 KB, 1411w 82 KB, 1672w 104 KB |
 | pillar13-ai | hero | webp | 480w 24 KB, 768w 44 KB, 1200w 76 KB, 1411w 94 KB, 1672w 116 KB |
+| pillar02-bioinfo | hero | avif | 480w 25 KB, 768w 51 KB, 1200w 99 KB, 1411w 128 KB, 1672w 149 KB |
+| pillar02-bioinfo | hero | webp | 480w 29 KB, 768w 57 KB, 1200w 108 KB, 1411w 138 KB, 1672w 157 KB |
 | regeneration | hero | avif | 480w 59 KB, 768w 132 KB, 1200w 248 KB, 1254w 269 KB, 1411w 293 KB, 1672w 338 KB |
 | regeneration | plate | avif | 480w 49 KB, 768w 111 KB, 1200w 220 KB, 1505w 308 KB, 1672w 269 KB |
 | regeneration | hero | webp | 480w 69 KB, 768w 157 KB, 1200w 306 KB, 1254w 330 KB, 1411w 355 KB, 1672w 402 KB |
 | regeneration | plate | webp | 480w 57 KB, 768w 130 KB, 1200w 262 KB, 1505w 370 KB, 1672w 326 KB |
+| regeneration-wide | plate, 3:1 desktop | avif | 480w 20 KB, 768w 49 KB, 1200w 109 KB, 1672w 182 KB, 2172w 271 KB |
+| regeneration-wide | plate, 3:1 desktop | webp | 480w 23 KB, 768w 56 KB, 1200w 125 KB, 1672w 209 KB, 2172w 308 KB |
+| regeneration-wide | plate, 16:10 mobile | avif | 480w 43 KB, 768w 95 KB, 1158w 172 KB |
+| regeneration-wide | plate, 16:10 mobile | webp | 480w 48 KB, 768w 109 KB, 1158w 202 KB |
 | section1-study | plate | avif | 480w 19 KB, 768w 37 KB, 1200w 69 KB, 1672w 111 KB |
 | section1-study | plate | webp | 480w 22 KB, 768w 43 KB, 1200w 79 KB, 1672w 118 KB |
 | water-research | hero | avif | 480w 28 KB, 768w 54 KB, 1200w 98 KB, 1448w 126 KB |
@@ -87,5 +91,5 @@ Pillar pages use a 16:9 frame below 1024px. **Pillar 13** has its own plate (`pi
 - `hero.jpg` (1672px wide): the Home hero is full-bleed on desktop, so it is sharp at 1x up to a 1672px-wide window; a 1440px 2x screen would want 2880px.
 - `hero-16x10.jpg` (1122px wide): Home hero below 1024px, full width. Sharp at 2x up to 561px and 3x up to 374px.
 - `integrative-health-4x5.jpg` (1122px wide): Home IV slot is 560 CSS px wide (4:5). Sharp at 2x (1120px); 3x would want 1680px.
-- `regeneration.jpg` (1672px wide): Home V slot is up to 1240 CSS px wide (16:7). Sharp at 1x; a 2x desktop screen would want 2480px.
+- `regeneration-wide.jpg` (2172px wide, 3:1): Home V slot is up to 1240 CSS px wide. Served up to 2172w with no upscaling, about 1.75x; a full 2x desktop screen would want 2480px.
 - Slot widths are the layout's `sizes` values, not browser measurements.

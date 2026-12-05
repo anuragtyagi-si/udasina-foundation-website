@@ -84,7 +84,7 @@ const pathways = content.categories.slice(0, 3);
 
  <section class="uf-section uf-sage" id="planet"><div class="container">
   <div class="uf-planet-head"><div><p class="uf-eyebrow uf-eyebrow-nature" data-reveal><span class="uf-roman">V</span>{s[4].eyebrow}</p><h2 data-reveal>{s[4].title}</h2><p class="uf-lead" data-reveal>{s[4].paragraphs[0]}</p></div><Action href={url('research/#cluster-C')} icon="sprout">Explore Ecological Initiatives</Action></div>
-  <div data-reveal="plate"><Plate name="regeneration" ratio={[16,7]} mobile={{ratio:[16,10]}} sizes="(max-width: 1320px) calc(100vw - 80px), 1240px"/></div>
+  <div data-reveal="plate"><Plate name="regenerationWide" ratio={[3,1]} mobile={{ratio:[16,10]}} sizes="(max-width: 1320px) calc(100vw - 80px), 1240px"/></div>
   <div class="uf-diptych">{planet.map(g => <ul data-reveal="card">{g.map(p => <li><a href={pillarUrl(p)}><strong>{p.title}</strong><span>{p.outcome}</span></a></li>)}</ul>)}</div>
   <p class="uf-closing" data-reveal>{s[4].paragraphs[1]}</p>
  </div></section>

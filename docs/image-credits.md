@@ -12,12 +12,13 @@ All photography on the site is the **generated v2 image set** supplied for Redes
 | hero.jpg | 1672×941 | Laboratory corridor with living green wall |
 | hero-4x5.jpg | 1122×1402 | Hands at a brass microscope over a lit dish |
 | hero-16x10.jpg | 1122×701 | Crop of hero-4x5.jpg |
-| consciousness.jpg | 1672×941 | Meditator with sensors and brain-activity display |
 | water-research.jpg | 1448×1086 | Clay vessel beside laboratory glassware |
 | integrative-health.jpg | 1672×941 | Researcher at microscope with herbs and mortar |
 | integrative-health-4x5.jpg | 1122×1402 | Brass mortar, roots and extraction glassware |
 | food-lab.jpg | 1672×941 | Produce and grains beside an analytical balance |
 | regeneration.jpg | 1672×941 | Young forest path in morning light |
+| regeneration-wide.jpg | 2172×724 | Misty forest edge at dawn with a field worker by a stream |
+| pillar02-bioinfo.jpg | 1672×941 | Researcher studying anatomical charts beside a torso model |
 | ananta-studio.jpg | 1672×941 | Two armchairs, bookshelves and a camera |
 | collaboration.jpg | 1672×941 | Researchers around a table |
 | about-archive.jpg | 1672×941 | Hands turning an atlas page in a library |
