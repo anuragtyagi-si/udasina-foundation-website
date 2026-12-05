@@ -12,7 +12,7 @@ const ClusterHeading=compact?'h3':'h2';
  </div>
  <p class="filter-result sr-only" aria-live="polite">Showing all 13 research pillars.</p>
  {clusters.map(c=><section class="cluster-section" data-cluster={c.id} aria-labelledby={`cluster-${c.id}`}>
- <div class="cluster-heading"><span class="cluster-id">{c.id}</span><div><ClusterHeading id={`cluster-${c.id}`}>{c.title}</ClusterHeading><p>{c.description}</p></div><span class="cluster-count">{c.members.length} pillars</span></div>
+ <div class="cluster-heading"><span class="cluster-id">{c.id}</span><div><ClusterHeading id={`cluster-${c.id}`} tabindex="-1">{c.title}</ClusterHeading><p>{c.description}</p></div><span class="cluster-count">{c.members.length} pillars</span></div>
  <div class:list={['pillar-grid',{'compact-grid':compact}]}>{pillars.filter(p=>p.cluster===c.id).map(p=><PillarCard pillar={p} compact={compact}/>)}</div>
  </section>)}
  {!compact && <p class="caption">Illustrative research photography: Unsplash; forest: Łukasz Szmigiel; water: kazuend. Images do not depict Foundation facilities.</p>}
@@ -27,19 +27,51 @@ const ClusterHeading=compact?'h3':'h2';
    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)));
    const result=explorer.querySelector('.filter-result');if(result)result.textContent=`Showing ${count} research pillars.`;
   };
-  buttons.forEach(b=>b.addEventListener('click',()=>select(b.dataset.filter!)));
-  const selectHash=()=>{const hash=window.location.hash.replace('#cluster-','');if(['A','B','C','D'].includes(hash)){
-   select(hash);requestAnimationFrame(()=>document.getElementById(`cluster-${hash}`)?.scrollIntoView());
-  }};
-  selectHash();window.addEventListener('hashchange',selectHash);
-  // Clicking the current fragment does not emit hashchange; still reveal its cluster.
+  const clusterFromHash=(hash:string)=>/^#cluster-([A-D])$/.exec(hash)?.[1];
+  // Cluster entries restore their focused heading, not a browser-saved offset.
+  // Ordinary entries keep native scroll restoration when users return to them.
+  const syncRestoration=()=>{history.scrollRestoration=clusterFromHash(location.hash)?'manual':'auto';};
+  syncRestoration();
+  const reveal=(cluster:string,focus=false,behavior:ScrollBehavior='auto')=>{
+   select(cluster);
+   const heading=explorer.querySelector<HTMLElement>(`#cluster-${cluster}`);
+   if(focus)heading?.focus({preventScroll:true});
+   heading?.scrollIntoView({block:'start',behavior});
+  };
+  buttons.forEach(b=>b.addEventListener('click',()=>{
+   const filter=b.dataset.filter!;
+   select(filter);
+   // Keep reloads and repeated links consistent with the visible selection.
+   const destination=new URL(window.location.href);
+   destination.hash=filter==='all'?'':`cluster-${filter}`;
+   history.replaceState(history.state,'',destination);
+   syncRestoration();
+  }));
   document.addEventListener('click',event=>{
-   const link=(event.target as HTMLElement).closest<HTMLAnchorElement>('a[href]');
-   if(!link)return;
-   const target=new URL(link.href,window.location.href);
-   if(target.origin===window.location.origin&&target.pathname===window.location.pathname&&/^#cluster-[A-D]$/.test(target.hash)){
-    select(target.hash.slice(-1));requestAnimationFrame(()=>document.getElementById(target.hash.slice(1))?.scrollIntoView());
-   }
+   const link=(event.target as Element).closest<HTMLAnchorElement>('a[href]');
+   if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||link.target==='_blank')return;
+   const destination=new URL(link.href);
+   const cluster=clusterFromHash(destination.hash);
+   if(!cluster||destination.origin!==location.origin||destination.pathname!==location.pathname||destination.search!==location.search)return;
+   event.preventDefault();
+   if(location.hash!==destination.hash)history.pushState(history.state,'',destination);
+   syncRestoration();
+   reveal(cluster,true);
   });
+  window.addEventListener('hashchange',()=>{
+   syncRestoration();
+   const cluster=clusterFromHash(location.hash);
+   if(cluster){
+    select(cluster);
+    // Align after native history restoration; a pending smooth scroll can be
+    // overridden on short viewports and leave the focused heading off screen.
+    requestAnimationFrame(()=>{
+     if(clusterFromHash(location.hash)===cluster)reveal(cluster,true,'instant');
+    });
+   }
+   else if(!location.hash)select('all');
+  });
+  const initial=clusterFromHash(location.hash);
+  if(initial){select(initial);requestAnimationFrame(()=>reveal(initial,false,'instant'));}
  });
 </script>

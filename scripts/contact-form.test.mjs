@@ -12,7 +12,14 @@ function setup(key, fetchResult) {
   let submit, calls = 0, enabled = false, reset = false, prevented = false;
   const feedback = { hidden: true, textContent: '', focus() {} };
   const label = { textContent: 'Submit Enquiry' };
-  const button = { disabled: false, querySelector: () => label };
+  const attributes = new Map();
+  const button = {
+    disabled: false, querySelector: () => label,
+    setAttribute(name, value) { attributes.set(name, value); },
+    removeAttribute(name) { attributes.delete(name); },
+    getAttribute(name) { return attributes.get(name) ?? null; },
+  };
+  const progress = { textContent: '' };
   const form = {
     action: 'https://api.web3forms.com/submit',
     addEventListener(type, fn) { if (type === 'submit') submit = fn; },
@@ -20,7 +27,7 @@ function setup(key, fetchResult) {
     reset() { reset = true; },
   };
   const fields = { removeAttribute(name) { assert.ok(submit, 'guard must exist before enabling'); enabled = name === 'disabled'; } };
-  const nodes = { '#enquiry-form': form, '#form-feedback': feedback, '#enquiry-fields': fields };
+  const nodes = { '#enquiry-form': form, '#form-feedback': feedback, '#enquiry-fields': fields, '#submission-status': progress };
   runInNewContext(code, {
     document: { querySelector: selector => nodes[selector] ?? null },
     window: { location: { search: '' } }, URLSearchParams,
@@ -34,7 +41,7 @@ function setup(key, fetchResult) {
   });
   return {
     submit: () => submit({ preventDefault() { prevented = true; } }),
-    feedback, button, label,
+    feedback, button, label, progress,
     state: () => ({ calls, enabled, reset, prevented }),
   };
 }
@@ -72,4 +79,21 @@ test('connection failure does not claim success or clear the enquiry', async () 
   assert.match(ui.feedback.textContent, /connection error/);
   assert.equal(ui.button.disabled, false);
   assert.equal(ui.label.textContent, 'Submit Enquiry');
+});
+
+test('pending submission stays focusable, announces progress and rejects duplicates', async () => {
+  let resolveRequest;
+  const response = new Promise(resolve => { resolveRequest = resolve; });
+  const ui = setup('verified-public-test-key', () => response);
+  const pending = ui.submit();
+  assert.equal(ui.button.disabled, false, 'native disabling must not drop keyboard focus');
+  assert.equal(ui.button.getAttribute('aria-disabled'), 'true');
+  assert.match(ui.progress.textContent, /Submitting/);
+  await ui.submit();
+  assert.equal(ui.state().calls, 1, 'repeated activation must not send a duplicate');
+  resolveRequest({ ok: true, json: async () => ({ success: true }) });
+  await pending;
+  assert.equal(ui.button.getAttribute('aria-disabled'), null);
+  assert.equal(ui.progress.textContent, '');
+  assert.match(ui.feedback.textContent, /submitted successfully/);
 });
