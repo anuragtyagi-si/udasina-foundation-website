@@ -8,8 +8,8 @@ const source = readFileSync(new URL('../src/pages/contact.astro', import.meta.ur
 const script = source.match(/<script>([\s\S]*?)<\/script>/)[1];
 const code = ts.transpileModule(script, { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText;
 
-function setup(key, fetchResult) {
-  let submit, calls = 0, enabled = false, reset = false, prevented = false;
+function setup(key, fetchResult, captcha = null) {
+  let submit, calls = 0, captchaResets = 0, enabled = false, reset = false, prevented = false;
   const feedback = { hidden: true, textContent: '', focus() {} };
   const label = { textContent: 'Submit Enquiry' };
   const attributes = new Map();
@@ -23,15 +23,15 @@ function setup(key, fetchResult) {
   const form = {
     action: 'https://api.web3forms.com/submit',
     addEventListener(type, fn) { if (type === 'submit') submit = fn; },
-    querySelector: () => button,
+    querySelector: selector => selector === '.h-captcha' ? (captcha ? {} : null) : button,
     reset() { reset = true; },
   };
   const fields = { removeAttribute(name) { assert.ok(submit, 'guard must exist before enabling'); enabled = name === 'disabled'; } };
   const nodes = { '#enquiry-form': form, '#form-feedback': feedback, '#enquiry-fields': fields, '#submission-status': progress };
   runInNewContext(code, {
     document: { querySelector: selector => nodes[selector] ?? null },
-    window: { location: { search: '' } }, URLSearchParams,
-    FormData: class { get(name) { return name === 'access_key' ? key : null; } },
+    window: { location: { search: '' }, hcaptcha: { reset() { captchaResets++; } } }, URLSearchParams,
+    FormData: class { get(name) { return name === 'access_key' ? key : name === 'h-captcha-response' ? (captcha?.token ?? null) : null; } },
     fetch: async (url, options) => {
       calls++;
       assert.equal(url, form.action);
@@ -43,6 +43,7 @@ function setup(key, fetchResult) {
     submit: () => submit({ preventDefault() { prevented = true; } }),
     feedback, button, label, progress,
     state: () => ({ calls, enabled, reset, prevented }),
+    captchaResets: () => captchaResets,
   };
 }
 
@@ -96,4 +97,22 @@ test('pending submission stays focusable, announces progress and rejects duplica
   assert.equal(ui.button.getAttribute('aria-disabled'), null);
   assert.equal(ui.progress.textContent, '');
   assert.match(ui.feedback.textContent, /submitted successfully/);
+});
+
+test('captcha without a token blocks submission and asks for verification', async () => {
+  const ui = setup('verified-public-test-key', () => { throw Error('must not fetch'); }, { token: null });
+  await ui.submit();
+  assert.equal(ui.state().calls, 0);
+  assert.equal(ui.feedback.textContent, 'Please complete the verification check before submitting.');
+});
+
+test('captcha resets after success and after provider rejection', async () => {
+  const ok = setup('verified-public-test-key', () => ({ ok: true, json: async () => ({ success: true }) }), { token: 'token' });
+  await ok.submit();
+  assert.equal(ok.state().calls, 1);
+  assert.equal(ok.captchaResets(), 1);
+  const rejected = setup('verified-public-test-key', () => ({ ok: false, json: async () => ({ success: false }) }), { token: 'token' });
+  await rejected.submit();
+  assert.equal(rejected.captchaResets(), 1);
+  assert.match(rejected.feedback.textContent, /could not be submitted/);
 });

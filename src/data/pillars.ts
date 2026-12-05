@@ -66,7 +66,7 @@ export const roleLabel: Record<Role, string> = { science: 'Science', wisdom: 'Wi
 const descriptors = [
   'Investigating how consciousness, harmonic resonance, and bioinformational fields interact within living systems.',
   'Mapping interconnected informational layers across cellular, neural, and systemic human physiology.',
-  'Examining the biophysical interface linking structured water, biological responsiveness, and genetic expression.',
+  'Examining water\'s physicochemical properties, storage materials and interactions with biological molecules.',
   'Exploring integrative pathways through which informational coherence supports multiscale health and restoration.',
   'Studying subtle signalling, resilience, and bioinformational dynamics within plant and floral ecosystems.',
   'Translating classical holistic frameworks into structured, testable models of modern systems biology.',

@@ -6,7 +6,7 @@ import PillarGrid from '../components/PillarGrid.astro';
 import AnantaLedger from '../components/AnantaLedger.astro';
 import AnantaBroadcast from '../components/AnantaBroadcast.astro';
 import { content, pillars, pillarUrl, plain, seo, url } from '../data/pillars';
-import { FlaskConical, ClipboardCheck, Microscope, Building, Stethoscope, Info } from '@lucide/astro';
+import { FlaskConical, ClipboardCheck, Microscope, Building, Stethoscope } from '@lucide/astro';
 import { anantaLive, anantaCopy } from '../data/ananta';
 import { enquiriesOpen, enquiryCopy } from '../data/enquiries';
 const s = content.home;
@@ -41,7 +41,7 @@ const pathways = content.categories.slice(0, 3);
    <div class="uf-triad-rule" data-gold-rule aria-hidden="true"><i></i><i></i><i></i></div>
    <p data-reveal>{plain(s[0].paragraphs[1])}</p>
    <ul class="uf-triad" data-reveal><li data-role="science"><strong>Science</strong>Modern scientific inquiry</li><li data-role="wisdom"><strong>Wisdom</strong>Traditional knowledge systems</li><li data-role="nature"><strong>Nature</strong>Life and the natural world</li></ul>
-   <div data-reveal="plate"><Plate name="consciousness" ratio={[16,9]} sizes="(max-width: 1023px) calc(100vw - 40px), 700px"/></div>
+   <div data-reveal="plate"><Plate name="study" ratio={[16,9]} sizes="(max-width: 1023px) calc(100vw - 40px), 700px"/></div>
    <Action href={url('about/')} icon="bookText" variant="text">Read Our Founding Vision</Action>
   </div>
  </div></section>
@@ -87,14 +87,13 @@ const pathways = content.categories.slice(0, 3);
    <p class="uf-ananta-lead">{anantaCopy(s[5].paragraphs[0])}</p>
    <AnantaLedger/>
    {anantaLive && <AnantaBroadcast/>}
-   <div class="uf-ananta-actions"><Action href={url('ananta/#updates')} icon="bellRing" variant="gold" size="lg">Receive Launch Updates</Action><Action href={url('ananta/#topics')} icon="layers" variant="light" size="lg">Preview the Curriculum</Action></div>
+   <div class="uf-ananta-actions"><Action href={url('ananta/#topics')} icon="layers" variant="gold" size="lg">Preview the Curriculum</Action><Action href={url('ananta/#updates')} icon="bellRing" variant="text">Receive Launch Updates</Action></div>
   </div>
  </section>
 
  <section class="uf-section uf-ivory uf-collab" id="collaborate"><div class="container">
   <div class="uf-head uf-head-tight"><p class="uf-eyebrow"><span class="uf-roman">VII</span>{s[6].eyebrow}</p><h2>Collaborate Across Disciplines</h2><p class="uf-lead">{enquiriesOpen ? 'Bring your expertise to a shared purpose.' : 'The ways the Foundation intends to work with others.'}</p></div>
   <div class="uf-pathways">{pathways.map((c, i) => { const Icon = pathwayIcons[i]; return <article class="uf-pathway" data-reveal="card"><Icon size={24} stroke-width={1.5} aria-hidden="true"/><h3>{c.title}</h3><p>{c.subtitle}</p><Action href={url(`get-involved/#contribute-${i + 1}`)} icon={(['handshake','users','mail'] as const)[i]} variant="text">{['Research collaboration','Institutional partnerships','Clinical research'][i]}</Action></article>; })}</div>
-  <div class="uf-collab-foot"><div data-reveal="plate"><Plate name="collaboration" ratio={[16,9]} sizes="(max-width: 1023px) calc(100vw - 40px), 600px"/></div>
-   <div>{s[6].paragraphs.map(p => <p data-reveal>{enquiryCopy(p)}</p>)}{!enquiriesOpen && <p class="uf-status-line"><Info size={16} aria-hidden="true"/><span><strong>Enquiries are not open yet.</strong> A verified contact route will be published before expressions of interest are accepted.</span></p>}<Action href={url('get-involved/')} icon="users">{enquiriesOpen ? 'Get Involved' : 'Ways to contribute'}</Action></div></div>
+  <div class="uf-collab-foot"><div>{s[6].paragraphs.map(p => <p data-reveal>{enquiryCopy(p)}</p>)}<Action href={url('get-involved/')} icon="users">{enquiriesOpen ? 'Get Involved' : 'Ways to contribute'}</Action></div></div>
  </div></section>
 </Layout>

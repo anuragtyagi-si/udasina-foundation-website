@@ -1,6 +1,6 @@
 # Udasina Foundation — Phase 1
 
-Static institutional website: Astro, TypeScript, Tailwind, self-hosted Newsreader/IBM Plex Sans and Lucide icons. Nineteen pages; no runtime framework, tracker, external font request or invented institutional achievement. ANANTA is **Coming Soon**.
+Static institutional website: Astro, TypeScript, Tailwind, self-hosted Newsreader/Plus Jakarta Sans and Lucide icons. Twenty indexable pages plus a `noindex` 404; no runtime framework, tracker, external font request or invented institutional achievement. ANANTA is **Coming Soon**.
 
 ## Development
 
@@ -13,7 +13,7 @@ npm run build
 npm run preview
 ```
 
-Local path: `/udasina-foundation-website/`. Build runs Astro checking, generates 19 static pages, optimises images, generates sitemaps and hash-based CSP headers into `dist/`. Commit `package-lock.json`; CI uses `npm ci`. Run `npm audit` before shipping updates. Weekly npm and Actions Dependabot updates are configured; enable Dependabot alerts/security updates in repository **Settings → Code security**.
+Local path: `/udasina-foundation-website/`. Build runs Astro checking, generates 20 indexable pages and `404.html`, optimises images, generates sitemaps and hash-based CSP headers into `dist/`. Commit `package-lock.json`; CI uses `npm ci`. Run `npm audit` before shipping updates. Weekly npm and Actions Dependabot updates are configured; enable Dependabot alerts/security updates in repository **Settings → Code security**.
 
 ## Pages and editing
 
@@ -56,13 +56,13 @@ GitHub Pages provides HTTPS but **ignores `_headers`**. Custom HSTS/security hea
 
 Connect this repository/main, build `npm run build`, output `dist`, Node 24 (`NODE_VERSION=24`). Set `SITE_URL` to the actual HTTPS hostname and `BASE_PATH=/`. Rebuild after changing hostname/base and inspect canonical/OG/schema URLs, robots and sitemaps. Do not connect `udasinafoundation.org` without approval.
 
-Deploy generated `dist/_headers`, not only its source: the build adds exact SHA-256 hashes for inline scripts/JSON-LD. CSP uses `default-src 'self'`; no unsafe-inline/unsafe-eval; same-origin scripts/styles/fonts; Web3Forms-only submission/connect permission; frame-ancestors none; object-src none; base-uri self; upgrade-insecure-requests. Also: HSTS `max-age=31536000; includeSubDomains`, nosniff, strict-origin-when-cross-origin, camera/microphone/geolocation disabled, X-Frame-Options DENY and COOP same-origin. Verify actual production responses with `curl -I` and the browser console. Rebuild rather than weakening CSP when markup changes. Review Cloudflare's response-header limit if significantly expanding structured data.
+Deploy generated `dist/_headers`, not only its source: the build adds exact SHA-256 hashes for any executable inline script (JSON-LD is data and is not hashed; the current build has no inline scripts, so no hashes), and adds third-party hosts only for services the built pages actually load (see Stage 2 below). CSP uses `default-src 'self'`; no unsafe-inline/unsafe-eval; same-origin scripts/styles/fonts; Web3Forms-only submission/connect permission; frame-ancestors none; object-src none; base-uri self; upgrade-insecure-requests. Also: HSTS `max-age=31536000; includeSubDomains`, nosniff, strict-origin-when-cross-origin, camera/microphone/geolocation disabled, X-Frame-Options DENY and COOP same-origin. Verify actual production responses with `curl -I` and the browser console. Rebuild rather than weakening CSP when markup changes. Review Cloudflare's response-header limit if significantly expanding structured data.
 
 ## Contact and remaining inputs
 
 Endpoint: `https://api.web3forms.com/submit`; source key: `REPLACE_WITH_WEB3FORMS_KEY`. Supply a verified **public** destination access key as `PUBLIC_WEB3FORMS_ACCESS_KEY` (GitHub Actions repository variable or Cloudflare build variable), then rebuild. This is a public identifier, not a private API token. With the placeholder, valid attempts explain nothing was sent and make no request. The action and hidden `access_key` remain wired to Web3Forms; only replacing the key is needed to enable delivery. All editable fields and the submit button start in a disabled fieldset and are enabled only after the JavaScript submission guard is installed, so disabling JavaScript cannot post the placeholder or personal details. Required/type/maxlength validation, Web3Forms `botcheck` honeypot and text-only status feedback are present. Keep provider-side validation/abuse protection enabled too.
 
-**Pending-at-launch:** enable Cloudflare Turnstile through the supported Web3Forms integration, configure its widget and verify server-side token validation. Add only necessary `challenges.cloudflare.com` script/frame/connect CSP permissions once configured; never broadly relax CSP. Test success, provider failure and spam blocking against the real inbox. Publish a privacy/retention notice reflecting actual Foundation handling before collecting enquiries.
+**Pending-at-launch:** enable hCaptcha through the supported Web3Forms integration (see Stage 2 below) and verify server-side token validation; never broadly relax CSP. Test success, provider failure and spam blocking against the real inbox. Publish a privacy/retention notice reflecting actual Foundation handling before collecting enquiries.
 
 Confirm Foundation email, phone, address, ANANTA YouTube URL, notification service, research leads/governance/funding, programme details and client photos. Unverified contact details show only “To be confirmed”, never raw source placeholders. ANANTA notify is honestly disabled. Configure the verified channel in `src/data/ananta.ts`; the layout derives `sameAs` from that same source only when live. The episode array is intentionally empty. See the data-only launch procedure below.
 
@@ -73,8 +73,8 @@ Confirm Foundation email, phone, address, ANANTA YouTube URL, notification servi
 3. Verify HSTS/all security headers on the final host; every relevant subdomain must support HTTPS before relying on includeSubDomains.
 4. Enable **Bot Fight Mode** where supported by the selected product/plan; test legitimate users/crawlers.
 5. Enable registrar account **2FA**, protect recovery and review Cloudflare/GitHub security.
-6. Configure and test **Turnstile**; restrict the public form key to final domains where supported.
-7. **Cloudflare Web Analytics placeholder only:** no live beacon or fake token exists. Enable cookieless analytics using the real site configuration at launch, permit only required CSP hosts and avoid duplicate injection.
+6. Configure and test **hCaptcha** (Web3Forms' shared sitekey); restrict the public form key to final domains where supported.
+7. **Cloudflare Web Analytics:** off by default. Set `PUBLIC_CF_ANALYTICS_TOKEN` to the real site token at launch; the beacon and its CSP hosts are then added by the build. Avoid duplicate injection through the Cloudflare dashboard.
 
 Never commit private keys, inbox credentials or private API tokens. `.gitignore` covers `.env` and `.env.*`; only a credential-free `.env.example` is permitted. Never put private credentials in PUBLIC_ variables.
 
@@ -102,7 +102,7 @@ Never commit private keys, inbox credentials or private API tokens. `.gitignore`
 
 The 52-cell cadence and five learning labels are explicitly **proposed**, not confirmed release dates, produced episodes, approved allocations or an operational studio. No new institutional claims, legal-policy links, research PDFs or imaginary facilities are invented to fill the design mock-up.
 
-All photography is the supplied generated v2 set in `src/assets/v2` (12 masters), mapped to placements in `src/data/plates.ts` and rendered through `src/components/Plate.astro`. No third-party or stock imagery is used and no credit lines appear on pages. Provenance is in [image credits](docs/image-credits.md); placements, crops, exported sizes and budgets are in [imagery QC](docs/imagery-qc.md).
+All photography is the supplied generated v2 set in `src/assets/v2` (15 masters), mapped to placements in `src/data/plates.ts` and rendered through `src/components/Plate.astro`. No third-party or stock imagery is used and no credit lines appear on pages. Provenance is in [image credits](docs/image-credits.md); placements, crops, exported sizes and master-resolution limits are in [imagery QC](docs/imagery-qc.md).
 
 Benchmarks inspected: Broad Institute research areas, Allen Institute, HHMI, Wellcome Leap and Flatiron/Simons; MIT Media Lab groups returned 403. Applied research-led hierarchy, grouped navigation, real credited photography, method/output transparency, refined editorial typography and generous navy/ivory layouts rather than wellness imagery/gradients. This does not imply comparable institutional scale, facilities or achievements.
 
@@ -120,8 +120,9 @@ The ANANTA notification form is rendered only when ANANTA is live, `notification
 
 ## Stage 2: captcha, analytics, fallback route, privacy and 404
 
-- **hCaptcha (Web3Forms' native captcha).** The widget and `https://js.hcaptcha.com/1/api.js` render only when the form is open **and** `PUBLIC_HCAPTCHA_SITE_KEY` (a public site key) is set at build time; see `src/data/enquiries.ts`. With no key the form keeps its honeypot only, and with no Web3Forms key there is no form at all. No key is stored in this repository. Verify server-side token validation in the Web3Forms dashboard before launch.
-- **CSP allowances** (`public/_headers`): `https://hcaptcha.com` and `https://*.hcaptcha.com` in `script-src`, `frame-src` and `connect-src` for hCaptcha; `https://static.cloudflareinsights.com` in `script-src` and `connect-src` for Cloudflare Web Analytics. No analytics beacon is included in the build; if the beacon reports to `cloudflareinsights.com` on the final zone, add that host to `connect-src` when analytics is switched on. Cloudflare Turnstile remains an option: it would need `https://challenges.cloudflare.com` in the same three directives instead of the hCaptcha hosts.
-- **Fallback enquiry route.** Contact always renders an enquiry-route line (`#enquiry-route`). It shows a `mailto:` link only when `PUBLIC_ENQUIRY_EMAIL` holds the Foundation's verified address; otherwise it says the address will be published once verified. Never put an unverified address there.
-- **Privacy.** `/privacy/` is linked from the footer ("Privacy & Terms") and from the consent note under the form. Update it if the launch services differ from Web3Forms, hCaptcha and Cloudflare Web Analytics.
-- **404.** `src/pages/404.astro` builds `404.html`, is `noindex` and is excluded from the sitemap. GitHub Pages and Cloudflare Pages both serve it for unknown paths.
+- **hCaptcha (Web3Forms' native captcha).** The widget and `https://js.hcaptcha.com/1/api.js` render only when the form is open **and** `PUBLIC_HCAPTCHA_SITE_KEY` is set at build time; see `src/data/enquiries.ts`. The value **must be Web3Forms' shared free-tier sitekey, `50b2fe65-b00b-4b9e-ad62-3ba471098be2`**. Web3Forms verifies the token server-side against its own hCaptcha account, so a sitekey from a custom hCaptcha account passes in the browser and is then rejected on submission. Both forms (Contact and the ANANTA notification form) refuse to submit without an `h-captcha-response` token ("Please complete the verification check before submitting.") and call `hcaptcha.reset()` after a successful submission and after a provider rejection. With no key the form keeps its honeypot only, and with no Web3Forms key there is no form at all. No key is stored in this repository. Not yet tested against the live provider.
+- **Conditional CSP.** `public/_headers` holds the strict default: `script-src 'self'`, `style-src 'self'`, `connect-src 'self' https://api.web3forms.com`, `frame-src 'none'`. `scripts/security-headers.mjs` widens it only for what the built pages load: `https://hcaptcha.com https://*.hcaptcha.com` in `script-src`, `style-src`, `frame-src` and `connect-src` only when a built page includes `js.hcaptcha.com`; `https://static.cloudflareinsights.com` in `script-src` and `https://cloudflareinsights.com` in `connect-src` only when the analytics beacon is in the build (`PUBLIC_CF_ANALYTICS_TOKEN`); `https://www.youtube-nocookie.com` in `frame-src` only for a live ANANTA build.
+- **`style-src-attr 'unsafe-inline'` is not included.** hCaptcha's published CSP guidance lists only its two hosts for `script-src`, `frame-src`, `style-src` and `connect-src`. The widget does set inline style attributes on its container, so check the browser console with the real key before launch; if violations appear, add `style-src-attr 'unsafe-inline'` inside the same hCaptcha condition in `scripts/security-headers.mjs`, never to the default policy.
+- **Enquiry email.** When `PUBLIC_ENQUIRY_EMAIL` holds the Foundation's verified address, Contact shows a `mailto:` link in its hero and the privacy notice names it. Without it no address is shown. Never put an unverified address there.
+- **Privacy.** `/privacy/` is linked from the footer ("Privacy & Terms") and from the consent note under the form. Its analytics and spam-protection paragraphs follow the build flags above. Update it if the launch services differ from Web3Forms, hCaptcha and Cloudflare Web Analytics.
+ `src/pages/404.astro` builds `404.html`, is `noindex` and is excluded from the sitemap. GitHub Pages and Cloudflare Pages both serve it for unknown paths.

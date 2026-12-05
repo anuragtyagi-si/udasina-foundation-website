@@ -355,3 +355,47 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .uf-legal h2{font-size:1.5rem;margin:32px 0 8px}.uf-legal h2:first-child{margin-top:0}
 .uf-notfound{padding-block:72px 96px}
 .uf-notfound .uf-end{margin-top:28px}
+
+/* Stage 2 fix round (Principal design review, 5 Dec 2026) */
+@media (max-width:389.98px){.uf-hero .uf-motto{white-space:nowrap;font-size:10.5px;letter-spacing:.14em;gap:8px}.uf-hero .uf-motto i{width:14px}}
+.uf-ananta .uf-eyebrow-dark,.uf-ananta .uf-ananta-line{display:flex;justify-content:center;width:fit-content;max-width:100%;margin-inline:auto;text-align:center}
+.uf-ananta-actions{align-items:center}
+.uf-ananta-actions .action-text{color:var(--uf-ink-dark-primary)}
+@media (min-width:1024px){
+ .uf-pillars[data-filter=science] .uf-pillar-grid,.uf-pillars[data-filter=wisdom] .uf-pillar-grid{grid-template-columns:1fr 1fr;max-width:880px;margin-inline:auto}
+ .uf-pillars[data-filter=nature] .uf-pillar-grid{grid-template-columns:repeat(6,1fr)}
+ .uf-pillars[data-filter=nature] .uf-pillar{grid-column:span 2}
+ .uf-pillars[data-filter=nature] .uf-pillar[data-n="10"]{grid-column:2/span 2}
+}
+.pillar-hero.uf-page-hero h1{font-family:var(--uf-font-serif);font-weight:400;font-size:34px;line-height:1.14;letter-spacing:-.01em;color:var(--uf-ink-dark-primary);max-width:22ch}
+@media (min-width:1024px){.pillar-hero.uf-page-hero h1{font-size:52px;line-height:1.08}}
+.category-card h2{font-family:var(--uf-font-serif);font-weight:500;font-size:22px;line-height:1.2;letter-spacing:0}
+@media (min-width:1024px){.category-card h2{font-size:26px}}
+.status,.compact .status,.output-row .status,.uf-pillar-tag,.pillar-number{font-size:11px;letter-spacing:.08em}
+.pillar-hero .breadcrumb{font-size:12px;margin-bottom:8px;display:flex;flex-wrap:wrap;align-items:center;gap:0 8px}
+.pillar-hero .breadcrumb a,.pillar-hero .breadcrumb [aria-current]{display:inline-flex;align-items:center;padding-block:14px;min-height:44px}
+.brief dt,.uf-output-list span{font-size:12px}
+.pillar-sidebar{display:grid;gap:20px;align-content:start}
+.pillar-sidebar .sidebar-row{position:static;display:block;padding-top:16px;border-top:1px solid var(--uf-border-light)}
+.pillar-sidebar .sidebar-row h2{margin-bottom:6px}
+.pillar-sidebar .sidebar-row .action{margin:0;padding:0}
+.flagship .uf-milestones{list-style:none;padding:0;counter-reset:ms;display:grid;gap:12px}
+.flagship .uf-milestones li{counter-increment:ms;display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;padding:0}
+.flagship .uf-milestones li::before{content:counter(ms,decimal-leading-zero);font-family:var(--uf-font-serif);font-size:20px;line-height:1.3;color:var(--uf-gold-400)}
+.uf-output-list{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid var(--uf-border-light)}
+.uf-output-list li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px 20px;padding-block:18px;border-bottom:1px solid var(--uf-border-light);font-size:16px;line-height:1.55;scroll-margin-top:calc(var(--header-height) + 80px)}
+.uf-output-list span{font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--uf-ink-muted);padding-top:3px}
+.uf-output-list .card-link{display:inline-flex;margin-left:10px;font-size:13px}
+@media (max-width:639.98px){.uf-output-list li{grid-template-columns:1fr;gap:4px}.uf-output-list .card-link{display:flex;margin:8px 0 0}}
+@media (max-width:479.98px){.uf-tagline p{display:grid;grid-template-columns:auto auto;justify-content:center;gap:8px 28px;text-align:center}.uf-tagline i{display:none}}
+@media (min-width:1024px){.uf-split-head{top:120px}}
+.menu-toggle,.menu-toggle span{font-size:12px}
+.uf-collab-foot,.uf-collab .uf-collab-foot{grid-template-columns:1fr;max-width:760px;margin-inline:auto;text-align:center}
+.uf-collab-foot .action{justify-content:center}
+@media (min-width:1024px){.uf-page-hero.uf-hero-half .uf-page-hero-grid{grid-template-columns:1fr 1fr;gap:64px}}
+.uf-page-hero .link-row{align-items:center;gap:12px 24px;margin-top:28px}
+.uf-page-hero .action-text{color:var(--uf-ink-dark-primary)}
+.uf-hero-mail{display:flex;gap:10px;align-items:center;margin-top:20px;color:var(--uf-ink-dark-secondary)}
+.uf-hero-mail a{color:var(--uf-gold-400);text-decoration:underline;text-underline-offset:4px}
+.uf-contact-line{margin-top:40px;padding-top:24px;border-top:1px solid var(--uf-border-light)}
+.uf-levels-plate{margin-top:24px}.uf-levels-plate .plate{border-radius:8px}

@@ -20,7 +20,10 @@ All photography on the site is the **generated v2 image set** supplied for Redes
 | regeneration.jpg | 1672×941 | Young forest path in morning light |
 | ananta-studio.jpg | 1672×941 | Two armchairs, bookshelves and a camera |
 | collaboration.jpg | 1672×941 | Researchers around a table |
-| about.jpg | 1672×941 | Glass-fronted building at dusk |
+| about-archive.jpg | 1672×941 | Hands turning an atlas page in a library |
+| section1-study.jpg | 1672×941 | Woman reading at a desk by a window |
+| pillar13-ai.jpg | 1672×941 | Researcher studying printed charts at a desk |
+| get-involved.jpg | 1672×941 | Two colleagues talking in a stone colonnade |
 
 ## Other artwork
 

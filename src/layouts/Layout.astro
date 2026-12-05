@@ -14,6 +14,7 @@ import '../styles/v2.css';
 import { Menu, X, ChevronDown, BookOpen, Handshake, Layers } from '@lucide/astro';
 import { ananta, anantaLive } from '../data/ananta';
 import { clusters, pillars, pillarUrl, url } from '../data/pillars';
+import { analyticsToken } from '../data/enquiries';
 interface Props { title: string; description: string; noindex?: boolean; }
 const {title,description,noindex=false}=Astro.props;
 const canonical=new URL(Astro.url.pathname,Astro.site);
@@ -52,7 +53,7 @@ const structuredData = {'@context':'https://schema.org','@graph':[
    <nav id="main-navigation" aria-label="Main navigation">
     {nav.map(([label,path])=>path==='research/' ? <div class="research-nav">
      <a class:list={['nav-link',{'active':active(path)}]} href={url(path)} aria-current={current(path)?'page':undefined}>{label}</a>
-     <button class="research-toggle" aria-expanded="false" aria-controls="research-mega"><Layers size={15} aria-hidden="true"/><span>Clusters</span><ChevronDown class="toggle-state" size={14} aria-hidden="true"/></button>
+     <button class="research-toggle" aria-expanded="false" aria-controls="research-mega"><Layers size={15} aria-hidden="true"/><span>Initiatives</span><ChevronDown class="toggle-state" size={14} aria-hidden="true"/></button>
      <div id="research-mega" class="mega-menu" hidden><div class="container"><div class="mega-grid">{clusters.map(c=><div><a class="mega-title" href={url(`research/#cluster-${c.id}`)}>{c.id} · {c.title}</a>{pillars.filter(p=>p.cluster===c.id).map(p=><a href={pillarUrl(p)}><span>{String(p.number).padStart(2,'0')}</span>{p.title}</a>)}</div>)}</div><a class="mega-all" href={url('research/')}><BookOpen size={17} aria-hidden="true"/>All 13 research pillars</a></div></div>
     </div> : path==='get-involved/' ? <a class:list={['nav-cta',{'active':active(path)}]} href={url(path)} aria-current={current(path)?'page':undefined}><Handshake size={16} stroke-width={1.75} aria-hidden="true"/>{label}</a>
      : <a class:list={['nav-link',{'active':active(path)},{'nav-flagship':path==='ananta/'}]} href={url(path)} aria-current={current(path)?'page':undefined}>{label}</a>)}
@@ -148,4 +149,4 @@ const structuredData = {'@context':'https://schema.org','@graph':[
    document.querySelectorAll('[data-ambient]').forEach(el=>ambient.observe(el));
   }
  </script>
-</body></html>
+{analyticsToken&&<script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({token:analyticsToken})}></script>}</body></html>

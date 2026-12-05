@@ -2,18 +2,14 @@
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
 import Action from '../components/Action.astro';
-import Plate from '../components/Plate.astro';
 import { content,seo,url } from '../data/pillars';
 import { enquiriesOpen, enquiryCopy } from '../data/enquiries';
-import { Microscope,Building,Stethoscope,GraduationCap,BookOpen,Handshake,Users,Sprout,Info } from '@lucide/astro';
+import { Microscope,Building,Stethoscope,GraduationCap,BookOpen,Handshake,Users,Sprout } from '@lucide/astro';
 const icons=[Microscope,Building,Stethoscope,GraduationCap,BookOpen,Handshake,Users,Sprout];
 const id=(i:number)=>`contribute-${i+1}`;
 ---
 <Layout {...seo('Get Involved')}>
- <PageHero eyebrow="COLLABORATION & SOCIETAL PARTICIPATION" title="Bring Your Knowledge. Contribute to a Shared Purpose." description="The ways the Foundation intends to work with others.">
-  {!enquiriesOpen&&<p class="status-note"><Info size={16} aria-hidden="true"/><span><strong>Enquiries are not open yet.</strong> The routes below describe intended forms of participation; none can be registered until a verified contact route is published.</span></p>}
-  
- </PageHero>
- <section class="uf-section uf-ivory uf-collab"><div class="container"><div class="category-grid">{content.categories.map((c,i)=>{const Icon=icons[i];return <article class="category-card" id={id(i)}><Icon size={28} stroke-width={1.4} aria-hidden="true"/><h2>{c.title}</h2><p class="category-subtitle">{c.subtitle}</p><p>{enquiryCopy(c.description)}</p>{enquiriesOpen?<Action href={url(`contact/?category=${encodeURIComponent(c.enquiryCategory)}`)} icon="mail" variant="text">{c.cta}</Action>:<p class="card-status"><span class="status">Not open yet</span>Enquiries for this route are not being accepted.</p>}</article>})}</div>
- <div class="uf-feature-plate" data-reveal="plate"><Plate name="collaboration" ratio={[21,9]} mobile={{ratio:[16,9]}} sizes="(max-width: 1320px) calc(100vw - 80px), 1240px"/></div><div class="section-end">{enquiriesOpen?<Action href={url('contact/')} icon="mail">Contact the Foundation</Action>:<Action href={url('contact/')} icon="shield" variant="outline">View enquiry status</Action>}<Action href={url('research/')} icon="research" variant="text">Read the proposed research framework</Action></div></div></section>
+ <PageHero eyebrow="COLLABORATION & SOCIETAL PARTICIPATION" title="Bring Your Knowledge. Contribute to a Shared Purpose." description="The ways the Foundation intends to work with others." plate="involved"/>
+ <section class="uf-section uf-ivory uf-collab"><div class="container"><div class="category-grid">{content.categories.map((c,i)=>{const Icon=icons[i];return <article class="category-card" id={id(i)}><Icon size={28} stroke-width={1.4} aria-hidden="true"/><h2>{c.title}</h2><p class="category-subtitle">{c.subtitle}</p><p>{enquiryCopy(c.description)}</p>{enquiriesOpen?<Action href={url(`contact/?category=${encodeURIComponent(c.enquiryCategory)}`)} icon="mail" variant="text">{c.cta}</Action>:null}</article>})}</div>
+ <p class="uf-contact-line"><Action href={url('contact/')} icon="mail" variant="text">{enquiriesOpen?'Contact the Foundation':'Correspondence with the Foundation'}</Action></p></div></section>
 </Layout>

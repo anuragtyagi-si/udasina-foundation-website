@@ -3,25 +3,25 @@ import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
 import Action from '../components/Action.astro';
 import { seo, url } from '../data/pillars';
-import { enquiriesOpen, enquiryEmail } from '../data/enquiries';
+import { enquiriesOpen, enquiryEmail, captchaEnabled, analyticsToken } from '../data/enquiries';
 ---
 <Layout {...seo('Privacy')}>
  <PageHero eyebrow="PRIVACY &amp; TERMS" title="Privacy Notice" description="What this website collects, why, and what it does not do."/>
  <section class="uf-section uf-ivory"><div class="container uf-legal">
   <h2>Enquiry form</h2>
-  <p>{enquiriesOpen ? 'The enquiry form collects' : 'The enquiry form is not open yet, so this website currently collects no personal information. When it opens, it will collect'} your name, your email address and your message, together with the organisation and enquiry category if you choose to give them. The form is delivered through Web3Forms, a form-handling service, which passes your message to the Foundation.</p>
+  <p>{enquiriesOpen ? 'The enquiry form collects' : 'The enquiry form opens with the Foundation\'s public launch; until then this website collects no personal information. When it opens, it will collect'} your name, your email address and your message, together with the organisation and enquiry category if you choose to give them. The form is delivered through Web3Forms, a form-handling service, which passes your message to the Foundation.</p>
   <h2>Why it is collected</h2>
   <p>The only purpose is to respond to your enquiry. Your details are not used for marketing and are not sold or shared for advertising.</p>
   <h2>How long it is kept</h2>
   <p>Enquiries are kept only for as long as they are needed to respond to you.</p>
   <h2>Cookies and tracking</h2>
-  <p>This website sets no cookies and uses no advertising or cross-site trackers. Fonts, images and scripts are served from this website itself.</p>
+  <p>This website sets no cookies and uses no advertising or cross-site trackers. Fonts, images and the website's own scripts are served from this website itself. External scripts load only when spam protection or analytics are active, as described below.</p>
   <h2>Analytics</h2>
-  <p>At launch the Foundation intends to use Cloudflare Web Analytics, a privacy-friendly service that counts visits without cookies and without building visitor profiles. It is not active on this preview.</p>
+  <p>{analyticsToken ? 'This website uses Cloudflare Web Analytics, a privacy-friendly service that counts visits without cookies and without building visitor profiles. Its script is loaded from Cloudflare.' : 'At launch the Foundation intends to use Cloudflare Web Analytics, a privacy-friendly service that counts visits without cookies and without building visitor profiles. It is not active on this version of the website.'}</p>
   <h2>Spam protection</h2>
-  <p>When the form opens it may show a captcha check to prevent automated abuse. The captcha provider processes the technical data needed to tell people from automated traffic.</p>
+  <p>{captchaEnabled ? 'The enquiry form shows an hCaptcha check to prevent automated abuse. Its script is loaded from hCaptcha, which processes the technical data needed to tell people from automated traffic.' : 'When the form opens it may show an hCaptcha check to prevent automated abuse. hCaptcha would then load its own script and process the technical data needed to tell people from automated traffic. It is not active on this version of the website.'}</p>
   <h2>Questions and requests</h2>
-  <p>{enquiryEmail ? <>To ask about, correct or delete information you have sent, write to the Foundation at <a href={`mailto:${enquiryEmail}`}>{enquiryEmail}</a>.</> : <>To ask about, correct or delete information you have sent, use the Foundation's published enquiry route on the <a href={url('contact/')}>Contact page</a>. That route is not open yet.</>}</p>
+  <p>{enquiryEmail ? <>To ask about, correct or delete information you have sent, write to the Foundation at <a href={`mailto:${enquiryEmail}`}>{enquiryEmail}</a>.</> : <>To ask about, correct or delete information you have sent, use the Foundation's published enquiry route on the <a href={url('contact/')}>Contact page</a>.</>}</p>
   <h2>Terms of use</h2>
   <p>Material on this website is shared for educational and scholarly discussion. It is not medical advice and should not be used in place of advice from a qualified professional.</p>
   <div class="uf-end"><Action href={url('contact/')} icon="mail" variant="outline">Contact &amp; Enquiries</Action><Action href={url('')} icon="home" variant="text">Return Home</Action></div>

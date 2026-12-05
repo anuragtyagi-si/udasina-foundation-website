@@ -18,9 +18,24 @@ async function scan(dir) {
  }
 }
 await scan('dist');
-// Only a data-enabled live build allows the privacy-enhanced click-to-load iframe.
-const live=(await readFile('dist/ananta/index.html','utf8')).includes('data-video=');
-const source=(await readFile('public/_headers','utf8')).replace("frame-src https://hcaptcha.com",live?"frame-src https://www.youtube-nocookie.com https://hcaptcha.com":"frame-src https://hcaptcha.com");
-await writeFile('dist/_headers',source.replace("script-src 'self'",`script-src 'self' ${[...hashes].join(' ')}`));
-console.log(`Cloudflare security headers generated with ${hashes.size} CSP hashes; no unsafe-inline.`);
+// Third-party hosts are added only for what the built pages actually load.
+const read=p=>readFile(p,'utf8').catch(()=>'');
+const [anantaHtml,contactHtml,homeHtml]=await Promise.all(['dist/ananta/index.html','dist/contact/index.html','dist/index.html'].map(read));
+const video=anantaHtml.includes('data-video='); // privacy-enhanced click-to-load iframe, live builds only
+const captcha=[contactHtml,anantaHtml].some(h=>h.includes('js.hcaptcha.com'));
+const analytics=homeHtml.includes('static.cloudflareinsights.com');
+const HCAPTCHA='https://hcaptcha.com https://*.hcaptcha.com';
+const add={'script-src':[...hashes],'style-src':[],'connect-src':[],'frame-src':[]};
+if(captcha) for(const d of Object.keys(add)) add[d].push(HCAPTCHA);
+if(analytics){add['script-src'].push('https://static.cloudflareinsights.com');add['connect-src'].push('https://cloudflareinsights.com');}
+if(video) add['frame-src'].push('https://www.youtube-nocookie.com');
+let headers=await readFile('public/_headers','utf8');
+for(const [directive,extra] of Object.entries(add)){
+ if(!extra.length) continue; // nothing to add: leave the strict default untouched (no stray spaces)
+ const pattern=new RegExp(`${directive} ([^;]*)`);
+ if(!pattern.test(headers)) throw new Error(`CSP directive ${directive} missing from public/_headers`);
+ headers=headers.replace(pattern,(_,value)=>`${directive} ${[...value.split(' ').filter(v=>v&&v!=="'none'"),...extra].join(' ')}`);
+}
+await writeFile('dist/_headers',headers);
+console.log(`Cloudflare security headers generated with ${hashes.size} CSP hashes; no unsafe-inline; hCaptcha ${captcha?'allowed':'off'}; analytics ${analytics?'allowed':'off'}.`);
 await copyFile('dist/sitemap-index.xml','dist/sitemap.xml');
