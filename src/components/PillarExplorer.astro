@@ -32,5 +32,14 @@ const ClusterHeading=compact?'h3':'h2';
    select(hash);requestAnimationFrame(()=>document.getElementById(`cluster-${hash}`)?.scrollIntoView());
   }};
   selectHash();window.addEventListener('hashchange',selectHash);
+  // Clicking the current fragment does not emit hashchange; still reveal its cluster.
+  document.addEventListener('click',event=>{
+   const link=(event.target as HTMLElement).closest<HTMLAnchorElement>('a[href]');
+   if(!link)return;
+   const target=new URL(link.href,window.location.href);
+   if(target.origin===window.location.origin&&target.pathname===window.location.pathname&&/^#cluster-[A-D]$/.test(target.hash)){
+    select(target.hash.slice(-1));requestAnimationFrame(()=>document.getElementById(target.hash.slice(1))?.scrollIntoView());
+   }
+  });
  });
 </script>
