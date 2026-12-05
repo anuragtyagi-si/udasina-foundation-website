@@ -28,11 +28,11 @@ const ClusterHeading=compact?'h3':'h2';
    const result=explorer.querySelector('.filter-result');if(result)result.textContent=`Showing ${count} research pillars.`;
   };
   const clusterFromHash=(hash:string)=>/^#cluster-([A-D])$/.exec(hash)?.[1];
-  const reveal=(cluster:string,focus=false)=>{
+  const reveal=(cluster:string,focus=false,behavior:ScrollBehavior='auto')=>{
    select(cluster);
    const heading=explorer.querySelector<HTMLElement>(`#cluster-${cluster}`);
    if(focus)heading?.focus({preventScroll:true});
-   heading?.scrollIntoView({block:'start'});
+   heading?.scrollIntoView({block:'start',behavior});
   };
   buttons.forEach(b=>b.addEventListener('click',()=>{
    const filter=b.dataset.filter!;
@@ -54,10 +54,17 @@ const ClusterHeading=compact?'h3':'h2';
   });
   window.addEventListener('hashchange',()=>{
    const cluster=clusterFromHash(location.hash);
-   if(cluster)reveal(cluster,true);
+   if(cluster){
+    select(cluster);
+    // Align after native history restoration; a pending smooth scroll can be
+    // overridden on short viewports and leave the focused heading off screen.
+    requestAnimationFrame(()=>{
+     if(clusterFromHash(location.hash)===cluster)reveal(cluster,true,'instant');
+    });
+   }
    else if(!location.hash)select('all');
   });
   const initial=clusterFromHash(location.hash);
-  if(initial){select(initial);requestAnimationFrame(()=>reveal(initial));}
+  if(initial){select(initial);requestAnimationFrame(()=>reveal(initial,false,'instant'));}
  });
 </script>
