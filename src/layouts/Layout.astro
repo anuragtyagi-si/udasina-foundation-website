@@ -1,0 +1,66 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/fraunces';
+import interFont from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import frauncesFont from '@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2?url';
+import '../styles/global.css';
+import { Menu, X, ChevronDown, BookOpen, Mail } from '@lucide/astro';
+import { clusters, pillars, pillarUrl, url } from '../data/pillars';
+interface Props { title: string; description: string; }
+const {title,description}=Astro.props;
+const canonical=new URL(Astro.url.pathname,Astro.site);
+const image=new URL(url('og-image.png'),Astro.site);
+const nav=[['Home',''],['About Us','about/'],['Research Pillars','research/'],['ANANTA','ananta/'],['Get Involved','get-involved/'],['Contact','contact/']];
+const active=(path:string)=>path ? Astro.url.pathname.startsWith(url(path)) : Astro.url.pathname===url('');
+// ANANTA sameAs is intentionally omitted until its official YouTube URL is confirmed.
+const anantaSameAs: string[] = [];
+const structuredData = {'@context':'https://schema.org','@graph':[
+ {'@type':'NGO','@id':new URL(url('#organisation'),Astro.site).href,name:'Udasina Foundation',url:new URL(url(''),Astro.site).href,logo:new URL(url('logo.jpg'),Astro.site).href,...(anantaSameAs.length?{sameAs:anantaSameAs}:{})},
+ {'@type':'WebSite','@id':new URL(url('#website'),Astro.site).href,name:'Udasina Foundation',url:new URL(url(''),Astro.site).href,inLanguage:'en-GB'},
+]};
+---
+<!doctype html>
+<html lang="en-GB"><head>
+ <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+ <link rel="preload" href={interFont} as="font" type="font/woff2" crossorigin/>
+ <link rel="preload" href={frauncesFont} as="font" type="font/woff2" crossorigin/>
+ <title>{title}</title><meta name="description" content={description}/><meta name="theme-color" content="#0A1628"/>
+ <link rel="canonical" href={canonical}/><link rel="icon" type="image/jpeg" href={url('logo.jpg')}/><link rel="apple-touch-icon" href={url('logo.jpg')}/>
+ <meta property="og:type" content="website"/><meta property="og:locale" content="en_GB"/><meta property="og:site_name" content="Udasina Foundation"/>
+ <meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/><meta property="og:image" content={image}/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content="Udasina Foundation — Ancient Wisdom, Modern Science"/>
+ <meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content={title}/><meta name="twitter:description" content={description}/><meta name="twitter:image" content={image}/>
+ <link rel="sitemap" href={url('sitemap.xml')}/>
+ <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g,'\\u003c')}/>
+ <slot name="head"/>
+</head><body>
+ <a class="skip-link" href="#main">Skip to content</a>
+ <div class="utility"><div class="container"><span>ANCIENT WISDOM · MODERN SCIENCE</span><span>For a Healthier Planet</span></div></div>
+ <header class="site-header">
+  <div class="container header-inner">
+   <a class="brand" href={url('')} aria-label="UDASINA FOUNDATION home"><img src={url('logo.jpg')} alt="Udasina Foundation seal" width="72" height="72"/><span>UDASINA{' '}<span class="brand-sub">FOUNDATION</span></span></a>
+   <button class="menu-toggle" aria-expanded="false" aria-controls="main-navigation"><Menu class="menu-open" size={23} aria-hidden="true"/><X class="menu-close" size={23} aria-hidden="true"/><span>Menu</span></button>
+   <nav id="main-navigation" aria-label="Main navigation">
+    {nav.map(([label,path])=>path==='research/' ? <div class="research-nav"><a class:list={['nav-link',{'active':active(path)}]} href={url(path)} aria-current={active(path)?'page':undefined}>{label}</a><button class="research-toggle" aria-label="Show research clusters" aria-expanded="false" aria-controls="research-mega"><ChevronDown size={15} aria-hidden="true"/></button></div> : <a class:list={['nav-link',{'active':active(path)},{'nav-contact':path==='contact/'}]} href={url(path)} aria-current={active(path)?'page':undefined}>{path==='contact/'&&<Mail size={15} aria-hidden="true"/>}{label}</a>)}
+   </nav>
+  </div>
+  <div id="research-mega" class="mega-menu" hidden><div class="container"><div class="mega-grid">{clusters.map(c=><div><a class="mega-title" href={url(`research/#cluster-${c.id}`)}>{c.id} · {c.title}</a>{pillars.filter(p=>p.cluster===c.id).map(p=><a href={pillarUrl(p)}><span>{String(p.number).padStart(2,'0')}</span>{p.title}</a>)}</div>)}</div><a class="mega-all" href={url('research/')}><BookOpen size={17} aria-hidden="true"/>All 13 research pillars</a></div></div>
+ </header>
+ <main id="main" tabindex="-1"><slot/></main>
+ <footer class="site-footer"><div class="container">
+  <div class="footer-top"><div class="footer-identity"><a class="brand footer-brand" href={url('')}><img src={url('logo.jpg')} alt="Udasina Foundation seal" width="80" height="80"/><span>UDASINA<span class="brand-sub">FOUNDATION</span></span></a><p class="footer-tagline">Awaken Within.<br/>Transform the World.</p><p>Science · Consciousness · Life · Nature</p></div>
+  <div><h2 class="footer-heading">Explore the Foundation</h2>{nav.slice(1).map(([label,path])=><a href={url(path)}>{label}</a>)}</div>
+  <div class="footer-research"><h2 class="footer-heading">Our research framework</h2>{clusters.map(c=><div><a href={url(`research/#cluster-${c.id}`)}>{c.title}</a><div class="footer-pillar-numbers">{pillars.filter(p=>p.cluster===c.id).map(p=><a href={pillarUrl(p)} aria-label={`Pillar ${String(p.number).padStart(2,'0')}: ${p.title}`}>{String(p.number).padStart(2,'0')}</a>)}</div></div>)}</div></div>
+  <div class="footer-bottom"><span>© {new Date().getFullYear()} Udasina Foundation. All rights reserved.</span><span>Ancient Wisdom · Modern Science · For a Healthier Planet</span></div>
+ </div></footer>
+ <script>
+  const menu=document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const nav=document.querySelector('#main-navigation');
+  const toggle=document.querySelector<HTMLButtonElement>('.research-toggle');
+  const mega=document.querySelector<HTMLElement>('#research-mega');
+  const closeMega=()=>{if(mega)mega.hidden=true;toggle?.setAttribute('aria-expanded','false');};
+  menu?.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav?.classList.toggle('is-open',open);if(!open)closeMega();});
+  toggle?.addEventListener('click',()=>{if(!mega)return;mega.hidden=!mega.hidden;toggle.setAttribute('aria-expanded',String(!mega.hidden));});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMega();menu?.setAttribute('aria-expanded','false');nav?.classList.remove('is-open');}});
+  document.addEventListener('click',e=>{if(!(e.target as HTMLElement).closest('.site-header'))closeMega();});
+ </script>
+</body></html>

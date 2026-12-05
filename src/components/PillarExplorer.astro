@@ -1,0 +1,33 @@
+---
+import { clusters, pillars } from '../data/pillars';
+import PillarCard from './PillarCard.astro';
+interface Props { compact?: boolean; }
+const {compact=false}=Astro.props;
+const ClusterHeading=compact?'h3':'h2';
+---
+<div class="pillar-explorer">
+ <div class="filters" role="group" aria-label="Filter research pillars by cluster">
+ <button type="button" data-filter="all" aria-pressed="true">All research <span>13</span></button>
+ {clusters.map(c=><button type="button" data-filter={c.id} aria-pressed="false"><span class="cluster-letter">{c.id}</span>{c.short}</button>)}
+ </div>
+ <p class="filter-result sr-only" aria-live="polite">Showing all 13 research pillars.</p>
+ {clusters.map(c=><section class="cluster-section" data-cluster={c.id} aria-labelledby={`cluster-${c.id}`}>
+ <div class="cluster-heading"><span class="cluster-id">{c.id}</span><div><ClusterHeading id={`cluster-${c.id}`}>{c.title}</ClusterHeading><p>{c.description}</p></div><span class="cluster-count">{c.members.length} pillars</span></div>
+ <div class:list={['pillar-grid',{'compact-grid':compact}]}>{pillars.filter(p=>p.cluster===c.id).map(p=><PillarCard pillar={p} compact={compact}/>)}</div>
+ </section>)}
+ {!compact && <p class="caption">Illustrative research photography: Unsplash; forest: Łukasz Szmigiel; water: kazuend. Images do not depict Foundation facilities.</p>}
+</div>
+<script>
+ document.querySelectorAll<HTMLElement>('.pillar-explorer').forEach(explorer=>{
+  const buttons=explorer.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const sections=explorer.querySelectorAll<HTMLElement>('[data-cluster]');
+  const select=(filter:string)=>{
+   let count=0;
+   sections.forEach(s=>{s.hidden=filter!=='all'&&s.dataset.cluster!==filter;if(!s.hidden)count+=s.querySelectorAll('.pillar-card').length;});
+   buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)));
+   const result=explorer.querySelector('.filter-result');if(result)result.textContent=`Showing ${count} research pillars.`;
+  };
+  buttons.forEach(b=>b.addEventListener('click',()=>select(b.dataset.filter!)));
+  const hash=window.location.hash.replace('#cluster-','');if(['A','B','C','D'].includes(hash))select(hash);
+ });
+</script>

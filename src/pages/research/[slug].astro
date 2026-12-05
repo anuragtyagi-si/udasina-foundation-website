@@ -1,0 +1,32 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Action from '../../components/Action.astro';
+import {pillars,pillarUrl,seo,url} from '../../data/pillars';
+export function getStaticPaths(){return pillars.map(p=>({params:{slug:p.slug},props:{pillar:p}}));}
+const {pillar:p}=Astro.props;
+const nn=String(p.number).padStart(2,'0');
+const related=pillars.filter(x=>(p.relatedPillars as readonly number[]).includes(x.number));
+const frontier=[1,3,4,6,13].includes(p.number);
+const breadcrumbs={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[
+ {'@type':'ListItem',position:1,name:'Home',item:new URL(url(''),Astro.site).href},
+ {'@type':'ListItem',position:2,name:'Research Pillars',item:new URL(url('research/'),Astro.site).href},
+ {'@type':'ListItem',position:3,name:p.title,item:new URL(pillarUrl(p),Astro.site).href},
+]};
+---
+<Layout {...seo(`Pillar ${nn}`)}>
+ <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbs).replace(/</g,'\\u003c')}/>
+ <section class="page-hero pillar-hero"><div class="container"><div class="breadcrumb"><a href={url('')}>Home</a><span>/</span><a href={url('research/')}>Research Pillars</a><span>/</span><span>Pillar {nn}</span></div><p class="eyebrow">GLOBAL RESEARCH PILLAR {nn}</p><h1>{p.title}</h1><p class="pillar-question">{p.question}</p><p class="pillar-essence">{p.essence}</p></div></section>
+ <nav class="pillar-subnav" aria-label="On this pillar page"><div class="container">{[['Overview','overview'],['Research themes','themes'],['Approach','approach'],['Measurement','measurement'],['Outputs','outputs'],['People','people'],['ANANTA','watch']].map(([label,id])=><a href={`#${id}`}>{label}</a>)}</div></nav>
+ <div class="container pillar-body"><aside class="pillar-sidebar"><div><span class="status">Proposed research</span><h2>CLUSTER {p.cluster}</h2><a href={url(`research/#cluster-${p.cluster}`)}>{p.clusterTitle}</a><p>Research questions and proposed programmes are presented as areas of inquiry, not established findings.</p><Action href={url(`contact/?pillar=${p.number}`)} icon="mail" variant="text">Discuss this pillar</Action></div></aside>
+ <div class="pillar-content"><section id="overview"><p class="eyebrow">THE RESEARCH VISION</p><h2>Research Vision</h2><p>{p.vision}</p><p class="pillar-essence">{p.outcome}</p></section>
+ <section id="themes"><p class="eyebrow">QUESTIONS ACROSS DISCIPLINES</p><h2>Research Themes & Focus</h2><div class="theme-grid">{p.subthemes.map((t,i)=><div class="theme-item"><span>THEME {String(i+1).padStart(2,'0')}</span><p><strong>{t}</strong></p></div>)}</div>{p.focus.length>4&&<ul>{p.focus.slice(4).map(f=><li>{f}</li>)}</ul>}</section>
+ <section id="approach"><p class="eyebrow">FROM QUESTION TO INVESTIGATION</p><h2>Approach & Methods</h2><p>{p.approach}</p><div class="flagship"><p class="eyebrow">PROPOSED FLAGSHIP PROJECT</p><h3>{p.flagshipTitle}</h3><h4>Goal</h4><p>{p.flagship}</p><h4>Approach</h4><p>{p.approach}</p><h4>Proposed milestones</h4><ol>{p.milestones.map(m=><li>{m}</li>)}</ol><p class="caption">Project scope, resources, approvals and delivery timeline remain to be confirmed. These are proposed stages, not dated commitments.</p></div></section>
+ <section id="measurement"><p class="eyebrow">A COMMITMENT TO EVALUATION</p><h2>{frontier?'What We Will Measure':'Planned Evaluation'}</h2><p>Proposed assessment areas are drawn from this pillar's research focus. Specific protocols, outcome measures and timeframes will be defined before investigation begins.</p><ul>{p.measurement.map(m=><li>{m}</li>)}</ul><h3>Expected Societal Contribution</h3><p>{p.contribution}</p>{frontier&&<div class="integrity-box pillar-integrity"><h3>What we do / do not claim</h3><p>These questions require systematic investigation. Traditional concepts and proposed applications are not presented as scientifically validated mechanisms or established therapeutic benefits. No findings are claimed before appropriate evaluation.</p></div>}{p.number===13&&<div class="integrity-box pillar-integrity"><h3>Responsible AI principles</h3><ul><li>Ethical considerations in research and education.</li><li>Human wellbeing and responsible technological development.</li><li>Critical evaluation of scientific data integration.</li></ul></div>}</section>
+ <section id="outputs"><p class="eyebrow">OUTPUTS & OPEN RESOURCES</p><h2>Proposed Outputs</h2><p>No publications or datasets are presented as completed outputs. Resources and findings will be listed when available.</p><div class="output-list">{p.outputs.map(o=><div class="output-row"><span>{o.type}</span><h3>{o.title}</h3><span class="status">{o.status}</span></div>)}</div></section>
+ <section id="people"><p class="eyebrow">PEOPLE & RESEARCH GOVERNANCE</p><h2>Lead to be announced</h2><p>Research leadership, affiliations and governance information will be published when confirmed by the Foundation. Proposed studies remain subject to appropriate oversight, resources and applicable approvals.</p><Action href={url('about/#research-integrity')} icon="book" variant="text">Our research principles</Action></section>
+ <section id="watch"><div class="coming-block"><span class="status dark-status">Coming Soon</span><h2>Explore this pillar through ANANTA</h2><h3>{p.playlist}</h3><p>{p.playlistDescription}</p><p class="caption">Official YouTube Channel — Coming Soon. No episodes are available yet.</p><Action href={url(`ananta/#playlist-${nn}`)} icon="play" variant="light">Discover the planned playlist</Action></div></section>
+ <section id="publications"><p class="eyebrow">NEWS & PUBLICATIONS</p><h2>Research Updates</h2><p>Confirmed announcements and publications relating to this pillar will appear here. There are no published research updates to list at present.</p></section>
+ <section><p class="eyebrow">CONNECTED INQUIRY</p><h2>Related Research Pillars</h2><div class="related-list">{related.map(r=><a href={pillarUrl(r)}><span>{String(r.number).padStart(2,'0')}</span>{r.title}</a>)}</div></section></div></div>
+ <section class="pillar-collaborate"><div class="container"><div><h2>Contribute to the inquiry.</h2><p>Express your interest in research, knowledge exchange or institutional collaboration.</p></div><Action href={url(`contact/?pillar=${p.number}`)} icon="users">Collaborate With Us</Action></div></section>
+</Layout>
+<style>.pillar-integrity{margin-top:25px;padding:25px}.output-list{margin-top:25px}</style>

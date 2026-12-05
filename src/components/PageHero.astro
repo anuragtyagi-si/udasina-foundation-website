@@ -1,0 +1,5 @@
+---
+interface Props { eyebrow: string; title: string; description?: string; dark?: boolean; }
+const {eyebrow,title,description,dark=false}=Astro.props;
+---
+<section class:list={['page-hero',{'navy':dark}]}><div class="container"><p class="eyebrow">{eyebrow}</p><h1>{title}</h1>{description&&<p class="page-intro">{description}</p>}<slot/></div></section>

@@ -1,0 +1,446 @@
+{
+  "home": [
+    {
+      "title": "Understanding Life in Its Totality",
+      "eyebrow": "THE FOUNDATION",
+      "paragraphs": [
+        "Life cannot be understood through a single discipline. Its complexity invites inquiry across matter, energy, information, consciousness and the natural world.",
+        "Udasina Foundation brings these areas of inquiry into a common interdisciplinary framework, informed by traditional knowledge and grounded in the principles of modern science. Its purpose is to investigate fundamental questions about life, examine emerging scientific perspectives and pursue knowledge that serves both humanity and the planet."
+      ]
+    },
+    {
+      "title": "13 Research Pillars. A Shared Purpose.",
+      "eyebrow": "THE ARCHITECTURE OF OUR RESEARCH",
+      "paragraphs": [
+        "From molecular biology and consciousness to ecological restoration and artificial intelligence, the Foundation's 13 global research pillars define the scope of its scientific inquiry.",
+        "Each pillar addresses distinct research questions while creating opportunities for collaboration across disciplines. Together, they form an institutional framework for generating knowledge, evaluating traditional concepts, developing sustainable innovations and translating scientific understanding into societal applications. Their shared purpose is to advance inquiry with rigour, openness and responsibility."
+      ]
+    },
+    {
+      "title": "From Scientific Inquiry to Real-World Innovation",
+      "eyebrow": "KNOWLEDGE IN APPLICATION",
+      "paragraphs": [
+        "Research acquires practical significance when its findings inform the way we live, design and care for our environment. Udasina Foundation's proposed initiatives explore sustainable water storage, natural nutrition, emotional wellbeing and nature-based technologies.",
+        "The Foundation seeks to examine materials, biological processes and traditional practices through systematic investigation, translating relevant findings into responsibly designed applications. Scientific validation, environmental sustainability and societal relevance guide the proposed development and evaluation of these innovations."
+      ]
+    },
+    {
+      "title": "Human Health & the Science of Conscious Living",
+      "eyebrow": "THE SCIENCE OF HUMAN WELLBEING",
+      "paragraphs": [
+        "Nutrition, emotional wellbeing, physiological regulation and everyday practices each deserve careful attention in the study of human health.",
+        "The Foundation's proposed health research examines natural nutrition, metabolic health, traditional health systems and integrative interventions. Through controlled studies and measurable biological parameters, it seeks to clarify the evidence surrounding these approaches, including their limitations. The objective is to support informed health perspectives grounded in scientific understanding rather than assumption."
+      ]
+    },
+    {
+      "title": "Planetary Regeneration: Restoring the Systems That Sustain Life",
+      "eyebrow": "OUR ECOLOGICAL RESPONSIBILITY",
+      "paragraphs": [
+        "Human wellbeing is inseparable from the condition of the natural world. Healthy ecosystems, biodiversity and responsible stewardship of biological resources are central to the Foundation's environmental research framework.",
+        "Proposed initiatives address animal welfare, regenerative agriculture, soil health, forest restoration, pollution mitigation and water conservation. By investigating ecological processes and evaluating sustainable practices, the Foundation seeks to contribute knowledge that supports the responsible restoration and long-term wellbeing of natural systems."
+      ]
+    },
+    {
+      "title": "ANANTA: The Infinite Journey of Knowledge",
+      "eyebrow": "SCIENCE IN THE PUBLIC DOMAIN",
+      "paragraphs": [
+        "Knowledge should be accessible beyond the institutions in which it is generated. ANANTA, the official YouTube knowledge channel of Udasina Foundation, is conceived as a space for interdisciplinary learning and scientific dialogue.",
+        "Its planned educational episodes, thematic playlists and expert conversations will explore traditional knowledge, contemporary science and emerging research questions. ANANTA aims to make complex subjects approachable while preserving the distinction between established evidence, interpretation and open scientific inquiry."
+      ]
+    },
+    {
+      "title": "Collaborate Across Disciplines. Contribute to a Shared Purpose.",
+      "eyebrow": "A SHARED COMMITMENT TO INQUIRY",
+      "paragraphs": [
+        "Scientific inquiry draws strength from the exchange of knowledge, experience and perspectives. Udasina Foundation welcomes expressions of interest from scientists, universities, physicians, traditional knowledge practitioners, students, research scholars, CSR partners and volunteers.",
+        "Whether your interests lie in experimental research, scientific documentation, education or ecological responsibility, the Foundation invites dialogue around its research pillars and proposed missions. Collaborative engagement offers a means of connecting specialised expertise with wider human and planetary concerns."
+      ]
+    }
+  ],
+  "about": {
+    "title": "An Institution for Inquiry, Innovation and Human Welfare",
+    "paragraphs": [
+      "Udasina Foundation is a global interdisciplinary research, innovation, knowledge and human welfare institution dedicated to exploring the interconnected dimensions of life, consciousness, human health, biological information and planetary wellbeing. Its institutional purpose extends from fundamental scientific inquiry to sustainable innovation, societal welfare and the dissemination of knowledge.",
+      "Rooted in the rich heritage of traditional knowledge and guided by the principles of modern scientific inquiry, the Foundation seeks to establish a meaningful dialogue between ancient wisdom and contemporary science. It approaches traditional concepts with intellectual openness, examining their scientific relevance through systematic investigation, validation and critical interpretation.",
+      "Through its 13 global research pillars, the Foundation aims to develop fundamental knowledge, investigate emerging scientific questions and translate research into meaningful societal applications. Its scope encompasses consciousness research, molecular and cellular biology, water science, integrative health, emotional wellbeing, nutrition, regenerative agriculture, animal welfare, ecological restoration and ethical artificial intelligence.",
+      "The Foundation's commitment to knowledge extends beyond research. Through ANANTA, its official YouTube-based educational and scientific communication channel, it seeks to make interdisciplinary understanding accessible to humanity, encouraging a culture of informed inquiry, compassion and ecological responsibility."
+    ]
+  },
+  "pillars": [
+    {
+      "number": 1,
+      "title": "Consciousness, Resonance & Bioinformation",
+      "essence": "Examining consciousness through the questions of resonance, information and biological regulation.",
+      "vision": "To investigate scientific questions concerning consciousness, resonance and biological information transfer, examining their possible relationships with measurable physiological processes and regulatory mechanisms.",
+      "focus": [
+        "Scientific frameworks and methodologies for consciousness research.",
+        "Resonance phenomena and their potential relevance to biological systems.",
+        "Biological signalling, regulation and information transfer.",
+        "Autonomic regulation and physiological response patterns.",
+        "Scientific evaluation of traditional consciousness-related practices."
+      ],
+      "flagshipTitle": "UDASINA Integrative Healing Research",
+      "flagship": "Controlled investigation of selected traditional practices, examining possible relationships with autonomic regulation and measurable biological response signatures.",
+      "contribution": "A stronger scientific basis for evaluating consciousness-related practices and distinguishing testable hypotheses from unsupported interpretations.",
+      "playlist": "Playlist 01 — Consciousness, Resonance & Bioinformation",
+      "description": "Investigating consciousness, resonance phenomena and the mechanisms of biological information transfer.",
+      "playlistDescription": "Explore the scientific study of consciousness, resonance phenomena, biological regulation and information transfer."
+    },
+    {
+      "number": 2,
+      "title": "Multilayer Human Bioinformation",
+      "essence": "Traditional models of human organisation, examined through measurable biology.",
+      "vision": "To examine traditional models of human organisation alongside contemporary research in bioelectricity, physiological regulation and integrated biological systems, without presuming equivalence between these frameworks.",
+      "focus": [
+        "Documentation and scientific examination of Pañcakośa.",
+        "Traditional concepts of Prāṇa and their scientific investigability.",
+        "Bioelectricity and cellular information signalling.",
+        "Autonomic regulation and physiological systems integration.",
+        "Methodologies for comparing traditional and contemporary models of human organisation."
+      ],
+      "flagshipTitle": "UDASINA Integrative Healing Research",
+      "flagship": "An interdisciplinary study examining traditional human-system models in relation to measurable bioelectric and physiological parameters.",
+      "contribution": "Greater conceptual clarity and scientific understanding of the relevance, testability and limitations of traditional models of human organisation.",
+      "playlist": "Playlist 02 — Multilayer Human Bioinformation",
+      "description": "Examining traditional models of human organisation alongside bioelectricity and physiological regulation.",
+      "playlistDescription": "Examine Pañcakośa, Prāṇa, bioelectricity and contemporary perspectives on integrated human biological systems."
+    },
+    {
+      "number": 3,
+      "title": "Water–Consciousness–Genome Axis",
+      "essence": "Understanding water as a fundamental medium of biological organisation and regulation.",
+      "vision": "To investigate the physicochemical, structural and biological properties of water and explore their relationships with biomolecular organisation, cellular regulation and emerging interdisciplinary research questions.",
+      "focus": [
+        "Molecular structure and physicochemical properties of water.",
+        "Water storage materials and microbial safety.",
+        "Water–DNA and water–protein interactions.",
+        "Environmental influences on water quality.",
+        "Scientific investigation of traditional water-related concepts."
+      ],
+      "flagshipTitle": "UDASINA Water Research Initiative",
+      "flagship": "Comparative scientific evaluation of traditional and contemporary water storage materials and development of a sustainable clay-based water bottle prototype.",
+      "contribution": "Evidence-informed hydration practices, sustainable water storage technologies and greater public awareness of drinking water quality.",
+      "playlist": "Playlist 03 — Water, Consciousness & Genome",
+      "description": "Studying water's molecular properties, biomolecular interactions and role in biological organisation.",
+      "playlistDescription": "Discover water's molecular properties, biomolecular interactions and the scientific questions surrounding its role in biological organisation."
+    },
+    {
+      "number": 4,
+      "title": "Bioinformation & Multiscale Healing",
+      "essence": "Traditional interventions under investigation through measurable biological responses.",
+      "vision": "To investigate traditional interventions and meditation through controlled studies of physiological regulation, inflammatory parameters and biological response patterns, without presuming therapeutic efficacy.",
+      "focus": [
+        "Scientific documentation and investigation of Vedic Anushṭhān.",
+        "Smṛti Chikitsā as a subject of controlled scientific inquiry.",
+        "Meditation and measurable physiological responses.",
+        "Autonomic regulation and inflammation-related parameters.",
+        "Biological response profiling across selected interventions."
+      ],
+      "flagshipTitle": "UDASINA Integrative Healing Research",
+      "flagship": "Controlled evaluation of selected traditional interventions, examining autonomic regulation, inflammatory parameters and biological response signatures.",
+      "contribution": "An evidence base for evaluating the potential effects, limitations and scientific relevance of traditional interventions.",
+      "playlist": "Playlist 04 — Bioinformation & Multiscale Healing",
+      "description": "Evaluating traditional interventions and meditation through measurable biological responses.",
+      "playlistDescription": "Explore traditional interventions, meditation and the methods used to investigate measurable biological responses."
+    },
+    {
+      "number": 5,
+      "title": "Floral Bioinformation",
+      "essence": "Bringing questions of floral remedies and emotional regulation into controlled research.",
+      "vision": "To examine emotional response patterns and investigate Bach Flower Remedies through controlled clinical studies, with particular attention to stress, sleep and measurable indicators of emotional wellbeing.",
+      "focus": [
+        "Emotional patterns and mechanisms of emotional regulation.",
+        "Bach Flower Remedies under investigation through controlled studies.",
+        "Stress-related psychological and physiological parameters.",
+        "Sleep-related observations and outcome measures.",
+        "Clinical study design and critical evaluation of findings."
+      ],
+      "flagshipTitle": "UDASINA Floral Bioinformation Research",
+      "flagship": "Controlled clinical investigation of Bach Flower Remedies using predefined measures of emotional wellbeing, stress and sleep.",
+      "contribution": "Greater scientific clarity regarding floral-based interventions and the evidence required to assess their potential effects and limitations.",
+      "playlist": "Playlist 05 — Floral Bioinformation",
+      "description": "Examining emotional regulation and Bach Flower Remedies through controlled scientific studies.",
+      "playlistDescription": "Examine emotional regulation, stress, sleep and the controlled scientific investigation of Bach Flower Remedies."
+    },
+    {
+      "number": 6,
+      "title": "Traditional Systems Biology",
+      "essence": "Examining traditional health systems through the methods of contemporary biology.",
+      "vision": "To investigate traditional health concepts and interventions through biological sciences and integrative health research, distinguishing historical knowledge, testable hypotheses and scientifically supported findings.",
+      "focus": [
+        "Scientific examination of Ayurvedic concepts and practices.",
+        "Yoga and measurable physiological responses.",
+        "Homeopathy under investigation through controlled studies.",
+        "Integrative interventions and biological regulation.",
+        "Autonomic, inflammatory and physiological response parameters."
+      ],
+      "flagshipTitle": "UDASINA Integrative Healing Research",
+      "flagship": "Controlled scientific evaluation of selected traditional health interventions through measurable physiological and biological outcomes.",
+      "contribution": "A more informed understanding of traditional health practices, their evidential limitations and their relevance to integrative health research.",
+      "playlist": "Playlist 06 — Traditional Systems Biology",
+      "description": "Investigating Ayurveda, Yoga, homeopathy and integrative health through contemporary scientific methods.",
+      "playlistDescription": "Explore Ayurveda, Yoga, homeopathy and integrative health through the lens of contemporary scientific inquiry."
+    },
+    {
+      "number": 7,
+      "title": "Food & Conscious Living",
+      "essence": "Investigating how food and everyday practices relate to metabolic health.",
+      "vision": "To examine the relationships between natural foods, dietary patterns, lifestyle practices and metabolic health through structured nutritional research and measurable physiological outcomes.",
+      "focus": [
+        "Natural foods and nutritional composition.",
+        "Dietary patterns and metabolic health.",
+        "Structured nutritional intervention studies.",
+        "Lifestyle practices and measurable health parameters.",
+        "Scientific evaluation of conscious living practices."
+      ],
+      "flagshipTitle": "UDASINA Food & Conscious Living Laboratory",
+      "flagship": "Structured dietary and lifestyle intervention studies examining natural nutrition, metabolic parameters and physiological responses.",
+      "contribution": "Evidence-informed understanding of nutrition and lifestyle, supporting more informed decisions concerning everyday health practices.",
+      "playlist": "Playlist 07 — Food & Conscious Living",
+      "description": "Studying natural nutrition, metabolic health and the influence of dietary and lifestyle practices.",
+      "playlistDescription": "Understand the research questions connecting natural nutrition, dietary practices, metabolic health and everyday living."
+    },
+    {
+      "number": 8,
+      "title": "Bio-Circularity",
+      "essence": "Re-examining biological resources through the principles of circularity and regeneration.",
+      "vision": "To investigate responsible utilisation of biological resources and organic waste within regenerative agricultural systems, with scientific evaluation, ecological sustainability and humane animal stewardship as guiding principles.",
+      "focus": [
+        "Cow-derived biological resources and their potential applications.",
+        "Humane animal stewardship and biological resource utilisation.",
+        "Temple flower waste and organic biomass.",
+        "Biological processes associated with soil fertility.",
+        "Regenerative agriculture and sustainable resource cycles."
+      ],
+      "flagshipTitle": "UDASINA GAU-JEEVAN Initiative and UDASINA Soil Regeneration Initiative",
+      "flagship": "Complementary investigations into cow-derived biological resources, temple flower waste and organic biomass for potential agricultural and soil regeneration applications.",
+      "contribution": "Scientifically informed approaches to organic waste utilisation and regenerative agriculture that recognise animal welfare and ecological responsibility.",
+      "playlist": "Playlist 08 — Bio-Circularity",
+      "description": "Exploring biological resource cycles, organic waste utilisation and regenerative agriculture.",
+      "playlistDescription": "Explore organic resource cycles, humane animal stewardship, biological waste utilisation and regenerative agriculture."
+    },
+    {
+      "number": 9,
+      "title": "Planetary Regeneration",
+      "essence": "Restoring ecological integrity through the study of animals, forests, biodiversity and soil.",
+      "vision": "To investigate approaches to ecological restoration that integrate humane animal stewardship, biodiversity conservation, forest regeneration and soil health within a framework of planetary responsibility.",
+      "focus": [
+        "Animal welfare and humane stewardship.",
+        "Biodiversity conservation and ecosystem restoration.",
+        "Forest restoration and Miyawaki afforestation approaches.",
+        "Soil fertility and regeneration.",
+        "Water conservation within ecological restoration initiatives."
+      ],
+      "flagshipTitle": "UDASINA Green Earth Mission",
+      "flagship": "Proposed afforestation, biodiversity and water conservation studies, complemented by the UDASINA GAU-JEEVAN Initiative and UDASINA Soil Regeneration Initiative.",
+      "contribution": "Research-informed approaches to restoring natural systems and advancing environmentally responsible practices that account for animal welfare and biodiversity.",
+      "playlist": "Playlist 09 — Planetary Regeneration",
+      "description": "Investigating approaches to animal welfare, biodiversity conservation and ecological restoration.",
+      "playlistDescription": "Examine the relationships between biodiversity, animal welfare, forest restoration, soil health and ecological responsibility."
+    },
+    {
+      "number": 10,
+      "title": "Pollution Control",
+      "essence": "Measuring environmental quality. Evaluating pathways to pollution reduction.",
+      "vision": "To assess the quality of water, soil and air, investigate environmental contamination and evaluate sustainable pollution mitigation approaches relevant to human and ecological wellbeing.",
+      "focus": [
+        "Scientific assessment of water quality.",
+        "Soil quality and environmental contamination.",
+        "Air quality and pollution assessment.",
+        "Measurement and interpretation of environmental quality indicators.",
+        "Evaluation of sustainable pollution mitigation approaches."
+      ],
+      "flagshipTitle": "UDASINA Green Earth Mission",
+      "flagship": "Environmental quality assessment and scientific evaluation of selected pollution mitigation and conservation approaches across water, soil and air.",
+      "contribution": "Greater public understanding of environmental quality and an evidence base for responsible pollution mitigation practices.",
+      "playlist": "Playlist 10 — Pollution Control",
+      "description": "Assessing environmental quality and evaluating sustainable approaches to pollution mitigation.",
+      "playlistDescription": "Understand how water, soil and air quality are assessed, and how sustainable pollution mitigation approaches may be evaluated."
+    },
+    {
+      "number": 11,
+      "title": "Nature-Based Regeneration",
+      "essence": "Investigating nature's biological processes as pathways to environmental restoration.",
+      "vision": "To examine the potential of biological processes and nature-based technologies in soil regeneration, environmental remediation and ecological restoration through systematic scientific evaluation.",
+      "focus": [
+        "Bioremediation and biological approaches to environmental remediation.",
+        "Phytoremediation and plant-based restoration processes.",
+        "Soil microbiome and organic biomass.",
+        "Biological mechanisms associated with soil fertility.",
+        "Environmental performance of sustainable ecological technologies."
+      ],
+      "flagshipTitle": "UDASINA Soil Regeneration Initiative and UDASINA Green Earth Mission",
+      "flagship": "Proposed studies evaluating soil microbiome processes, organic biomass and nature-based remediation methods for ecological restoration.",
+      "contribution": "An evidence base for evaluating nature-based restoration technologies and their suitability for sustainable environmental management.",
+      "playlist": "Playlist 11 — Nature-Based Regeneration",
+      "description": "Studying biological processes and nature-based technologies for environmental restoration.",
+      "playlistDescription": "Explore bioremediation, phytoremediation, soil microbiology and the potential of nature-based environmental technologies."
+    },
+    {
+      "number": 12,
+      "title": "Knowledge & Scientific Communication",
+      "essence": "Extending the reach of scientific knowledge without diminishing its depth.",
+      "vision": "To develop and examine approaches to communicating traditional knowledge, interdisciplinary research and contemporary scientific understanding through accessible, rigorous educational and publication formats.",
+      "focus": [
+        "Scientific publications and systematic research documentation.",
+        "Books and interdisciplinary educational resources.",
+        "Conferences and scientific dialogues.",
+        "Educational programmes and progressive learning approaches.",
+        "Public-facing scientific communication through ANANTA."
+      ],
+      "flagshipTitle": "ANANTA",
+      "flagship": "A planned educational and scientific communication programme comprising thematic knowledge playlists, educational episodes and expert dialogues aligned with the Foundation's research pillars.",
+      "contribution": "Wider access to scientific knowledge and greater public capacity to distinguish established evidence, emerging hypotheses and open research questions.",
+      "playlist": "Playlist 12 — Knowledge & Scientific Communication",
+      "description": "Connecting scientific inquiry with accessible education, research publications and public understanding.",
+      "playlistDescription": "Discover how scientific knowledge is documented, communicated and made accessible through education, publications and dialogue."
+    },
+    {
+      "number": 13,
+      "title": "Conscious & Ethical AI",
+      "essence": "Intelligence guided by evidence, ethics and human responsibility.",
+      "vision": "To investigate responsible applications of artificial intelligence in scientific research, knowledge integration and education, with particular attention to ethical principles and human-centred technological development.",
+      "focus": [
+        "Artificial intelligence and scientific research informatics.",
+        "Scientific data integration and knowledge organisation.",
+        "Ethical considerations in AI development and application.",
+        "Artificial intelligence in educational technologies.",
+        "Human-centred and wisdom-informed technological innovation."
+      ],
+      "flagshipTitle": "UDASINA Conscious AI Initiative",
+      "flagship": "Research into ethical AI applications for scientific data integration, educational technologies and human-centred innovation.",
+      "contribution": "A more informed understanding of how responsible artificial intelligence may support scientific inquiry, accessible education and human welfare.",
+      "playlist": "Playlist 13 — Conscious & Ethical AI",
+      "description": "Exploring responsible artificial intelligence for scientific research, education and human-centred innovation.",
+      "playlistDescription": "Examine artificial intelligence through the perspectives of scientific research, education, ethics and human responsibility."
+    }
+  ],
+  "categories": [
+    {
+      "title": "Scientists and Academicians",
+      "subtitle": "Collaborative research and scientific publications",
+      "description": "Bring your disciplinary expertise to questions that invite investigation beyond conventional academic boundaries. Explore prospective collaborations in research methodology, scientific inquiry and scholarly publications aligned with the Foundation's research pillars.",
+      "cta": "Discuss Research Collaboration"
+    },
+    {
+      "title": "Universities and Institutions",
+      "subtitle": "Joint research and institutional partnerships",
+      "description": "For universities and research institutions seeking interdisciplinary engagement, the Foundation welcomes dialogue around joint investigations, academic knowledge exchange and prospective institutional partnerships.",
+      "cta": "Explore Institutional Partnerships"
+    },
+    {
+      "title": "Medical Professionals",
+      "subtitle": "Clinical and integrative health research",
+      "description": "Your clinical expertise can inform the questions, methodologies and outcome measures used to investigate traditional and integrative health interventions. Explore prospective collaboration in appropriately designed clinical research and biological response assessment.",
+      "cta": "Discuss Clinical Research"
+    },
+    {
+      "title": "Students and Research Scholars",
+      "subtitle": "Academic development and research opportunities",
+      "description": "If your academic interests extend across biology, consciousness, health, environmental science or responsible technology, register your interest in prospective internships, research training and opportunities to engage with the Foundation's interdisciplinary framework.",
+      "cta": "Register Your Academic Interest"
+    },
+    {
+      "title": "Traditional Knowledge Practitioners",
+      "subtitle": "Preserving knowledge through documentation and inquiry",
+      "description": "The Foundation recognises the importance of documenting traditional knowledge with care and intellectual respect. Practitioners are invited to contribute their understanding to prospective documentation, knowledge exchange and systematic scientific investigation.",
+      "cta": "Contribute Traditional Knowledge"
+    },
+    {
+      "title": "CSR and Funding Partners",
+      "subtitle": "Supporting research and societal welfare",
+      "description": "For organisations committed to scientific advancement, environmental responsibility and societal welfare, the Foundation welcomes discussions around prospective support for its research programmes, sustainable innovations and proposed missions.",
+      "cta": "Discuss Funding Partnerships"
+    },
+    {
+      "title": "General Public",
+      "subtitle": "Knowledge, awareness and informed participation",
+      "description": "Scientific understanding belongs in everyday life. Explore ANANTA, register your interest in planned awareness programmes or enquire about participation in research activities, subject to applicable approvals and eligibility requirements.",
+      "cta": "Explore Public Participation"
+    },
+    {
+      "title": "Volunteers",
+      "subtitle": "Contributing to animal welfare and ecological regeneration",
+      "description": "If animal welfare, biodiversity or the restoration of natural environments matters to you, register your interest in prospective volunteering activities associated with the Foundation's proposed ecological and societal missions.",
+      "cta": "Register Your Volunteer Interest"
+    }
+  ],
+  "seo": {
+    "Home": {
+      "title": "Udasina Foundation | Ancient Wisdom, Modern Science",
+      "description": "Explore Udasina Foundation's interdisciplinary approach to scientific research, consciousness, human health, innovation and planetary wellbeing."
+    },
+    "About Us": {
+      "title": "About Udasina Foundation | Vision & Mission",
+      "description": "Discover the vision, mission and philosophy of Udasina Foundation, connecting traditional knowledge, scientific inquiry and societal welfare."
+    },
+    "Research Pillars Index": {
+      "title": "13 Global Research Pillars | Udasina Foundation",
+      "description": "Explore 13 interdisciplinary research pillars spanning consciousness, biology, water science, human health, ecology and ethical AI."
+    },
+    "Pillar 01": {
+      "title": "Consciousness, Resonance & Bioinformation | Udasina",
+      "description": "Explore proposed research into consciousness, resonance phenomena, biological information transfer and physiological regulation."
+    },
+    "Pillar 02": {
+      "title": "Multilayer Human Bioinformation | Udasina Foundation",
+      "description": "Examine research questions concerning Pañcakośa, Prāṇa, bioelectricity and the integration of human biological systems."
+    },
+    "Pillar 03": {
+      "title": "Water–Consciousness–Genome Axis | Udasina Foundation",
+      "description": "Explore proposed research into water's molecular properties, biomolecular interactions, microbial safety and sustainable storage materials."
+    },
+    "Pillar 04": {
+      "title": "Bioinformation & Multiscale Healing | Udasina Foundation",
+      "description": "Discover proposed studies of Vedic Anushṭhān, Smṛti Chikitsā, meditation, traditional interventions and measurable biological responses."
+    },
+    "Pillar 05": {
+      "title": "Floral Bioinformation Research | Udasina Foundation",
+      "description": "Explore proposed controlled studies of Bach Flower Remedies, emotional regulation, stress, sleep and emotional wellbeing."
+    },
+    "Pillar 06": {
+      "title": "Traditional Systems Biology | Udasina Foundation",
+      "description": "Explore the proposed scientific investigation of Ayurveda, Yoga, homeopathy, biological regulation and integrative health interventions."
+    },
+    "Pillar 07": {
+      "title": "Food & Conscious Living | Udasina Foundation",
+      "description": "Discover proposed research into natural nutrition, metabolic health, dietary interventions and evidence-informed lifestyle practices."
+    },
+    "Pillar 08": {
+      "title": "Bio-Circularity Research | Udasina Foundation",
+      "description": "Explore research into biological resource utilisation, organic waste management, humane animal stewardship and regenerative agriculture."
+    },
+    "Pillar 09": {
+      "title": "Planetary Regeneration | Udasina Foundation",
+      "description": "Discover proposed initiatives in animal welfare, biodiversity conservation, forest restoration, soil regeneration and ecological sustainability."
+    },
+    "Pillar 10": {
+      "title": "Pollution Control Research | Udasina Foundation",
+      "description": "Explore proposed scientific assessments of water, soil and air quality, environmental contamination and sustainable pollution mitigation."
+    },
+    "Pillar 11": {
+      "title": "Nature-Based Regeneration | Udasina Foundation",
+      "description": "Discover proposed research into bioremediation, phytoremediation, soil microbiome processes and sustainable ecological technologies."
+    },
+    "Pillar 12": {
+      "title": "Knowledge & Scientific Communication | Udasina Foundation",
+      "description": "Explore plans for scientific publications, educational programmes, interdisciplinary dialogue and accessible knowledge dissemination."
+    },
+    "Pillar 13": {
+      "title": "Conscious & Ethical AI | Udasina Foundation",
+      "description": "Explore proposed research into ethical AI, scientific data integration, research informatics and human-centred technological innovation."
+    },
+    "ANANTA": {
+      "title": "ANANTA | Ancient Wisdom, Modern Science",
+      "description": "Discover ANANTA, the upcoming YouTube knowledge channel of Udasina Foundation, with planned educational episodes, playlists and expert dialogues."
+    },
+    "Get Involved": {
+      "title": "Get Involved & Collaborate | Udasina Foundation",
+      "description": "Explore prospective research collaboration, institutional partnerships, academic opportunities, CSR engagement and volunteering."
+    },
+    "Contact": {
+      "title": "Contact Udasina Foundation",
+      "description": "Contact Udasina Foundation for research enquiries, institutional collaboration, education, funding and societal participation."
+    }
+  }
+}

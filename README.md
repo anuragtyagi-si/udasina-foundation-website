@@ -1,2 +1,92 @@
-# udasina-foundation-website
-Udasina Foundation institutional website — Astro + Tailwind, static, Cloudflare Pages ready
+# Udasina Foundation — Phase 1
+
+Static institutional website: Astro, TypeScript, Tailwind, self-hosted Fraunces/Inter and Lucide icons. Nineteen pages; no runtime framework, tracker, external font request or invented institutional achievement. ANANTA is **Coming Soon**.
+
+## Development
+
+Use Node.js 24 LTS, matching CI.
+
+```sh
+npm install
+npm run dev
+npm run build
+npm run preview
+```
+
+Local path: `/udasina-foundation-website/`. Build runs Astro checking, generates 19 static pages, optimises images, generates sitemaps and hash-based CSP headers into `dist/`. Commit `package-lock.json`; CI uses `npm ci`. Run `npm audit` before shipping updates. Weekly npm and Actions Dependabot updates are configured; enable Dependabot alerts/security updates in repository **Settings → Code security**.
+
+## Pages and editing
+
+Home, About, Research index, 13 pillar details, ANANTA, Get Involved and Contact. Pillar URLs are descriptive, e.g. `/research/water-consciousness-genome-axis/`.
+
+| File | Purpose |
+| --- | --- |
+| `docs/source-content.md` | Original client source |
+| `docs/content-pack.md` | Premium v2 final copy and exact 19-row SEO table |
+| `docs/trends-pack.md` | Premium v2 design specification |
+| `docs/build-plan.md` | Phase 1 scope |
+| `scripts/import-content.py` | Import final pack: `python3 scripts/import-content.py` |
+| `src/data/content.json` | Imported page copy and exact SEO metadata |
+| `src/data/pillars.ts` | Clusters, draft questions/methods/outputs and related pillars |
+| `src/pages/research/[slug].astro` | One template for all 13 pillars |
+| `src/data/episodes.ts` | Typed, empty Phase 2 episode model |
+| `src/layouts/Layout.astro` | Navigation, metadata, NGO/WebSite schema, ANANTA sameAs placeholder |
+| `src/styles/global.css` | Tokens, responsive styles and reduced motion |
+| `public/logo.jpg` | Unchanged client logo |
+| `public/og-image.png` | 1200×630 navy/ivory composite; logo artwork unchanged, layout resizing only |
+
+Pillar 3 uses client-polished copy; 1, 2 and 4–13 remain drafts pending client review. Research method/milestone/output extensions are proposed editorial material, not completed research or efficacy claims. No invented people, partners, publications, datasets, results or episodes. Phase 2 programmes appear in their related pillar context, not fabricated programme pages.
+
+## GitHub Pages
+
+`.github/workflows/deploy.yml` builds/deploys on push to `main`. Enable Actions and set **Settings → Pages → Source → GitHub Actions**. Default configuration:
+
+- `SITE_URL=https://anuragtyagi-si.github.io`
+- `BASE_PATH=/udasina-foundation-website`
+- Preview: <https://anuragtyagi-si.github.io/udasina-foundation-website/>
+
+GitHub Pages provides HTTPS but **ignores `_headers`**. Custom HSTS/security headers are pending-at-launch on Cloudflare, not active on this preview. No custom domain is connected.
+
+## Cloudflare Pages
+
+Connect this repository/main, build `npm run build`, output `dist`, Node 24 (`NODE_VERSION=24`). Set `SITE_URL` to the actual HTTPS hostname and `BASE_PATH=/`. Rebuild after changing hostname/base and inspect canonical/OG/schema URLs, robots and sitemaps. Do not connect `udasinafoundation.org` without approval.
+
+Deploy generated `dist/_headers`, not only its source: the build adds exact SHA-256 hashes for inline scripts/JSON-LD. CSP uses `default-src 'self'`; no unsafe-inline/unsafe-eval; same-origin scripts/styles/fonts; Web3Forms-only submission/connect permission; frame-ancestors none; object-src none; base-uri self; upgrade-insecure-requests. Also: HSTS `max-age=31536000; includeSubDomains`, nosniff, strict-origin-when-cross-origin, camera/microphone/geolocation disabled, X-Frame-Options DENY and COOP same-origin. Verify actual production responses with `curl -I` and the browser console. Rebuild rather than weakening CSP when markup changes. Review Cloudflare's response-header limit if significantly expanding structured data.
+
+## Contact and remaining inputs
+
+Endpoint: `https://api.web3forms.com/submit`; source key: `REPLACE_WITH_WEB3FORMS_KEY`. Supply a verified **public** destination access key as `PUBLIC_WEB3FORMS_ACCESS_KEY` (GitHub Actions repository variable or Cloudflare build variable), then rebuild. This is a public identifier, not a private API token. With the placeholder, valid attempts explain nothing was sent and make no request. Required/type/maxlength validation, Web3Forms `botcheck` honeypot and text-only status feedback are present. Keep provider-side validation/abuse protection enabled too.
+
+**Pending-at-launch:** enable Cloudflare Turnstile through the supported Web3Forms integration, configure its widget and verify server-side token validation. Add only necessary `challenges.cloudflare.com` script/frame/connect CSP permissions once configured; never broadly relax CSP. Test success, provider failure and spam blocking against the real inbox. Publish a privacy/retention notice reflecting actual Foundation handling before collecting enquiries.
+
+Confirm Foundation email, phone, address, ANANTA YouTube URL, notification service, research leads/governance/funding, programme details and client photos. Contact details are visibly marked to be confirmed. ANANTA notify is honestly disabled. Add the verified channel to the page and layout `anantaSameAs` array; an empty array currently omits sameAs instead of emitting a fake URL. The episode array is intentionally empty.
+
+## Launch security — pending-at-launch
+
+1. Enable **DNSSEC at Porkbun** with Cloudflare's correct DS records after final DNS setup; verify validation.
+2. Set Cloudflare SSL/TLS **Full (Strict)**, validate the origin certificate and enable **Always Use HTTPS**.
+3. Verify HSTS/all security headers on the final host; every relevant subdomain must support HTTPS before relying on includeSubDomains.
+4. Enable **Bot Fight Mode** where supported by the selected product/plan; test legitimate users/crawlers.
+5. Enable registrar account **2FA**, protect recovery and review Cloudflare/GitHub security.
+6. Configure and test **Turnstile**; restrict the public form key to final domains where supported.
+7. **Cloudflare Web Analytics placeholder only:** no live beacon or fake token exists. Enable cookieless analytics using the real site configuration at launch, permit only required CSP hosts and avoid duplicate injection.
+
+Never commit private keys, inbox credentials or private API tokens. `.gitignore` covers `.env` and `.env.*`; only a credential-free `.env.example` is permitted. Never put private credentials in PUBLIC_ variables.
+
+## Launch SEO — pending-at-launch
+
+1. Rebuild for the approved HTTPS hostname and verify all canonical/OG/Twitter/NGO/WebSite URLs. Pillars include BreadcrumbList. Validate the 1200×630 social preview.
+2. In [Google Search Console](https://search.google.com/search-console/), add the final domain property, publish its exact DNS TXT verification record through the authorised DNS provider and verify ownership. No fake verification token.
+3. Submit `https://FINAL-HOST/sitemap.xml`: this generated index references `sitemap-0.xml` with all 19 pages. Robots references sitemap.xml. Inspect home/a pillar, request indexing and monitor crawl errors/Core Web Vitals.
+4. Optionally verify [Bing Webmaster Tools](https://www.bing.com/webmasters/) ownership (or import Search Console) and submit the same sitemap.
+5. Add ANANTA sameAs only when its official channel is confirmed.
+
+## Photography and benchmark polish
+
+Real illustrative Unsplash photography is downloaded locally, never hotlinked or claimed as Foundation facilities: laboratory (`photo-1532187863486-abf9dbad1b69`), forest by Łukasz Szmigiel, water by kazuend. Photographic figures link credits. Originals are under `src/assets/`; the [Unsplash licence](https://unsplash.com/license) permits use. Replace with approved client photography when available. Astro produces responsive AVIF/WebP with descriptive alt text, eager hero/lazy below-fold loading; card images are decorative (`alt=""`). Self-hosted Fontsource fonts use font-display swap.
+
+Benchmarks inspected: Broad Institute research areas, Allen Institute, HHMI, Wellcome Leap and Flatiron/Simons; MIT Media Lab groups returned 403. Applied research-led hierarchy, grouped navigation, real credited photography, method/output transparency, refined editorial typography and generous navy/ivory layouts rather than wellness imagery/gradients. This does not imply comparable institutional scale, facilities or achievements.
+
+## Verification
+
+Run `npm run build`, `npm audit`, inspect generated HTML/links/headers and secret patterns before publication. `docs/verification.md` records actual Lighthouse scores, verification and launch-only gaps. Lab Lighthouse scores are not field Core Web Vitals guarantees; monitor real-user data after launch.

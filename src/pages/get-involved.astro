@@ -1,0 +1,13 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Action from '../components/Action.astro';
+import { content,seo,url } from '../data/pillars';
+import { Microscope,Building,Stethoscope,GraduationCap,BookOpen,Handshake,Users,Sprout } from '@lucide/astro';
+const icons=[Microscope,Building,Stethoscope,GraduationCap,BookOpen,Handshake,Users,Sprout];
+---
+<Layout {...seo('Get Involved')}>
+ <PageHero eyebrow="COLLABORATION & SOCIETAL PARTICIPATION" title="Bring Your Knowledge. Contribute to a Shared Purpose." description="The questions at the heart of Udasina Foundation's research extend across scientific disciplines, professional expertise and traditions of knowledge."/>
+ <section class="section"><div class="container"><p class="involvement-intro">The Foundation welcomes individuals and institutions interested in contributing to its research framework, proposed innovations, educational initiatives and human and planetary welfare missions. Whether through scientific investigation, institutional collaboration, traditional knowledge documentation, funding or volunteering, your expertise and perspective may help shape meaningful avenues for shared inquiry and societal participation.</p><div class="category-grid">{content.categories.map((c,i)=>{const Icon=icons[i];return <article class="category-card"><Icon size={28} stroke-width={1.4} aria-hidden="true"/><h2>{c.title}</h2><p class="category-subtitle">{c.subtitle}</p><p>{c.description}</p><Action href={url(`contact/?category=${encodeURIComponent(c.title)}`)} icon="mail" variant="text">{c.cta}</Action></article>})}</div><p class="caption">Expressions of interest do not confirm an available placement, active study or existing partnership. Research participation is subject to appropriate approvals and eligibility requirements.</p></div></section>
+</Layout>
+<style>.involvement-intro{max-width:850px;color:var(--muted);font-size:16px;line-height:1.85;margin-bottom:45px}</style>

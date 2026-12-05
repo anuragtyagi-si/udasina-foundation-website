@@ -1,0 +1,24 @@
+import { readdir, readFile, writeFile, copyFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { join } from 'node:path';
+
+// Hash all generated inline scripts (including JSON-LD), never unsafe-inline.
+const hashes = new Set();
+async function scan(dir) {
+ for (const entry of await readdir(dir,{withFileTypes:true})) {
+  const path=join(dir,entry.name);
+  if(entry.isDirectory()) await scan(path);
+  else if(path.endsWith('.html')) {
+   const html=await readFile(path,'utf8');
+   for(const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+    if(!/\bsrc=/.test(match[1]) && match[2]) hashes.add(`'sha256-${createHash('sha256').update(match[2]).digest('base64')}'`);
+   }
+   if(/\sstyle=/.test(html)) throw new Error(`Inline style found in ${path}; move it to a stylesheet.`);
+  }
+ }
+}
+await scan('dist');
+const source=await readFile('public/_headers','utf8');
+await writeFile('dist/_headers',source.replace("script-src 'self'",`script-src 'self' ${[...hashes].join(' ')}`));
+console.log(`Cloudflare security headers generated with ${hashes.size} CSP hashes; no unsafe-inline.`);
+await copyFile('dist/sitemap-index.xml','dist/sitemap.xml');
