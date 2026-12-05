@@ -19,10 +19,10 @@ button[aria-disabled="true"] { cursor: wait; }
   .research-nav > .mega-menu > .container { width: 100%; }
   .mega-menu .mega-all { position: static; }
   .nav-link.nav-contact.active { color: white; }
-  #main-navigation { max-height: calc(100dvh - 88px); }
+  #main-navigation { max-height: calc(100dvh - 88px - 32px); }
 }
 
 @media (max-width: 640px) {
   .site-banner { top: -28px; }
-  #main-navigation { max-height: calc(100dvh - 82px); }
+  #main-navigation { max-height: calc(100dvh - 82px - 28px); }
 }
