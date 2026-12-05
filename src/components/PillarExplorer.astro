@@ -28,6 +28,10 @@ const ClusterHeading=compact?'h3':'h2';
    const result=explorer.querySelector('.filter-result');if(result)result.textContent=`Showing ${count} research pillars.`;
   };
   const clusterFromHash=(hash:string)=>/^#cluster-([A-D])$/.exec(hash)?.[1];
+  // Cluster entries restore their focused heading, not a browser-saved offset.
+  // Ordinary entries keep native scroll restoration when users return to them.
+  const syncRestoration=()=>{history.scrollRestoration=clusterFromHash(location.hash)?'manual':'auto';};
+  syncRestoration();
   const reveal=(cluster:string,focus=false,behavior:ScrollBehavior='auto')=>{
    select(cluster);
    const heading=explorer.querySelector<HTMLElement>(`#cluster-${cluster}`);
@@ -41,6 +45,7 @@ const ClusterHeading=compact?'h3':'h2';
    const destination=new URL(window.location.href);
    destination.hash=filter==='all'?'':`cluster-${filter}`;
    history.replaceState(history.state,'',destination);
+   syncRestoration();
   }));
   document.addEventListener('click',event=>{
    const link=(event.target as Element).closest<HTMLAnchorElement>('a[href]');
@@ -50,9 +55,11 @@ const ClusterHeading=compact?'h3':'h2';
    if(!cluster||destination.origin!==location.origin||destination.pathname!==location.pathname||destination.search!==location.search)return;
    event.preventDefault();
    if(location.hash!==destination.hash)history.pushState(history.state,'',destination);
+   syncRestoration();
    reveal(cluster,true);
   });
   window.addEventListener('hashchange',()=>{
+   syncRestoration();
    const cluster=clusterFromHash(location.hash);
    if(cluster){
     select(cluster);
