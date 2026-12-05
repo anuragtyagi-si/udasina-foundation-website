@@ -3,6 +3,8 @@ import Layout from '../layouts/Layout.astro';
 import Action from '../components/Action.astro';
 import Plate from '../components/Plate.astro';
 import PillarGrid from '../components/PillarGrid.astro';
+import Dimensions from '../components/Dimensions.astro';
+import Ecosystem from '../components/Ecosystem.astro';
 import AnantaLedger from '../components/AnantaLedger.astro';
 import AnantaBroadcast from '../components/AnantaBroadcast.astro';
 import { content, pillars, pillarUrl, plain, seo, url } from '../data/pillars';
@@ -22,18 +24,23 @@ const pathwayIcons = [Microscope, Building, Stethoscope];
 const pathways = content.categories.slice(0, 3);
 ---
 <Layout {...seo('Home')}>
- <section class="uf-hero">
-  <div class="container uf-hero-grid">
-   <div class="uf-hero-copy">
+ <section class="uf-hero uf-hero-v3">
+  <Plate name="hero" ratio={[16,9]} mobile={{name:'hero1610',ratio:[16,10]}} sizes="100vw" eager class="uf-hero-bg"/>
+  <div class="container uf-hero-inner">
+   <div class="uf-hero-card uf-dark">
     <p class="uf-motto"><i data-gold-rule="center" aria-hidden="true"></i><span>Ancient Wisdom • Modern Sciences</span><i data-gold-rule="center" aria-hidden="true"></i></p>
     <h1>Awaken Within. <span><em>Transform</em> the World.</span></h1>
     <p class="uf-hero-lead">Exploring the interconnected dimensions of life, consciousness, health and nature through ancient wisdom and modern scientific inquiry.</p>
-    <div class="uf-hero-actions"><Action href={url('research/')} icon="compass" variant="gold" size="lg">Explore Our Research</Action><Action href={url('ananta/')} icon="orbit" variant="light" size="lg">Discover ANANTA</Action></div>
+    <div class="uf-hero-actions"><Action href={url('research/')} icon="compass" variant="gold" size="lg">Explore Our Research</Action><Action href={url('ananta/')} icon="orbit" variant="text">Discover ANANTA</Action></div>
    </div>
-   <div class="uf-hero-art"><div class="uf-bloom" aria-hidden="true"></div><Plate name="hero45" ratio={[4,5]} mobile={{name:'hero1610',ratio:[16,10]}} sizes="448px" eager class="uf-hero-plate"/></div>
   </div>
   <div class="uf-tagline"><p><span>Science</span><i aria-hidden="true">•</i><span>Consciousness</span><i aria-hidden="true">•</i><span>Life</span><i aria-hidden="true">•</i><span>Nature</span></p></div>
  </section>
+
+ <section class="uf-section uf-parchment" id="dimensions"><div class="container">
+  <div class="uf-dimensions-head"><p class="uf-eyebrow">The Foundation</p><h2>Three Fundamental Dimensions</h2></div>
+  <Dimensions/>
+ </div></section>
 
  <section class="uf-section uf-ivory" id="foundation"><div class="container uf-split">
   <div class="uf-split-head"><p class="uf-eyebrow" data-reveal><span class="uf-roman">I</span>{s[0].eyebrow}</p><h2 data-reveal>{s[0].title}</h2><p class="uf-thesis" data-reveal>{s[0].paragraphs[0]}</p></div>
@@ -44,6 +51,11 @@ const pathways = content.categories.slice(0, 3);
    <div data-reveal="plate"><Plate name="study" ratio={[16,9]} sizes="(max-width: 1023px) calc(100vw - 40px), 700px"/></div>
    <Action href={url('about/')} icon="bookText" variant="text">Read Our Founding Vision</Action>
   </div>
+ </div></section>
+
+ <section class="uf-section uf-eco-section uf-dark" id="ecosystem"><div class="container">
+  <div class="uf-head"><p class="uf-eyebrow">The Institutional Ecosystem</p><h2>One Foundation, Thirteen Pillars</h2></div>
+  <Ecosystem/>
  </div></section>
 
  <section class="uf-section uf-parchment" id="research-pillars"><div class="container">

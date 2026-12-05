@@ -9,8 +9,10 @@ import { Mail } from '@lucide/astro';
 // REQUIRED BEFORE LAUNCH: set PUBLIC_WEB3FORMS_ACCESS_KEY (see src/data/enquiries.ts).
 // Without a verified key this page shows one status only: no form, no unverified contact details.
 // Public Web3Forms access keys identify the destination inbox, not a private API token.
+// The closed-state description lives in content.json; the open-state one applies once a key is set.
+const contactSeo = { ...seo('Contact'), description: enquiriesOpen ? 'Contact Udasina Foundation for enquiries and partnership conversations.' : seo('Contact').description };
 ---
-<Layout {...seo('Contact')}>
+<Layout {...contactSeo}>
  <PageHero eyebrow="CONNECT WITH THE FOUNDATION" title="Correspondence" description={enquiriesOpen?'For research enquiries, institutional collaboration, educational initiatives, funding discussions or expressions of interest, please use the form below.':"The Foundation's enquiry desk opens with its public launch."} plate="collaboration">
   {enquiryEmail&&<p class="uf-hero-mail"><Mail size={18} aria-hidden="true"/><span>Write to the Foundation at <a href={`mailto:${enquiryEmail}`}>{enquiryEmail}</a>.</span></p>}
   {!enquiriesOpen&&<div class="link-row"><Action href={url('research/')} icon="compass" variant="light">Explore Our Research</Action><Action href={url('get-involved/')} icon="users" variant="text">Get Involved</Action></div>}
@@ -53,7 +55,7 @@ import { Mail } from '@lucide/astro';
    const result=await response.json();
    if(response.ok&&result.success){show('Thank you for your enquiry. Your message has been submitted successfully. We appreciate your interest in Udasina Foundation and its work.');form.reset();resetCaptcha();}
    else{resetCaptcha();show('Your enquiry could not be submitted. Please try again later. No successful submission has been confirmed.');}
-  }catch{show('A connection error prevented submission. Please check your connection and try again. No successful submission has been confirmed.');}
+  }catch{resetCaptcha();show('A connection error prevented submission. Please check your connection and try again. No successful submission has been confirmed.');}
   finally{submitting=false;button.removeAttribute('aria-disabled');button.querySelector('span')!.textContent='Submit Enquiry';if(progress)progress.textContent='';}
  });
  // Enable only after the submit guard is installed; action and access_key stay intact.

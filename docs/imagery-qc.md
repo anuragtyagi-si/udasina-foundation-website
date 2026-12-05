@@ -6,7 +6,7 @@ All imagery is the supplied generated v2 set (`src/assets/v2`, 15 masters). No o
 
 | Placement | Master | Frame | Crop focus |
 |---|---|---|---|
-| Home hero, 1024px and wider | hero-4x5.jpg | 4:5 | centre |
+| Home hero, 1024px and wider | hero.jpg | full-bleed behind the text card | centre |
 | Home hero, below 1024px | hero-16x10.jpg | 16:10 | centre |
 | Home I — inset | section1-study.jpg | 16:9 | centre |
 | Home III — panoramic | water-research.jpg | 21:9 desktop, 16:10 mobile | centre |
@@ -84,7 +84,8 @@ Pillar pages use a 16:9 frame below 1024px. **Pillar 13** has its own plate (`pi
 
 ## Known limits (master resolution)
 
-- `hero-4x5.jpg` (1122px wide): Home hero slot is 448 CSS px wide (4:5). Sharp up to 2.5x density; a 3x screen would want 1344px.
+- `hero.jpg` (1672px wide): the Home hero is full-bleed on desktop, so it is sharp at 1x up to a 1672px-wide window; a 1440px 2x screen would want 2880px.
+- `hero-16x10.jpg` (1122px wide): Home hero below 1024px, full width. Sharp at 2x up to 561px and 3x up to 374px.
 - `integrative-health-4x5.jpg` (1122px wide): Home IV slot is 560 CSS px wide (4:5). Sharp at 2x (1120px); 3x would want 1680px.
 - `regeneration.jpg` (1672px wide): Home V slot is up to 1240 CSS px wide (16:7). Sharp at 1x; a 2x desktop screen would want 2480px.
 - Slot widths are the layout's `sizes` values, not browser measurements.

@@ -1,0 +1,24 @@
+---
+import Action from './Action.astro';
+import { url } from '../data/pillars';
+// Client wording, verbatim. `detail` adds the About page's longer description.
+interface Props { detail?: boolean }
+const { detail = false } = Astro.props;
+const dimensions = [
+ { role: 'science', name: 'UDASINA Research', line: 'Generation and validation of knowledge.', href: url('research/'), icon: 'research', cta: 'Explore the 13 Pillars',
+   more: "The scientific inquiry, interdisciplinary investigation and systematic evaluation of research questions within the Foundation's proposed research pillars." },
+ { role: 'nature', name: 'UDASINA Missions', line: 'Translation of knowledge into human and planetary welfare.', href: url('get-involved/'), icon: 'leaf', cta: 'Explore the Missions',
+   more: 'The proposed application of research-informed knowledge through sustainable innovations, human welfare initiatives, animal stewardship and ecological regeneration.' },
+ { role: 'wisdom', name: 'ANANTA', line: 'Dissemination of knowledge to humanity.', href: url('ananta/'), icon: 'orbit', cta: 'Discover ANANTA',
+   more: "The Foundation's educational and scientific communication initiative, conceived to make interdisciplinary knowledge accessible through structured learning and expert dialogue." },
+] as const;
+---
+<ol class="uf-dimensions">
+ {dimensions.map((d, i) => <li data-role={d.role}>
+  <span class="uf-dimension-n" aria-hidden="true">0{i + 1}</span>
+  <h3>{d.name}</h3>
+  <p class="uf-dimension-line">{d.line}</p>
+  {detail && <p class="uf-dimension-more">{d.more}</p>}
+  <Action href={d.href} icon={d.icon} variant="text">{d.cta}</Action>
+ </li>)}
+</ol>

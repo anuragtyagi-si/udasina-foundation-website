@@ -17,7 +17,7 @@ Local path: `/udasina-foundation-website/`. Build runs Astro checking, generates
 
 ## Pages and editing
 
-Home, About, Research index, 13 pillar details, ANANTA, Get Involved and Contact. Pillar URLs are descriptive, e.g. `/research/water-consciousness-genome-axis/`.
+Home, About, Research index, 13 pillar details, ANANTA, Get Involved, Contact and Privacy. Pillar URLs are descriptive, e.g. `/research/water-consciousness-genome-axis/`.
 
 | File | Purpose |
 | --- | --- |
@@ -112,7 +112,7 @@ Run `npm run build`, `npm run verify:site`, `npm run test:contact`, `npm run tes
 
 ## Enquiry status gating
 
-Until a verified Web3Forms key is supplied, the site does not solicit enquiries: Contact shows a single "Enquiries are not open yet" status, and Get Involved, Home and pillar pages show passive status instead of registration or collaboration CTAs. No unverified contact details are published.
+Until a verified Web3Forms key is supplied, the site does not solicit enquiries: Contact shows a single line, "The Foundation's enquiry desk opens with its public launch.", and Get Involved, Home and pillar pages show passive status instead of registration or collaboration CTAs. No unverified contact details are published.
 
 To open enquiries, build with `PUBLIC_WEB3FORMS_ACCESS_KEY=<verified key>` (see `src/data/enquiries.ts`). The form, its validation, honeypot and the upstream CTAs are then rendered automatically. Verify real delivery and the failure states before launch.
 

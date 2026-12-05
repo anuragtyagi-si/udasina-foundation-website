@@ -938,7 +938,7 @@ Phase 1 page metadata. SEO titles are limited to 60 characters and meta descript
 | Pillar 13 | Conscious & Ethical AI \| Udasina Foundation | Explore proposed research into ethical AI, scientific data integration, research informatics and human-centred technological innovation. |
 | ANANTA | ANANTA — Infinite Possibilities \| Udasina Foundation | ANANTA is Udasina Foundation's planned knowledge initiative: 104 episodes a year, five learning levels and 12 expert dialogues. Coming soon. |
 | Get Involved | Get Involved & Collaborate \| Udasina Foundation | Explore ways to contribute to Udasina Foundation's proposed research framework: partnerships, volunteering and internships. |
-| Contact | Contact Udasina Foundation | Enquiries to Udasina Foundation are not open yet. See the current status and explore the proposed interdisciplinary research framework. |
+| Contact | Contact Udasina Foundation | Correspondence with Udasina Foundation. The enquiry desk opens with the Foundation's public launch; explore its interdisciplinary research framework. |
 | Privacy | Privacy Notice \| Udasina Foundation | How the Udasina Foundation website handles enquiries: what the form collects, why, how long it is kept, and its no-cookie, no-tracker approach. |
 
 # INTERNAL EDITORIAL NOTES
