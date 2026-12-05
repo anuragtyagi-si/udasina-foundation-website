@@ -18,3 +18,4 @@ jobs:
       - run: npm run build
       - run: npm run verify:site
       - run: npm run test:contact
+      - run: npm run test:ananta

@@ -8,9 +8,9 @@ interface Props { name: 'laboratory'|'forest'|'water'; class?: string; eager?: b
 const { name, class: className, eager = false } = Astro.props;
 const p = photos[name];
 const asset = {laboratory,forest,water}[name];
-const widths = [...new Set([400,700,1000,Math.min(1400,asset.width)])];
+const widths = [...new Set([480,768,1024,Math.min(eager?1280:1440,asset.width)])].filter(w=>w<=asset.width);
 ---
-<figure class:list={['photo',className]}>
- <Picture src={asset} formats={['avif','webp']} widths={widths} sizes="(max-width: 640px) calc(100vw - 40px), (max-width: 980px) 46vw, 580px" alt={p.alt} loading={eager?'eager':'lazy'} fetchpriority={eager?'high':'auto'}/>
+<figure data-focal={p.focalPoint} class:list={['photo',className]}>
+ <Picture src={asset} formats={['avif','webp']} quality={p.quality} decoding="async" widths={widths} sizes="(max-width: 640px) calc(100vw - 40px), (max-width: 980px) 46vw, 580px" alt={p.alt} loading={eager?'eager':'lazy'} fetchpriority={eager?'high':'auto'}/>
  <figcaption>Illustrative photography · <a href={p.source} target="_blank" rel="noreferrer">{p.credit}</a></figcaption>
 </figure>

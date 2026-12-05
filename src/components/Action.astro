@@ -1,7 +1,7 @@
 ---
-import { Microscope, Play, Mail, Users, BookOpen, Layers, Leaf, Send } from '@lucide/astro';
-interface Props { href: string; icon?: 'research'|'play'|'mail'|'users'|'book'|'layers'|'leaf'|'send'; variant?: 'primary'|'outline'|'light'|'text'; }
+import { Microscope, Play, Mail, Users, BookOpen, Layers, Leaf, Send, Bell, Tv } from '@lucide/astro';
+interface Props { href: string; icon?: 'research'|'play'|'mail'|'users'|'book'|'layers'|'leaf'|'send'|'bell'|'tv'; variant?: 'primary'|'outline'|'light'|'text'|'gold'|'ghost'; }
 const { href, icon = 'research', variant = 'primary' } = Astro.props;
-const Icon = {research:Microscope,play:Play,mail:Mail,users:Users,book:BookOpen,layers:Layers,leaf:Leaf,send:Send}[icon];
+const Icon = {research:Microscope,play:Play,mail:Mail,users:Users,book:BookOpen,layers:Layers,leaf:Leaf,send:Send,bell:Bell,tv:Tv}[icon];
 ---
 <a href={href} class:list={['action',`action-${variant}`]}><Icon size={17} stroke-width={1.7} aria-hidden="true"/><span><slot /></span></a>

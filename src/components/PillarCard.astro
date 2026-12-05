@@ -1,7 +1,8 @@
 ---
 import { BookOpen } from '@lucide/astro';
 import { pillarUrl, type Pillar } from '../data/pillars';
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
+import { photos } from '../data/photos';
 import laboratory from '../assets/laboratory.jpg';
 import forest from '../assets/forest.jpg';
 import water from '../assets/water.jpg';
@@ -9,8 +10,8 @@ interface Props { pillar: Pillar; compact?: boolean; }
 const {pillar:p,compact=false}=Astro.props;
 const assets={laboratory,forest,water};
 ---
-<article class:list={['pillar-card',{'compact':compact}]}>
- {!compact && <div class="card-visual"><Image src={assets[p.image]} alt="" widths={[400,700]} sizes="(max-width:640px) calc(100vw - 40px), 380px" format="webp" loading="lazy"/><span class="visual-label">Research cluster {p.cluster}</span></div>}
+<article data-cluster={p.cluster} class:list={['pillar-card',{'compact':compact}]}>
+ {!compact && <div class="card-visual" data-focal={photos[p.image].cardFocalPoint}><Picture src={assets[p.image]} alt="" widths={[400,700]} sizes="(max-width:640px) calc(100vw - 40px), 380px" formats={['avif','webp']} quality={68} decoding="async" loading="lazy"/><span class="visual-label">Research cluster {p.cluster}</span></div>}
  <div class="card-body"><div class="card-top"><span class="pillar-number">{String(p.number).padStart(2,'0')}</span><span class="status">Proposed research</span></div>
  <h3><a href={pillarUrl(p)}>{p.title}</a></h3><p>{p.description}</p>
  {!compact && <p class="outcome">{p.outcome}</p>}

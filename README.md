@@ -1,6 +1,6 @@
 # Udasina Foundation — Phase 1
 
-Static institutional website: Astro, TypeScript, Tailwind, self-hosted Fraunces/Inter and Lucide icons. Nineteen pages; no runtime framework, tracker, external font request or invented institutional achievement. ANANTA is **Coming Soon**.
+Static institutional website: Astro, TypeScript, Tailwind, self-hosted Newsreader/IBM Plex Sans and Lucide icons. Nineteen pages; no runtime framework, tracker, external font request or invented institutional achievement. ANANTA is **Coming Soon**.
 
 ## Development
 
@@ -23,7 +23,9 @@ Home, About, Research index, 13 pillar details, ANANTA, Get Involved and Contact
 | --- | --- |
 | `docs/source-content.md` | Original client source |
 | `docs/content-pack.md` | Premium v2 final copy and exact 19-row SEO table |
-| `docs/trends-pack.md` | Premium v2 design specification |
+| `docs/trends-pack.md` | Clusters, benchmarks and research-template patterns |
+| `docs/design-direction.md` | Final Gemini visual authority; exact palette/type override earlier packs |
+| `docs/imagery-qc.md` | All eight gates checked per shipped image |
 | `docs/build-plan.md` | Phase 1 scope |
 | `scripts/import-content.py` | Import final pack: `python3 scripts/import-content.py` |
 | `src/data/content.json` | Imported page copy and exact SEO metadata |
@@ -31,7 +33,9 @@ Home, About, Research index, 13 pillar details, ANANTA, Get Involved and Contact
 | `src/pages/research/[slug].astro` | One template for all 13 pillars |
 | `src/data/episodes.ts` | Typed, empty Phase 2 episode model |
 | `src/layouts/Layout.astro` | Navigation, metadata, NGO/WebSite schema, ANANTA sameAs placeholder |
-| `src/styles/global.css` | Tokens, responsive styles and reduced motion |
+| `src/styles/tokens.css` | Exact Gemini colour/type/spacing/motion tokens |
+| `src/styles/design-direction.css` | Final responsive visual system and protected seal plate |
+| `src/styles/global.css` | Shared responsive layout and reduced motion |
 | `public/logo.jpg` | Unchanged client logo |
 | `public/og-image.png` | 1200×630 navy/ivory composite; logo artwork unchanged, layout resizing only |
 | `public/favicon.ico`, `public/favicon-32.png`, `public/apple-touch-icon.png` | Sized, local derivatives of the supplied logo |
@@ -60,7 +64,7 @@ Endpoint: `https://api.web3forms.com/submit`; source key: `REPLACE_WITH_WEB3FORM
 
 **Pending-at-launch:** enable Cloudflare Turnstile through the supported Web3Forms integration, configure its widget and verify server-side token validation. Add only necessary `challenges.cloudflare.com` script/frame/connect CSP permissions once configured; never broadly relax CSP. Test success, provider failure and spam blocking against the real inbox. Publish a privacy/retention notice reflecting actual Foundation handling before collecting enquiries.
 
-Confirm Foundation email, phone, address, ANANTA YouTube URL, notification service, research leads/governance/funding, programme details and client photos. Unverified contact details show only “To be confirmed”, never raw source placeholders. ANANTA notify is honestly disabled. Add the verified channel to the page and layout `anantaSameAs` array; an empty array currently omits sameAs instead of emitting a fake URL. The episode array is intentionally empty.
+Confirm Foundation email, phone, address, ANANTA YouTube URL, notification service, research leads/governance/funding, programme details and client photos. Unverified contact details show only “To be confirmed”, never raw source placeholders. ANANTA notify is honestly disabled. Configure the verified channel in `src/data/ananta.ts`; the layout derives `sameAs` from that same source only when live. The episode array is intentionally empty. See the data-only launch procedure below.
 
 ## Launch security — pending-at-launch
 
@@ -84,10 +88,24 @@ Never commit private keys, inbox credentials or private API tokens. `.gitignore`
 
 ## Photography and benchmark polish
 
+### Final design authority
+
+`docs/design-direction.md` is the supplied Gemini file, preserved verbatim. Its seal-derived navy `#0D2847`, gold `#D49B27` and teal `#0B727B` override Premium v2's earlier palette. Newsreader (400/500 display plus 400 italic) and IBM Plex Sans (400/500/600 plus 400 italic) are self-hosted through Fontsource with swap. Alabaster, white, Abyssal Navy, accessible Ochre/light-surface text and Luminous Teal/dark-surface links follow the companion tokens. No logo filter, recolouring, animation or blend mode is used. The dark footer holds the untouched source in an Archival Seal Plate. The four established cluster memberships and client-approved content/SEO remain unchanged.
+
+### ANANTA: switch to live through data, not template edits
+
+1. Add **confirmed** published episodes to `src/data/episodes.ts`, including an imported, licensed/QC-approved local `poster`, actual `date`, valid `youtubeId`, level and playlist. Keep unconfirmed records `planned`.
+2. In `src/data/ananta.ts`, set the verified `channelUrl`, `featuredYoutubeId`, and relevant `playlistUrls`/`levelUrls`; change `anantaLive` to `true`. Missing channel/featured episode/poster/date or unsafe URLs fail the build instead of exposing a broken live state.
+3. Rebuild. The shared slate becomes a click-to-load local-poster video façade; playlist/level modules derive available counts from published data and show watch links only for populated destinations; launch notifications become episode-digest requests; the YouTube subscribe link and NGO `sameAs` appear. Home and pillar blocks use the same state. No fake view counts, runtimes or channel URLs.
+4. The privacy-enhanced `youtube-nocookie.com` iframe is created **only after a visitor clicks Watch**. Prelaunch HTML has no iframe, remote thumbnail or active channel link. Generated Cloudflare CSP permits only that frame host in live builds and uses `frame-src 'none'` otherwise. GitHub Pages still ignores `_headers`.
+5. Notification collection is independently disabled (`notificationsEnabled: false`). Enable it only after the real Foundation Web3Forms destination, privacy/retention practice and notification workflow are confirmed; set `PUBLIC_WEB3FORMS_ACCESS_KEY`. Without both readiness inputs, form controls are disabled and no address is captured or sent. Web3Forms relays enquiries; this site does **not** claim to implement a mailing-list/unsubscribe service.
+
+The 52-cell cadence and five learning labels are explicitly **proposed**, not confirmed release dates, produced episodes, approved allocations or an operational studio. No new institutional claims, legal-policy links, research PDFs or imaginary facilities are invented to fill the design mock-up.
+
 Real illustrative Unsplash photography is downloaded locally, never hotlinked or claimed as Foundation facilities: laboratory (`photo-1532187863486-abf9dbad1b69`), forest by Łukasz Szmigiel, water by kazuend. Photographic figures link credits, including Louis Reed for the laboratory image. Exact sources, licences, artwork provenance and optimisation are documented in [image credits](docs/image-credits.md). Originals are under `src/assets/`; the [Unsplash licence](https://unsplash.com/license) permits use. Replace with approved client photography when available. Astro produces responsive AVIF/WebP with descriptive alt text, eager hero/lazy below-fold loading; card images are decorative (`alt=""`). Self-hosted Fontsource fonts use font-display swap.
 
 Benchmarks inspected: Broad Institute research areas, Allen Institute, HHMI, Wellcome Leap and Flatiron/Simons; MIT Media Lab groups returned 403. Applied research-led hierarchy, grouped navigation, real credited photography, method/output transparency, refined editorial typography and generous navy/ivory layouts rather than wellness imagery/gradients. This does not imply comparable institutional scale, facilities or achievements.
 
 ## Verification
 
-Run `npm run build`, `npm run verify:site`, `npm run test:contact` and `npm audit` before publication. The site audit checks all 19 pages, approved SEO rows, internal links and anchors, local image/font assets, OG/Twitter tags, icons, robots and sitemap URLs under the configured base. With a file-only server serving `dist` beneath the deployment base (no SPA fallback), use `npm run verify:site -- --serve-origin http://127.0.0.1:4173` to also request every resolved URL. The verification script uses Python 3's standard library; the application itself remains a Node 24/Astro build. Contact tests exercise the real submission script with stubbed provider responses; they never send messages to Web3Forms. Inspect generated headers and secret patterns before publication. `docs/verification.md` records actual Lighthouse scores, verification and launch-only gaps. Lab Lighthouse scores are not field Core Web Vitals guarantees; monitor real-user data after launch.
+Run `npm run build`, `npm run verify:site`, `npm run test:contact`, `npm run test:ananta` and `npm audit` before publication. The site audit checks all 19 pages, approved SEO rows, internal links and anchors, local image/font assets, OG/Twitter tags, icons, robots and sitemap URLs under the configured base. With a file-only server serving `dist` beneath the deployment base (no SPA fallback), use `npm run verify:site -- --serve-origin http://127.0.0.1:4173` to also request every resolved URL. The verification script uses Python 3's standard library; the application itself remains a Node 24/Astro build. Contact tests exercise the real submission script with stubbed provider responses; they never send messages to Web3Forms. Inspect generated headers and secret patterns before publication. `docs/verification.md` records actual Lighthouse scores, verification and launch-only gaps. Lab Lighthouse scores are not field Core Web Vitals guarantees; monitor real-user data after launch.

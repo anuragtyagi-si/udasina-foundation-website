@@ -1,0 +1,179 @@
+/* ==========================================================================
+   UDASINA FOUNDATION — INSTITUTIONAL DESIGN TOKENS (PARTS 1–4)
+   WCAG 2.1 AA/AAA Verified · Static Astro + Tailwind Architecture
+   ========================================================================== */
+
+:root {
+  /* 1. Brand & Accent Colours (Derived Directly From Seal) */
+  --color-navy-institutional: #0D2847;   /* Primary headings, CTAs, dark cards */
+  --color-navy-abyssal:       #07172B;   /* Dark editorial bands, footer, studio */
+  --color-gold-heritage:      #D49B27;   /* Rules, dark-surface gold text (7.30:1 on abyssal) */
+  --color-ochre-antique:      #8A5E08;   /* Light-surface gold text (5.70:1 on white) */
+  --color-teal-biosphere:     #0B727B;   /* Light-surface links & accents (5.66:1 on white) */
+  --color-teal-luminous:      #2FB6BF;   /* Dark-surface links & accents (7.34:1 on abyssal) */
+
+  /* 2. Neutrals & Structural Hairlines */
+  --color-ground-alabaster:   #F7F8FA;   /* Default page canvas */
+  --color-surface-white:      #FFFFFF;   /* Header, cards, modals, seal substrate */
+  --color-border-slate:       #D8E0E8;   /* 1px light-surface hairlines */
+  --color-border-dark:        #1E3A5A;   /* 1px dark-surface hairlines */
+  --color-border-seal-gold:   rgba(212, 155, 39, 0.40); /* Archival Seal Plate border */
+  --color-ink-slate:          #1B2A3B;   /* Primary body text (14.57:1 on white) */
+  --color-ink-archive:        #526375;   /* Muted light-surface metadata (6.18:1 on white) */
+  --color-ink-silver-mist:    #B6C4D4;   /* Muted dark-surface text (10.15:1 on abyssal) */
+
+  /* 3. Controlled Gradient & Imagery Scrims */
+  --grad-orbital: linear-gradient(
+    90deg,
+    #0D2847 0%,
+    #0B727B 42%,
+    #2FB6BF 62%,
+    #D49B27 100%
+  ); /* Max 1 instance per viewport; 2px–3px hairlines & diagram strokes only */
+  --scrim-bottom: linear-gradient(
+    180deg,
+    rgba(7, 23, 43, 0) 45%,
+    rgba(7, 23, 43, 0.88) 100%
+  );
+  --scrim-badge:  rgba(7, 23, 43, 0.92);
+  --scrim-drawer: rgba(7, 23, 43, 0.56);
+
+  /* 4. Typography Families */
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans:  'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* 5. Responsive Type Scale (Mobile-First Values; Desktop Overrides Below) */
+  --text-hero:     2.375rem;  /* 38px M -> 60px D */
+  --leading-hero:  1.12;
+  --tracking-hero: -0.02em;
+
+  --text-h1:       2rem;      /* 32px M -> 48px D */
+  --leading-h1:    1.16;
+  --tracking-h1:   -0.015em;
+
+  --text-h2:       1.625rem;  /* 26px M -> 36px D */
+  --leading-h2:    1.22;
+  --tracking-h2:   -0.01em;
+
+  --text-h3:       1.25rem;   /* 20px M -> 24px D */
+  --leading-h3:    1.30;
+  --tracking-h3:   -0.005em;
+
+  --text-h4:       1rem;      /* 16px M -> 18px D */
+  --leading-h4:    1.38;
+  --tracking-h4:   0em;
+
+  --text-body:     1rem;      /* 16px M -> 17px D */
+  --leading-body:  1.62;
+
+  --text-small:    0.8125rem; /* 13px M -> 14px D */
+  --leading-small: 1.48;
+  --tracking-small: 0.005em;
+
+  --text-eyebrow:     0.6875rem; /* 11px M -> 12px D */
+  --leading-eyebrow:  1.36;
+  --tracking-eyebrow: 0.12em;
+
+  --measure-prose: 65ch;
+
+  /* 6. Layout, Container & Vertical Section Rhythm */
+  --container-max:      1320px;
+  --container-pad:      20px;  /* 20px M -> 32px T -> 40px D */
+  --grid-gap:           16px;  /* 16px M -> 24px T -> 32px D */
+  --header-height:      64px;  /* 64px M -> 76px D */
+  --utility-bar-height: 32px;  /* Desktop >= 1024px only */
+  --section-py:         60px;  /* 60px M -> 80px T -> 112px D */
+  --section-py-dark:    64px;  /* 64px M -> 88px T -> 128px D */
+  --logo-clearspace:    16px;  /* 16px M -> 24px D (min 0.25 x seal diameter) */
+
+  /* 7. Border Radii */
+  --radius-sm:   4px;   /* Status pills, badges */
+  --radius-md:   6px;   /* Buttons, inputs, icon housings */
+  --radius-lg:   8px;   /* Pillar cards, playlist cards, editorial plates */
+  --radius-xl:   10px;  /* Feature panels, ANANTA form/preview frames */
+  --radius-seal: 12px;  /* Archival Seal Plate on dark surfaces */
+
+  /* 8. Elevation Shadows */
+  --shadow-card:          0 1px 2px rgba(7, 23, 43, 0.03);
+  --shadow-card-hover:    0 10px 24px rgba(13, 40, 71, 0.08);
+  --shadow-header-scroll: 0 4px 16px rgba(7, 23, 43, 0.06);
+  --shadow-seal-plate:    0 8px 24px rgba(0, 0, 0, 0.22);
+
+  /* 9. Iconography & Focus Tokens */
+  --stroke-button:  1.75;
+  --stroke-feature: 1.5;
+  --focus-light:    2px solid #0B727B;
+  --focus-dark:     2px solid #2FB6BF;
+  --focus-offset:   3px;
+
+  /* 10. Motion Durations & Easings */
+  --ease-institutional: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-focus:     120ms;
+  --duration-filter:    180ms;
+  --duration-hover:     200ms;
+  --duration-rail:      220ms;
+  --duration-accordion: 240ms;
+  --duration-drawer:    280ms;
+  --duration-reveal:    450ms;
+  --duration-orbital:   1200ms;
+  --reveal-distance:    12px;
+  --reveal-stagger:     50ms;
+  --reveal-stagger-max: 200ms;
+}
+
+/* Tablet Breakpoint (768px–1023px) */
+@media (min-width: 768px) {
+  :root {
+    --container-pad:   32px;
+    --grid-gap:        24px;
+    --section-py:      80px;
+    --section-py-dark: 88px;
+  }
+}
+
+/* Desktop Breakpoint (>=1024px) */
+@media (min-width: 1024px) {
+  :root {
+    --text-hero:        3.75rem;   /* 60px */
+    --leading-hero:     1.08;
+    --tracking-hero:    -0.025em;
+
+    --text-h1:          3rem;      /* 48px */
+    --leading-h1:       1.12;
+    --tracking-h1:      -0.02em;
+
+    --text-h2:          2.25rem;   /* 36px */
+    --leading-h2:       1.18;
+    --tracking-h2:      -0.015em;
+
+    --text-h3:          1.5rem;    /* 24px */
+    --leading-h3:       1.28;
+    --tracking-h3:      -0.01em;
+
+    --text-h4:          1.125rem;  /* 18px */
+    --leading-h4:       1.35;
+    --tracking-h4:      -0.005em;
+
+    --text-body:        1.0625rem; /* 17px */
+    --leading-body:     1.65;
+
+    --text-small:       0.875rem;  /* 14px */
+    --leading-small:    1.50;
+
+    --text-eyebrow:     0.75rem;   /* 12px */
+    --leading-eyebrow:  1.33;
+    --tracking-eyebrow: 0.14em;
+
+    --grid-gap:         32px;
+    --header-height:    76px;
+    --section-py:       112px;
+    --section-py-dark:  128px;
+    --logo-clearspace:  24px;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --container-pad: 40px;
+  }
+}

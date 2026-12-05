@@ -1,4 +1,4 @@
-# Phase 1 production verification
+# Phase 1 production verification — final Gemini revision
 
 Verified 5 December 2026 against the static build and [live GitHub Pages site](https://anuragtyagi-si.github.io/udasina-foundation-website/). Code was pushed directly to main as requested. The Pages build/deploy workflow passed. No custom domain was connected.
 
@@ -11,16 +11,30 @@ Verified 5 December 2026 against the static build and [live GitHub Pages site](h
 - Client logo SHA-256 matches the supplied original byte-for-byte. The social image is 1200×630 and preserves its artwork within a resized layout.
 - No third-party scripts, font calls or trackers; secret-pattern grep found no private keys, AWS identifiers, GitHub tokens or Stripe secret keys. `.env`, `.env.local` and `.env.production` are ignored. The contact destination key remains the explicit public placeholder.
 
+## Final design and ANANTA verification
+
+- Supplied `docs/design-direction.md` is saved verbatim (SHA-256 matches attachment).
+- Exact primary tokens: navy `#0D2847`, gold `#D49B27`, teal `#0B727B`; companion light/dark tokens, protected seal plate and subtle motion applied.
+- Newsreader 400/500 + 400 italic and IBM Plex Sans are self-hosted through Fontsource with swap. Static Newsreader faces avoid the unnecessary optical/weight-axis variable payload while keeping the requested design. Three live-page font/crop checks confirm actual faces, not fallback.
+- Four research clusters and 13 template-driven pillar pages remain intact. A scoped dark-surface token fixes flagship copy to Silver Mist on Abyssal Navy (browser-measured 10.15:1).
+- ANANTA remains Coming Soon with empty production episodes and null channel; four stateful modules flip through config/data only. Missing launch data/unsafe destinations fail the build. YouTube is click-to-load, never loaded in prelaunch.
+- An isolated fixture build exercised live broadcast/playlist/level/notify, Home/pillar state, NGO sameAs and scoped iframe CSP, then restored prelaunch data/output. Synthetic fixture content is not shipped.
+- `npm run test:ananta`: 4 passed. `npm run test:contact`: 5 passed. Latest static verification: 19 pages, 1,745 local references, all 19 exact SEO rows.
+- All applicable gates pass for each photo/identity/vector asset: [full per-image eight-gate matrix](imagery-qc.md). Original photos/logo remain untouched. Responsive derivatives are AVIF/WebP, with source-specific quality and explicit editorial/card focal points.
+- Production-preview browser regression passed 360/768/1440px: caption containment, no overflow/clipping, 4:3 tablet frames, header/filter/skip-link keyboard behavior, reduced motion and no-send forms. Final targeted retest confirms card focal framing and final font delivery; unaffected regression assertions were retained from earlier runs.
+- [Final annotated recording](https://app.devin.ai/sessions/f0b6accbd71f483b97acfe27372f05ce?testRecording=1292f4c0-bbe9-4276-a53f-f5375daa6a85).
+
 ## Lighthouse — actual results
 
-Lighthouse 12.8.2, headless Chrome, mobile emulation/default simulated throttling. These are lab measurements, not field Core Web Vitals. The homepage was measured against the built preview and the deployed HTTPS site. Scores vary with CPU/network/CDN conditions; the latest deployed run is reported, not the highest run.
+Lighthouse 12.8.2, separate headless Chrome, default mobile emulation/simulated throttling against static production output. Lab scores, not field Core Web Vitals. Latest runs, not historical maxima.
 
 | Target | Performance | Accessibility | Best Practices | SEO |
 | --- | ---: | ---: | ---: | ---: |
-| Local production preview | 97 | 100 | 100 | 100 |
-| Live GitHub Pages, latest run 07:04:57 UTC | **96** | **100** | **100** | **100** |
+| Local production Home | 97 | 100 | 100 | 100 |
+| Local production ANANTA | 99 | 100 | 100 | 100 |
+| Local production Pillar 03 | 99 | 100 | 100 | 100 |
 
-Latest live lab metrics: FCP 1.0 s, LCP 2.6 s, CLS 0, total blocking time 80 ms. All four score targets ≥95 pass; LCP still needs field monitoring after launch. An earlier live run scored 99/100/100/100; it is not substituted for the latest result.
+Live revalidation of this revision follows deployment; older live measurements are not substituted. An initial unoptimised-variable-font pass was below target (88–90 performance); smaller static Fontsource faces fixed that actual bottleneck without changing the required type families.
 
 Command (Node 24 loaded through NVM):
 

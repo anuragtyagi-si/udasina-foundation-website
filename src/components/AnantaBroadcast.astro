@@ -1,0 +1,35 @@
+---
+import { Picture } from 'astro:assets';
+import { Play } from '@lucide/astro';
+import { anantaState } from '../data/ananta';
+const { featured, live } = anantaState;
+---
+<div class="broadcast-frame" data-broadcast>
+ {live && featured?.poster ? <>
+   <Picture src={featured.poster} formats={['avif','webp']} widths={[480,768,1024]} alt={featured.title} loading="lazy" decoding="async"/>
+   <button type="button" class="action action-gold broadcast-play" data-video={featured.youtubeId} data-video-title={featured.title}><Play size={20} aria-hidden="true"/>Watch: {featured.title}</button>
+   <noscript><a class="action action-light" href={`https://www.youtube.com/watch?v=${featured.youtubeId}`}>Watch the episode on YouTube</a></noscript>
+  </> : <div class="broadcast-slate">
+   <svg class="broadcast-orbit" viewBox="0 0 320 180" aria-hidden="true" focusable="false"><ellipse cx="160" cy="90" rx="126" ry="55"/><ellipse cx="160" cy="90" rx="126" ry="55" transform="rotate(36 160 90)"/><path d="M34 90a126 55 0 0 1 126-55"/></svg>
+   <p class="broadcast-name">ANANTA</p><p class="eyebrow">Programme in formation</p><p class="broadcast-cadence">104 planned annual episodes · A proposed 52-week curriculum</p>
+  </div>}
+ <div class="broadcast-bar">Level I–V curriculum · Public knowledge channel</div>
+</div>
+<script>
+ document.querySelectorAll<HTMLButtonElement>('[data-video]').forEach(button=>{
+  button.addEventListener('click',()=>{
+   const id=button.dataset.video;
+   if(!id||!/^[\w-]{11}$/.test(id))return;
+   const frame=document.createElement('iframe');
+   frame.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+   frame.title=button.dataset.videoTitle||'ANANTA episode';
+   frame.allow='autoplay; encrypted-media; picture-in-picture';
+   frame.allowFullscreen=true;
+   frame.referrerPolicy='strict-origin-when-cross-origin';
+   frame.tabIndex=0;
+   const host=button.closest('[data-broadcast]');
+   host?.replaceChildren(frame);
+   frame.focus();
+  });
+ });
+</script>

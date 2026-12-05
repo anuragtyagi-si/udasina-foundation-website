@@ -26,10 +26,11 @@ editorial photographs.
 ## Local optimisation
 
 - `Photo.astro` emits responsive AVIF and WebP plus a local fallback using Astro's
-  image pipeline, at 400/700/1000 pixels and a maximum of 1400 pixels (1200 for
-  the water source, avoiding upscaling). The above-the-fold photograph loads
+  image pipeline, at 480/768/1024 pixels and a maximum of 1440 pixels (1400 for
+  forest, 1200 for water, avoiding upscaling; hero capped at 1280). Encoder
+  quality is tuned per source to meet delivery budgets while preserving detail. The above-the-fold photograph loads
   eagerly; below-fold photographs load lazily.
-- `PillarCard.astro` generates local 400/700-pixel WebP variants. All generated
+- `PillarCard.astro` generates local 400/700-pixel AVIF/WebP variants. All generated
   images include dimensions to reserve layout space.
 - Unused, separately encoded copies formerly in `public/images/` were removed;
   `src/assets/` is the single source of editorial photography.
@@ -37,11 +38,21 @@ editorial photographs.
 ## Client artwork, icons and social preview
 
 `public/logo.jpg` is the client-supplied Foundation logo, not stock photography.
-The existing `public/og-image.png` is a 1200×630 brand composition using that
-unchanged logo and typeset text, not a photograph or AI image. Usage follows the
+The `public/og-image.png` is a 1200×630 brand composition using that
+unchanged logo and typeset text, not a photograph or AI image. Its background and typography now follow the final
+Gemini tokens and Newsreader/IBM Plex Sans pairing. Usage follows the
 client's supplied artwork; the Unsplash License does not apply to it.
 
 `favicon.ico` (16/32/48 pixels), `favicon-32.png` and `apple-touch-icon.png`
-(180 pixels) are proportional resized derivatives of the supplied logo, without
-redrawing or changing the artwork. Lucide interface icons are distributed under
+(180 pixels) are proportionally resized, non-destructively framed derivatives of the supplied logo, without
+redrawing or recolouring. Tab icons frame the outer gold seal (excluding only
+outside whitespace/tagline); the Apple icon frames the complete original on white
+with at least 8% margin. Lucide interface icons are distributed under
 the [ISC licence](https://lucide.dev/license), not stock photographs.
+
+## Mandatory imagery QC
+
+See [the eight-gate audit](imagery-qc.md) for every unique photo, original artwork,
+framed icon and social composite. No AI image was used. The original supplied
+logo remains byte-for-byte unchanged; responsive crops never imply Foundation
+ownership of a photographed facility or site.

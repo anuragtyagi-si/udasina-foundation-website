@@ -1,0 +1,44 @@
+---
+import { Bell, Mail, Tv } from '@lucide/astro';
+import { ananta, anantaLive } from '../data/ananta';
+import { clusters, url } from '../data/pillars';
+const key=import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY || 'REPLACE_WITH_WEB3FORMS_KEY';
+const ready=ananta.notificationsEnabled && key!=='REPLACE_WITH_WEB3FORMS_KEY';
+---
+<section class="section notify-section" id="notify"><div class="container notify-panel">
+ <div><p class="eyebrow">{anantaLive?'CONTINUE THE INQUIRY':'THE JOURNEY IS ABOUT TO BEGIN'}</p><h2>{anantaLive?'The ANANTA Episode Digest':'Be Notified at Launch'}</h2><p>{anantaLive?'Request updates about newly published episodes and the monthly digest.':'Express your interest in the launch announcement and proposed learning programme.'}</p><p class="caption">{ready?'Your request will be sent directly to the Foundation.':'Notifications are not available yet. No email address is being collected.'}</p></div>
+ <div><form id="ananta-notify" action={ready?'https://api.web3forms.com/submit':undefined} method="POST" data-ready={String(ready)}>
+  <input type="hidden" name="access_key" value={key}/><input type="hidden" name="subject" value={anantaLive?'ANANTA episode digest request':'ANANTA launch notification request'}/>
+  <input hidden type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true"/>
+  <fieldset disabled={!ready}><legend class="sr-only">{anantaLive?'Episode digest request':'Launch notification request'}</legend>
+   <div class="field"><label for="notify-email">Email address</label><input id="notify-email" type="email" name="email" autocomplete="email" required maxlength="254"/></div>
+   <div class="field"><label for="notify-interest">Primary interest (optional)</label><select id="notify-interest" name="interest"><option>All 13 Pillars</option>{clusters.map(c=><option>{c.title}</option>)}</select></div>
+   <button class="action action-primary" type="submit"><Bell size={18} aria-hidden="true"/>{anantaLive?'Request the Episode Digest':'Notify Me at Launch'}</button>
+  </fieldset>
+  <p class="caption" id="notify-feedback" role="status" aria-live="polite">{ready?'Only provide an address you want the Foundation to use for this enquiry.':'Signup will open once the Foundation confirms its contact details and notification service.'}</p>
+ </form>
+ {anantaLive && ananta.channelUrl ? <a href={ananta.channelUrl} class="action action-outline"><Tv size={18} aria-hidden="true"/>Subscribe on YouTube</a> : <p class="caption">Official YouTube Channel — Coming Soon. The verified channel link will appear here at launch.</p>}
+ <a class="card-link" href={url('contact/')}><Mail size={16} aria-hidden="true"/>View contact information</a></div>
+</div></section>
+<script>
+ const form=document.querySelector<HTMLFormElement>('#ananta-notify');
+ form?.addEventListener('submit',async event=>{
+  if(form.dataset.ready!=='true'){event.preventDefault();return;}
+  event.preventDefault();
+  if(!form.reportValidity())return;
+  const data=new FormData(form);
+  if(data.get('botcheck'))return;
+  const feedback=document.querySelector<HTMLElement>('#notify-feedback')!;
+  const fields=form.querySelector('fieldset')!;
+  fields.disabled=true;
+  feedback.textContent='Sending your request…';
+  try{
+   const response=await fetch(form.action,{method:'POST',body:data,headers:{Accept:'application/json'}});
+   const result=await response.json();
+   if(!response.ok||!result.success)throw new Error('Request not confirmed');
+   feedback.textContent='Your notification request has been received. Thank you for your interest in ANANTA.';
+   form.reset();
+  }catch{feedback.textContent='Your request could not be confirmed. Please try again later.';}
+  finally{fields.disabled=false;}
+ });
+</script>

@@ -1,12 +1,20 @@
 ---
-import '@fontsource-variable/inter';
-import '@fontsource-variable/fraunces';
-import interFont from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
-import frauncesFont from '@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2?url';
+import '@fontsource/newsreader/400.css';
+import '@fontsource/newsreader/500.css';
+import '@fontsource/newsreader/400-italic.css';
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/ibm-plex-sans/600.css';
+import '@fontsource/ibm-plex-sans/400-italic.css';
+import plexFont from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url';
+import newsreaderFont from '@fontsource/newsreader/files/newsreader-latin-400-normal.woff2?url';
 import '../styles/global.css';
 import '../styles/desktop.css';
 import '../styles/accessibility.css';
+import '../styles/design-direction.css';
+import '../styles/ananta.css';
 import { Menu, X, ChevronDown, BookOpen, Mail } from '@lucide/astro';
+import { ananta, anantaLive } from '../data/ananta';
 import { clusters, pillars, pillarUrl, url } from '../data/pillars';
 interface Props { title: string; description: string; }
 const {title,description}=Astro.props;
@@ -16,7 +24,7 @@ const nav=[['Home',''],['About Us','about/'],['Research Pillars','research/'],['
 const active=(path:string)=>path ? Astro.url.pathname.startsWith(url(path)) : Astro.url.pathname===url('');
 const current=(path:string)=>Astro.url.pathname===url(path);
 // ANANTA sameAs is intentionally omitted until its official YouTube URL is confirmed.
-const anantaSameAs: string[] = [];
+const anantaSameAs: string[] = anantaLive && ananta.channelUrl ? [ananta.channelUrl] : [];
 const structuredData = {'@context':'https://schema.org','@graph':[
  {'@type':'NGO','@id':new URL(url('#organisation'),Astro.site).href,name:'Udasina Foundation',url:new URL(url(''),Astro.site).href,logo:new URL(url('logo.jpg'),Astro.site).href,...(anantaSameAs.length?{sameAs:anantaSameAs}:{})},
  {'@type':'WebSite','@id':new URL(url('#website'),Astro.site).href,name:'Udasina Foundation',url:new URL(url(''),Astro.site).href,inLanguage:'en-GB'},
@@ -25,9 +33,9 @@ const structuredData = {'@context':'https://schema.org','@graph':[
 <!doctype html>
 <html lang="en-GB"><head>
  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
- <link rel="preload" href={interFont} as="font" type="font/woff2" crossorigin/>
- <link rel="preload" href={frauncesFont} as="font" type="font/woff2" crossorigin/>
- <title>{title}</title><meta name="description" content={description}/><meta name="theme-color" content="#0A1628"/>
+ <link rel="preload" href={plexFont} as="font" type="font/woff2" crossorigin/>
+ <link rel="preload" href={newsreaderFont} as="font" type="font/woff2" crossorigin/>
+ <title>{title}</title><meta name="description" content={description}/><meta name="theme-color" content="#0D2847"/>
  <link rel="canonical" href={canonical}/><link rel="icon" type="image/x-icon" href={url('favicon.ico')}/><link rel="icon" type="image/png" sizes="32x32" href={url('favicon-32.png')}/><link rel="apple-touch-icon" sizes="180x180" href={url('apple-touch-icon.png')}/>
  <meta property="og:type" content="website"/><meta property="og:locale" content="en_GB"/><meta property="og:site_name" content="Udasina Foundation"/>
  <meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/><meta property="og:image" content={image}/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content="Udasina Foundation — Ancient Wisdom, Modern Science"/>
@@ -55,7 +63,7 @@ const structuredData = {'@context':'https://schema.org','@graph':[
  </header>
  <main id="main" tabindex="-1"><slot/></main>
  <footer class="site-footer"><div class="container">
-  <div class="footer-top"><div class="footer-identity"><a class="brand footer-brand" href={url('')}><img src={url('logo.jpg')} alt="Udasina Foundation seal" width="80" height="80"/><span>UDASINA<span class="brand-sub">FOUNDATION</span></span></a><p class="footer-tagline">Awaken Within.<br/>Transform the World.</p><p>Science · Consciousness · Life · Nature</p></div>
+  <div class="footer-top"><div class="footer-identity"><a class="brand footer-brand seal-plate" href={url('')}><img src={url('logo.jpg')} alt="Udasina Foundation seal" width="80" height="80"/></a><p class="footer-signature">For a Healthier Planet</p><p class="footer-tagline">Awaken Within.<br/>Transform the World.</p><p>Science · Consciousness · Life · Nature</p></div>
   <div><h2 class="footer-heading">Explore the Foundation</h2>{nav.slice(1).map(([label,path])=><a href={url(path)}>{label}</a>)}</div>
   <div class="footer-research"><h2 class="footer-heading">Our research framework</h2>{clusters.map(c=><div><a href={url(`research/#cluster-${c.id}`)}>{c.title}</a><div class="footer-pillar-numbers">{pillars.filter(p=>p.cluster===c.id).map(p=><a href={pillarUrl(p)} aria-label={`Pillar ${String(p.number).padStart(2,'0')}: ${p.title}`}>{String(p.number).padStart(2,'0')}</a>)}</div></div>)}</div></div>
   <div class="footer-bottom"><span>© {new Date().getFullYear()} Udasina Foundation. All rights reserved.</span><span>Ancient Wisdom · Modern Science · For a Healthier Planet</span></div>
