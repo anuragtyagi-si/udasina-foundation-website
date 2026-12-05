@@ -3,17 +3,14 @@ import { Picture } from 'astro:assets';
 import laboratory from '../assets/laboratory.jpg';
 import forest from '../assets/forest.jpg';
 import water from '../assets/water.jpg';
+import { photos } from '../data/photos';
 interface Props { name: 'laboratory'|'forest'|'water'; class?: string; eager?: boolean; }
 const { name, class: className, eager = false } = Astro.props;
-const photos = {
- laboratory:{alt:'A laboratory pipette dispensing liquid into a multi-well research plate.',credit:'Unsplash',source:'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69',width:1800,height:1200},
- forest:{alt:'A diverse forest canopy above a woodland trail, illustrating ecosystem research.',credit:'Łukasz Szmigiel / Unsplash',source:'https://unsplash.com/@szmigieldesign',width:1400,height:932},
- water:{alt:'Flowing freshwater passing over rocks in a forest stream.',credit:'kazuend / Unsplash',source:'https://unsplash.com/@kazuend',width:1200,height:800},
-};
 const p = photos[name];
 const asset = {laboratory,forest,water}[name];
+const widths = [...new Set([400,700,1000,Math.min(1400,asset.width)])];
 ---
 <figure class:list={['photo',className]}>
- <Picture src={asset} formats={['avif','webp']} widths={[400,700,1000,1400]} sizes="(max-width: 640px) calc(100vw - 40px), (max-width: 980px) 46vw, 580px" alt={p.alt} loading={eager?'eager':'lazy'} fetchpriority={eager?'high':'auto'}/>
+ <Picture src={asset} formats={['avif','webp']} widths={widths} sizes="(max-width: 640px) calc(100vw - 40px), (max-width: 980px) 46vw, 580px" alt={p.alt} loading={eager?'eager':'lazy'} fetchpriority={eager?'high':'auto'}/>
  <figcaption>Illustrative photography · <a href={p.source} target="_blank" rel="noreferrer">{p.credit}</a></figcaption>
 </figure>
