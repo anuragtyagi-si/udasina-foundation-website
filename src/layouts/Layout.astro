@@ -60,7 +60,12 @@ const structuredData = {'@context':'https://schema.org','@graph':[
   const closeMega=()=>{if(mega)mega.hidden=true;toggle?.setAttribute('aria-expanded','false');};
   menu?.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav?.classList.toggle('is-open',open);if(!open)closeMega();});
   toggle?.addEventListener('click',()=>{if(!mega)return;mega.hidden=!mega.hidden;toggle.setAttribute('aria-expanded',String(!mega.hidden));});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMega();menu?.setAttribute('aria-expanded','false');nav?.classList.remove('is-open');}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){
+   const mobileOpen=menu?.getAttribute('aria-expanded')==='true';
+   const researchOpen=toggle?.getAttribute('aria-expanded')==='true';
+   closeMega();menu?.setAttribute('aria-expanded','false');nav?.classList.remove('is-open');
+   if(mobileOpen)menu?.focus();else if(researchOpen)toggle?.focus();
+  }});
   document.addEventListener('click',e=>{if(!(e.target as HTMLElement).closest('.site-header'))closeMega();});
  </script>
 </body></html>

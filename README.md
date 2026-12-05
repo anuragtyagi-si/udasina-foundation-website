@@ -59,7 +59,7 @@ Endpoint: `https://api.web3forms.com/submit`; source key: `REPLACE_WITH_WEB3FORM
 
 **Pending-at-launch:** enable Cloudflare Turnstile through the supported Web3Forms integration, configure its widget and verify server-side token validation. Add only necessary `challenges.cloudflare.com` script/frame/connect CSP permissions once configured; never broadly relax CSP. Test success, provider failure and spam blocking against the real inbox. Publish a privacy/retention notice reflecting actual Foundation handling before collecting enquiries.
 
-Confirm Foundation email, phone, address, ANANTA YouTube URL, notification service, research leads/governance/funding, programme details and client photos. Contact details are visibly marked to be confirmed. ANANTA notify is honestly disabled. Add the verified channel to the page and layout `anantaSameAs` array; an empty array currently omits sameAs instead of emitting a fake URL. The episode array is intentionally empty.
+Confirm Foundation email, phone, address, ANANTA YouTube URL, notification service, research leads/governance/funding, programme details and client photos. Unverified contact details show only “To be confirmed”, never raw source placeholders. ANANTA notify is honestly disabled. Add the verified channel to the page and layout `anantaSameAs` array; an empty array currently omits sameAs instead of emitting a fake URL. The episode array is intentionally empty.
 
 ## Launch security — pending-at-launch
 

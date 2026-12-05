@@ -28,6 +28,18 @@ const ClusterHeading=compact?'h3':'h2';
    const result=explorer.querySelector('.filter-result');if(result)result.textContent=`Showing ${count} research pillars.`;
   };
   buttons.forEach(b=>b.addEventListener('click',()=>select(b.dataset.filter!)));
-  const hash=window.location.hash.replace('#cluster-','');if(['A','B','C','D'].includes(hash))select(hash);
+  const selectHash=()=>{const hash=window.location.hash.replace('#cluster-','');if(['A','B','C','D'].includes(hash)){
+   select(hash);requestAnimationFrame(()=>document.getElementById(`cluster-${hash}`)?.scrollIntoView());
+  }};
+  selectHash();window.addEventListener('hashchange',selectHash);
+  // Clicking the current fragment does not emit hashchange; still reveal its cluster.
+  document.addEventListener('click',event=>{
+   const link=(event.target as HTMLElement).closest<HTMLAnchorElement>('a[href]');
+   if(!link)return;
+   const target=new URL(link.href,window.location.href);
+   if(target.origin===window.location.origin&&target.pathname===window.location.pathname&&/^#cluster-[A-D]$/.test(target.hash)){
+    select(target.hash.slice(-1));requestAnimationFrame(()=>document.getElementById(target.hash.slice(1))?.scrollIntoView());
+   }
+  });
  });
 </script>

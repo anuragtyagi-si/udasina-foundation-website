@@ -318,48 +318,56 @@
   "categories": [
     {
       "title": "Scientists and Academicians",
+      "enquiryCategory": "Scientists and academicians",
       "subtitle": "Collaborative research and scientific publications",
       "description": "Bring your disciplinary expertise to questions that invite investigation beyond conventional academic boundaries. Explore prospective collaborations in research methodology, scientific inquiry and scholarly publications aligned with the Foundation's research pillars.",
       "cta": "Discuss Research Collaboration"
     },
     {
       "title": "Universities and Institutions",
+      "enquiryCategory": "Universities and institutions",
       "subtitle": "Joint research and institutional partnerships",
       "description": "For universities and research institutions seeking interdisciplinary engagement, the Foundation welcomes dialogue around joint investigations, academic knowledge exchange and prospective institutional partnerships.",
       "cta": "Explore Institutional Partnerships"
     },
     {
       "title": "Medical Professionals",
+      "enquiryCategory": "Medical professionals",
       "subtitle": "Clinical and integrative health research",
       "description": "Your clinical expertise can inform the questions, methodologies and outcome measures used to investigate traditional and integrative health interventions. Explore prospective collaboration in appropriately designed clinical research and biological response assessment.",
       "cta": "Discuss Clinical Research"
     },
     {
       "title": "Students and Research Scholars",
+      "enquiryCategory": "Students and research scholars",
       "subtitle": "Academic development and research opportunities",
       "description": "If your academic interests extend across biology, consciousness, health, environmental science or responsible technology, register your interest in prospective internships, research training and opportunities to engage with the Foundation's interdisciplinary framework.",
       "cta": "Register Your Academic Interest"
     },
     {
       "title": "Traditional Knowledge Practitioners",
+      "enquiryCategory": "Traditional knowledge practitioners",
       "subtitle": "Preserving knowledge through documentation and inquiry",
       "description": "The Foundation recognises the importance of documenting traditional knowledge with care and intellectual respect. Practitioners are invited to contribute their understanding to prospective documentation, knowledge exchange and systematic scientific investigation.",
       "cta": "Contribute Traditional Knowledge"
     },
     {
       "title": "CSR and Funding Partners",
+      "enquiryCategory": "CSR and funding partners",
       "subtitle": "Supporting research and societal welfare",
       "description": "For organisations committed to scientific advancement, environmental responsibility and societal welfare, the Foundation welcomes discussions around prospective support for its research programmes, sustainable innovations and proposed missions.",
       "cta": "Discuss Funding Partnerships"
     },
     {
       "title": "General Public",
+      "enquiryCategory": "General public",
       "subtitle": "Knowledge, awareness and informed participation",
       "description": "Scientific understanding belongs in everyday life. Explore ANANTA, register your interest in planned awareness programmes or enquire about participation in research activities, subject to applicable approvals and eligibility requirements.",
       "cta": "Explore Public Participation"
     },
     {
       "title": "Volunteers",
+      "enquiryCategory": "Volunteers",
       "subtitle": "Contributing to animal welfare and ecological regeneration",
       "description": "If animal welfare, biodiversity or the restoration of natural environments matters to you, register your interest in prospective volunteering activities associated with the Foundation's proposed ecological and societal missions.",
       "cta": "Register Your Volunteer Interest"
