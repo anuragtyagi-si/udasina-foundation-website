@@ -2,12 +2,11 @@
 import { Picture } from 'astro:assets';
 import laboratory from '../assets/laboratory.jpg';
 import forest from '../assets/forest.jpg';
-import water from '../assets/water.jpg';
 import { photos } from '../data/photos';
-interface Props { name: 'laboratory'|'forest'|'water'; class?: string; eager?: boolean; }
+interface Props { name: 'laboratory'|'forest'; class?: string; eager?: boolean; }
 const { name, class: className, eager = false } = Astro.props;
 const p = photos[name];
-const asset = {laboratory,forest,water}[name];
+const asset = {laboratory,forest}[name];
 const widths = [...new Set([480,768,1024,Math.min(eager?1280:1440,asset.width)])].filter(w=>w<=asset.width);
 ---
 <figure data-focal={p.focalPoint} class:list={['photo',className]}>

@@ -2,10 +2,11 @@
 import { Bell, Mail, Tv } from '@lucide/astro';
 import { ananta, anantaLive } from '../data/ananta';
 import { clusters, url } from '../data/pillars';
-const key=import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY || 'REPLACE_WITH_WEB3FORMS_KEY';
+const key = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY?.trim() || 'REPLACE_WITH_WEB3FORMS_KEY';
+// Rendered only when signup can really be delivered (see ananta.astro).
 const ready=ananta.notificationsEnabled && key!=='REPLACE_WITH_WEB3FORMS_KEY';
 ---
-<section class="section notify-section" id="notify"><div class="container notify-panel">
+{ready && <section class="section notify-section" id="notify"><div class="container notify-panel">
  <div><p class="eyebrow">{anantaLive?'CONTINUE THE INQUIRY':'THE JOURNEY IS ABOUT TO BEGIN'}</p><h2>{anantaLive?'The ANANTA Episode Digest':'Be Notified at Launch'}</h2><p>{anantaLive?'Request updates about newly published episodes and the monthly digest.':'Express your interest in the launch announcement and proposed learning programme.'}</p><p class="caption">{ready?'Your request will be sent directly to the Foundation.':'Notifications are not available yet. No email address is being collected.'}</p></div>
  <div><form id="ananta-notify" action={ready?'https://api.web3forms.com/submit':undefined} method="POST" data-ready={String(ready)}>
   <input type="hidden" name="access_key" value={key}/><input type="hidden" name="subject" value={anantaLive?'ANANTA episode digest request':'ANANTA launch notification request'}/>
@@ -19,7 +20,7 @@ const ready=ananta.notificationsEnabled && key!=='REPLACE_WITH_WEB3FORMS_KEY';
  </form>
  {anantaLive && ananta.channelUrl ? <a href={ananta.channelUrl} class="action action-outline"><Tv size={18} aria-hidden="true"/>Subscribe on YouTube</a> : <p class="caption">Official YouTube Channel — Coming Soon. The verified channel link will appear here at launch.</p>}
  <a class="card-link" href={url('contact/')}><Mail size={16} aria-hidden="true"/>View contact information</a></div>
-</div></section>
+</div></section>}
 <script>
  const form=document.querySelector<HTMLFormElement>('#ananta-notify');
  form?.addEventListener('submit',async event=>{

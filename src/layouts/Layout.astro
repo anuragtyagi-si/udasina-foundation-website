@@ -13,7 +13,8 @@ import '../styles/desktop.css';
 import '../styles/accessibility.css';
 import '../styles/design-direction.css';
 import '../styles/ananta.css';
-import { Menu, X, ChevronDown, BookOpen, Mail } from '@lucide/astro';
+import '../styles/review.css';
+import { Menu, X, ChevronDown, BookOpen, Mail, Layers } from '@lucide/astro';
 import { ananta, anantaLive } from '../data/ananta';
 import { clusters, pillars, pillarUrl, url } from '../data/pillars';
 interface Props { title: string; description: string; }
@@ -46,7 +47,7 @@ const structuredData = {'@context':'https://schema.org','@graph':[
 </head><body>
  <a class="skip-link" href="#main">Skip to content</a>
  <header class="site-banner">
- <div class="utility"><div class="container"><span>ANCIENT WISDOM · MODERN SCIENCE</span><span>For a Healthier Planet</span></div></div>
+ <div class="utility"><div class="container"><span>INTERDISCIPLINARY RESEARCH</span><span>Proposed research framework</span></div></div>
  <div class="site-header">
   <div class="container header-inner">
    <a class="brand" href={url('')} aria-label="UDASINA FOUNDATION home"><img src={url('logo.jpg')} alt="Udasina Foundation seal" width="72" height="72"/><span>UDASINA{' '}<span class="brand-sub">FOUNDATION</span></span></a>
@@ -54,7 +55,7 @@ const structuredData = {'@context':'https://schema.org','@graph':[
    <nav id="main-navigation" aria-label="Main navigation">
     {nav.map(([label,path])=>path==='research/' ? <div class="research-nav">
      <a class:list={['nav-link',{'active':active(path)}]} href={url(path)} aria-current={current(path)?'page':undefined}>{label}</a>
-     <button class="research-toggle" aria-label="Research clusters" aria-expanded="false" aria-controls="research-mega"><ChevronDown size={15} aria-hidden="true"/></button>
+     <button class="research-toggle" aria-expanded="false" aria-controls="research-mega"><Layers size={15} aria-hidden="true"/><span>Clusters</span><ChevronDown class="toggle-state" size={14} aria-hidden="true"/></button>
      <div id="research-mega" class="mega-menu" hidden><div class="container"><div class="mega-grid">{clusters.map(c=><div><a class="mega-title" href={url(`research/#cluster-${c.id}`)}>{c.id} · {c.title}</a>{pillars.filter(p=>p.cluster===c.id).map(p=><a href={pillarUrl(p)}><span>{String(p.number).padStart(2,'0')}</span>{p.title}</a>)}</div>)}</div><a class="mega-all" href={url('research/')}><BookOpen size={17} aria-hidden="true"/>All 13 research pillars</a></div></div>
     </div> : <a class:list={['nav-link',{'active':active(path)},{'nav-contact':path==='contact/'}]} href={url(path)} aria-current={current(path)?'page':undefined}>{path==='contact/'&&<Mail size={15} aria-hidden="true"/>}{label}</a>)}
    </nav>
@@ -63,10 +64,10 @@ const structuredData = {'@context':'https://schema.org','@graph':[
  </header>
  <main id="main" tabindex="-1"><slot/></main>
  <footer class="site-footer"><div class="container">
-  <div class="footer-top"><div class="footer-identity"><a class="brand footer-brand seal-plate" href={url('')}><img src={url('logo.jpg')} alt="Udasina Foundation seal" width="80" height="80"/></a><p class="footer-signature">For a Healthier Planet</p><p class="footer-tagline">Awaken Within.<br/>Transform the World.</p><p>Science · Consciousness · Life · Nature</p></div>
+  <div class="footer-top"><div class="footer-identity"><a class="brand footer-brand seal-plate" href={url('')}><img src={url('logo.jpg')} alt="Udasina Foundation seal" width="80" height="80"/></a><p class="footer-name">Udasina Foundation</p><p>A proposed interdisciplinary research framework. No research findings are claimed on this website.</p></div>
   <div><h2 class="footer-heading">Explore the Foundation</h2>{nav.slice(1).map(([label,path])=><a href={url(path)}>{label}</a>)}</div>
   <div class="footer-research"><h2 class="footer-heading">Our research framework</h2>{clusters.map(c=><div><a href={url(`research/#cluster-${c.id}`)}>{c.title}</a><div class="footer-pillar-numbers">{pillars.filter(p=>p.cluster===c.id).map(p=><a href={pillarUrl(p)} aria-label={`Pillar ${String(p.number).padStart(2,'0')}: ${p.title}`}>{String(p.number).padStart(2,'0')}</a>)}</div></div>)}</div></div>
-  <div class="footer-bottom"><span>© {new Date().getFullYear()} Udasina Foundation. All rights reserved.</span><span>Ancient Wisdom · Modern Science · For a Healthier Planet</span></div>
+  <div class="footer-bottom"><span>© {new Date().getFullYear()} Udasina Foundation. All rights reserved.</span><a href={url('about/#research-integrity')}>Research integrity</a></div>
  </div></footer>
  <script>
   const menu=document.querySelector<HTMLButtonElement>('.menu-toggle');

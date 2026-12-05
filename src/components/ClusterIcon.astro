@@ -1,0 +1,7 @@
+---
+import { Network, WavesHorizontal, Sprout, BookOpen, Layers } from '@lucide/astro';
+interface Props { id: 'A'|'B'|'C'|'D'|'all'; size?: number; }
+const { id, size = 18 } = Astro.props;
+const Icon = {A:Network,B:WavesHorizontal,C:Sprout,D:BookOpen,all:Layers}[id];
+---
+<Icon size={size} stroke-width={1.5} aria-hidden="true"/>

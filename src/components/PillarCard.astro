@@ -1,19 +1,13 @@
 ---
-import { BookOpen } from '@lucide/astro';
+import { BookOpen, Brain, Activity, Droplets, HeartPulse, Flower2, Stethoscope, Apple, Recycle, Trees, Wind, Leaf, BookOpenText, Cpu } from '@lucide/astro';
 import { pillarUrl, type Pillar } from '../data/pillars';
-import { Picture } from 'astro:assets';
-import { photos } from '../data/photos';
-import laboratory from '../assets/laboratory.jpg';
-import forest from '../assets/forest.jpg';
-import water from '../assets/water.jpg';
-interface Props { pillar: Pillar; compact?: boolean; }
-const {pillar:p,compact=false}=Astro.props;
-const assets={laboratory,forest,water};
+interface Props { pillar: Pillar; }
+const {pillar:p}=Astro.props;
+// One distinct discipline icon per pillar, in pillar order.
+const Icon=[Brain,Activity,Droplets,HeartPulse,Flower2,Stethoscope,Apple,Recycle,Trees,Wind,Leaf,BookOpenText,Cpu][p.number-1];
 ---
-<article data-cluster={p.cluster} class:list={['pillar-card',{'compact':compact}]}>
- {!compact && <div class="card-visual" data-focal={photos[p.image].cardFocalPoint}><Picture src={assets[p.image]} alt="" widths={[400,700]} sizes="(max-width:640px) calc(100vw - 40px), 380px" formats={['avif','webp']} quality={68} decoding="async" loading="lazy"/><span class="visual-label">Research cluster {p.cluster}</span></div>}
- <div class="card-body"><div class="card-top"><span class="pillar-number">{String(p.number).padStart(2,'0')}</span><span class="status">Proposed research</span></div>
- <h3><a href={pillarUrl(p)}>{p.title}</a></h3><p>{p.description}</p>
- {!compact && <p class="outcome">{p.outcome}</p>}
- <a class="card-link" href={pillarUrl(p)}><BookOpen size={16} aria-hidden="true"/>Explore Pillar<span class="sr-only">: {p.title}</span></a></div>
+<article data-cluster={p.cluster} class="pillar-card">
+ <div class="card-body"><div class="card-top"><Icon class="pillar-icon" size={26} stroke-width={1.4} aria-hidden="true"/><span class="pillar-number">{String(p.number).padStart(2,'0')}</span></div>
+ <h3><a href={pillarUrl(p)}>{p.title}</a></h3><p>{p.question}</p>
+ <a class="card-link" href={pillarUrl(p)}><BookOpen size={16} aria-hidden="true"/>Read the research brief<span class="sr-only">: {p.title}</span></a></div>
 </article>

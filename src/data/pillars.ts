@@ -4,9 +4,9 @@ export const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 export const url = (path = '') => `${base}/${path.replace(/^\//, '')}`;
 export const clusters = [
   { id: 'A', title: 'Consciousness & Bioinformation', short: 'Consciousness & Bioinformation', description: 'Investigating consciousness, biological information and measurable human responses.', image: 'laboratory', members: [1, 2, 4, 5] },
-  { id: 'B', title: 'Body, Water, Food & Traditional Health', short: 'Body, Water & Health', description: 'Examining water, nutrition and traditional health systems through scientific inquiry.', image: 'water', members: [3, 6, 7] },
+  { id: 'B', title: 'Body, Water, Food & Traditional Health', short: 'Body, Water & Health', description: 'Examining water, nutrition and traditional health systems through scientific inquiry.', image: null, members: [3, 6, 7] },
   { id: 'C', title: 'Planet & Ecosystems', short: 'Planet & Ecosystems', description: 'Connecting biological resources, environmental quality and ecological regeneration.', image: 'forest', members: [8, 9, 10, 11] },
-  { id: 'D', title: 'Knowledge & AI', short: 'Knowledge & AI', description: 'Making knowledge accessible and investigating responsible technological development.', image: 'laboratory', members: [12, 13] },
+  { id: 'D', title: 'Knowledge & AI', short: 'Knowledge & AI', description: 'Making knowledge accessible and investigating responsible technological development.', image: null, members: [12, 13] },
 ] as const;
 
 // DRAFT CONTENT PENDING CLIENT REVIEW: all editorial fields for pillars 1, 2,
@@ -17,7 +17,7 @@ export const clusters = [
 const questions = [
   'How can consciousness-related questions be investigated through measurable biology?',
   'How can traditional models of human organisation be examined without presuming equivalence?',
-  'How do water properties and storage materials relate to biological organisation and safety?',
+  'What can be measured about water quality, water storage materials and the interactions of water with biological molecules?',
   'Which biological responses can be measured when traditional interventions are studied?',
   'How can controlled studies clarify the evidence around floral-based approaches?',
   'How can traditional health systems be investigated with scientific rigour?',
@@ -64,11 +64,17 @@ export const pillars = content.pillars.map((p, i) => {
   const slug = p.title.toLowerCase().normalize('NFKD').replace(/[–—]/g, '-').replace(/&/g, 'and').replace(/[^a-z0-9 -]/g, '').replace(/\s+/g, '-');
   return {
     ...p, slug, cluster: cluster.id, clusterTitle: cluster.title,
-    image: cluster.image, question: questions[i], outcome: outcomes[i],
+    question: questions[i], outcome: outcomes[i],
+    caveat: p.number === 3 ? 'No consciousness–genome mechanism is established or claimed.' : 'Proposed research. No findings, mechanisms or benefits are claimed.',
+    // Only client-approved specifics are listed as measurements; everything else is labelled undecided.
+    measures: p.number === 3 ? ['Water storage materials: comparative evaluation of traditional and contemporary materials.', 'Microbial safety of stored water.']
+      : p.number === 9 ? [] : p.focus.slice(0, 3),
+    measuresNote: p.number === 3 ? 'Specific parameters, protocols and timeframes are not yet decided.'
+      : p.number === 9 ? 'Site-specific ecological evaluation is still to be defined. No measurements have been decided.'
+      : 'Candidate assessment areas only. Outcome measures, protocols and timeframes are not yet decided.',
     status: 'Proposed', lead: null, citations: [] as string[],
     editorialStatus: p.number === 3 ? 'Client-polished' : 'Draft pending client review',
     subthemes: p.focus.slice(0, 4), approach: methods[i],
-    measurement: p.focus.slice(0, 3),
     milestones: ['Define research questions and an evaluation protocol.', 'Undertake the proposed investigation, subject to resources and relevant approvals.', 'Evaluate findings, limitations and potential societal relevance.'],
     outputs: [
       { type: 'Research protocol', title: 'Study design and evaluation framework', status: 'Planned', year: null },
@@ -80,5 +86,7 @@ export const pillars = content.pillars.map((p, i) => {
 });
 export type Pillar = (typeof pillars)[number];
 export const pillarUrl = (p: Pillar) => url(`research/${p.slug}/`);
+// "Global" is used only as stated ambition; display copy describes the framework plainly.
+export const plain = (text: string) => text.replace(/\ba global interdisciplinary\b/g, 'an interdisciplinary').replace(/\bglobal research pillars?\b/g, m => m.replace('global ', ''));
 export const seo = (key: string) => content.seo[key as keyof typeof content.seo];
 export { content };

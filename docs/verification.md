@@ -102,7 +102,7 @@ All paths below are relative to `/udasina-foundation-website/` on GitHub Pages (
 - Shared system: `src/layouts/Layout.astro`, `src/styles/global.css`, `src/components/{Action,Photo,PageHero,PillarCard,PillarExplorer}.astro`.
 - Structured content: `src/data/{content.json,pillars.ts,episodes.ts}`, `scripts/import-content.py`.
 - Routes: `src/pages/index.astro`, `about.astro`, `ananta.astro`, `get-involved.astro`, `contact.astro`, `research/index.astro`, `research/[slug].astro`, `robots.txt.ts`.
-- Imagery: `src/assets/{laboratory,forest,water}.jpg`, `public/og-image.png`; illustrative local photographs with credits. No AI-generated imagery.
+- Imagery: `src/assets/{laboratory,forest}.jpg`, `public/og-image.png`; illustrative local photographs with credits. No AI-generated imagery.
 - Delivery/security: `astro.config.mjs`, `.github/workflows/deploy.yml`, `.github/dependabot.yml`, `public/_headers`, `scripts/security-headers.mjs`, `.gitignore`, `package.json`, `package-lock.json`, `tsconfig.json`, `README.md`.
 
 ## Design comparison and editorial integrity

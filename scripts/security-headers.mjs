@@ -2,7 +2,7 @@ import { readdir, readFile, writeFile, copyFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 
-// Hash all generated inline scripts (including JSON-LD), never unsafe-inline.
+// Hash executable inline scripts only; JSON-LD data blocks are not governed by script-src.
 const hashes = new Set();
 async function scan(dir) {
  for (const entry of await readdir(dir,{withFileTypes:true})) {
@@ -11,7 +11,7 @@ async function scan(dir) {
   else if(path.endsWith('.html')) {
    const html=await readFile(path,'utf8');
    for(const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
-    if(!/\bsrc=/.test(match[1]) && match[2]) hashes.add(`'sha256-${createHash('sha256').update(match[2]).digest('base64')}'`);
+    if(!/\bsrc=/.test(match[1]) && !/application\/ld\+json/i.test(match[1]) && match[2]) hashes.add(`'sha256-${createHash('sha256').update(match[2]).digest('base64')}'`);
    }
    if(/\sstyle=/.test(html)) throw new Error(`Inline style found in ${path}; move it to a stylesheet.`);
   }

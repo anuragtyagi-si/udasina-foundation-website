@@ -17,7 +17,7 @@ non-photographic approved identity/vector artwork. A dash is not a waived failur
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `src/assets/laboratory.jpg` — Louis Reed | P | — | P | P | P | — | P | P |
 | `src/assets/forest.jpg` — Łukasz Szmigiel | P | — | — | P | P | P | P | P |
-| `src/assets/water.jpg` — kazuend | P | — | — | P | P | P | P | P |
+
 | `public/logo.jpg` — original client artwork | — | — | P | — | P | — | P | P |
 | `public/og-image.png` — 1200×630 brand composite | — | — | P | — | P | — | P | P |
 | `public/favicon-32.png` — framed seal | — | — | P | — | P | — | P | P |
@@ -86,3 +86,11 @@ Responsive verification covers the production output at 360, 768 and 1440px.
 [Final browser verification](https://app.devin.ai/sessions/f0b6accbd71f483b97acfe27372f05ce?testRecording=1292f4c0-bbe9-4276-a53f-f5375daa6a85) confirms the final forest-card crop and required self-hosted fonts. The final
 rendered-layout regression also covers captions, overflow, keyboard, reduced
 motion and dark-surface contrast; see `verification.md`.
+
+## Design-review revision
+
+- `src/assets/water.jpg` (kazuend) was removed from the site and repository: the review found it read as wellness stock beside the health feature. It is no longer a shipped asset.
+- Pillar cards are now typographic (discipline icon, number, title, question); no photograph is repeated per card.
+- The laboratory photograph appears on the Home hero and once as the Cluster A header; the forest photograph appears on Home section V and once as the Cluster C header. Clusters B and D carry no photograph because no licensed image directly depicts those topics.
+- The About page photograph placement was removed (the 768px source was upscaled on desktop).
+- Every remaining placement carries an adjacent credit and an illustrative-use disclosure.

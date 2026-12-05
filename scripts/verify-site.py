@@ -135,11 +135,17 @@ assert 'User-agent: *' in robots and 'Allow: /' in robots
 requested.update([base + 'robots.txt', base + 'sitemap.xml', base + 'favicon.ico'])
 
 contact_html = (root / 'contact/index.html').read_text()
-assert 'action="https://api.web3forms.com/submit"' in contact_html
-assert re.search(r'<fieldset[^>]*\bid="enquiry-fields"[^>]*\bdisabled', contact_html)
-assert 'name="access_key"' in contact_html
-if 'value="REPLACE_WITH_WEB3FORMS_KEY"' in contact_html:
-    assert 'id="form-configuration"' in contact_html
+all_html = ''.join(p.read_text() for p in html_files)
+assert 'To be confirmed' not in all_html and 'REPLACE_WITH_WEB3FORMS_KEY' not in all_html
+if '<form' in contact_html:
+    # Enquiries open: a verified key was supplied at build time.
+    assert 'action="https://api.web3forms.com/submit"' in contact_html
+    assert re.search(r'<fieldset[^>]*\bid="enquiry-fields"[^>]*\bdisabled', contact_html)
+    assert 'name="access_key"' in contact_html
+else:
+    # Enquiries closed: one status, no form anywhere, no CTA into a dead route.
+    assert 'Enquiries are not open yet' in contact_html
+    assert '<form' not in all_html and 'contact/?' not in all_html
 
 if args.serve_origin:
     for path in sorted(requested):

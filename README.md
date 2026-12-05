@@ -109,3 +109,11 @@ Benchmarks inspected: Broad Institute research areas, Allen Institute, HHMI, Wel
 ## Verification
 
 Run `npm run build`, `npm run verify:site`, `npm run test:contact`, `npm run test:ananta` and `npm audit` before publication. The site audit checks all 19 pages, approved SEO rows, internal links and anchors, local image/font assets, OG/Twitter tags, icons, robots and sitemap URLs under the configured base. With a file-only server serving `dist` beneath the deployment base (no SPA fallback), use `npm run verify:site -- --serve-origin http://127.0.0.1:4173` to also request every resolved URL. The verification script uses Python 3's standard library; the application itself remains a Node 24/Astro build. Contact tests exercise the real submission script with stubbed provider responses; they never send messages to Web3Forms. Inspect generated headers and secret patterns before publication. `docs/verification.md` records actual Lighthouse scores, verification and launch-only gaps. Lab Lighthouse scores are not field Core Web Vitals guarantees; monitor real-user data after launch.
+
+## Enquiry status gating
+
+Until a verified Web3Forms key is supplied, the site does not solicit enquiries: Contact shows a single "Enquiries are not open yet" status, and Get Involved, Home and pillar pages show passive status instead of registration or collaboration CTAs. No unverified contact details are published.
+
+To open enquiries, build with `PUBLIC_WEB3FORMS_ACCESS_KEY=<verified key>` (see `src/data/enquiries.ts`). The form, its validation, honeypot and the upstream CTAs are then rendered automatically. Verify real delivery and the failure states before launch.
+
+The ANANTA notification form is rendered only when ANANTA is live, `notificationsEnabled` is true and the key is set.
