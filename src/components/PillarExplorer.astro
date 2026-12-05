@@ -28,6 +28,9 @@ const ClusterHeading=compact?'h3':'h2';
    const result=explorer.querySelector('.filter-result');if(result)result.textContent=`Showing ${count} research pillars.`;
   };
   buttons.forEach(b=>b.addEventListener('click',()=>select(b.dataset.filter!)));
-  const hash=window.location.hash.replace('#cluster-','');if(['A','B','C','D'].includes(hash))select(hash);
+  const selectHash=()=>{const hash=window.location.hash.replace('#cluster-','');if(['A','B','C','D'].includes(hash)){
+   select(hash);requestAnimationFrame(()=>document.getElementById(`cluster-${hash}`)?.scrollIntoView());
+  }};
+  selectHash();window.addEventListener('hashchange',selectHash);
  });
 </script>
