@@ -89,9 +89,12 @@ const structuredData = {'@context':'https://schema.org','@graph':[
   });
   mobile.addEventListener('change',()=>{
    const focusInside=nav?.contains(document.activeElement);
+   const focusInMega=mega?.contains(document.activeElement);
+   const focusOnMenu=document.activeElement===menu;
    closeMenu();
    if(mobile.matches&&focusInside)menu?.focus();
-   else if(!mobile.matches&&document.activeElement===menu)nav?.querySelector<HTMLAnchorElement>('a')?.focus();
+   else if(!mobile.matches&&focusInMega)toggle?.focus();
+   else if(!mobile.matches&&focusOnMenu)nav?.querySelector<HTMLAnchorElement>('a')?.focus();
   });
  </script>
 </body></html>
