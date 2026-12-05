@@ -302,11 +302,12 @@
   .footer-identity { grid-column: 1 / -1; }
 }
 
-/* The index hero already introduces the framework; keep its supporting context compact. */
+/* The hero introduces the framework; prioritize its research browser, with
+   the extended context retained after the pillar list in reading order. */
 @media (min-width: 641px) {
   .page-hero:has(+ .section .index-intro) { padding-block: 40px; }
   .page-hero:has(+ .section .index-intro) .page-intro { font-size: 17px; max-width: 90ch; }
   .section:has(.index-intro) { padding-top: 36px; }
-  .section .container .index-intro { font-size: 14px; line-height: 1.75; margin-bottom: 28px; }
+  .section .container .index-intro { font-size: 15px; line-height: 1.8; margin-top: 56px; }
   .section:has(.index-intro) .cluster-section { padding-top: 28px; }
 }
