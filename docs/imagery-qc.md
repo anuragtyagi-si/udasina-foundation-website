@@ -6,19 +6,19 @@ All imagery is the supplied generated v2 set (`src/assets/v2`, 18 masters). No o
 
 | Placement | Master | Frame | Crop focus |
 |---|---|---|---|
-| Home hero, 1024px and wider | hero.jpg | full-bleed behind the text card | centre |
+| Home hero, 1024px and wider | hero-wide.jpg | full-bleed behind the text card | centre |
 | Home hero, below 1024px | hero-16x10.jpg | 16:10 | centre |
 | Home I — inset | section1-study.jpg | 16:9 | centre |
-| Home III — panoramic | water-research.jpg | 21:9 desktop, 16:10 mobile | centre |
+| Home III — panoramic | water-research-wide.jpg | 21:9 desktop, 16:10 mobile | centre |
 | Home IV — portrait | integrative-health-4x5.jpg | 4:5 | centre |
 | Home V — panoramic | regeneration-wide.jpg | 3:1 desktop, 16:10 mobile | centre |
 | Home VI and /ananta backdrop (about 18% opacity, decorative) | ananta-studio.jpg | 16:9 | centre |
 | Home VII, About feature, Get Involved | collaboration.jpg | 16:9 / 21:9 | centre |
-| Research overview hero | hero.jpg | 3:2 desktop, 16:9 mobile | centre |
+| Research overview hero | hero-wide.jpg | 3:2 desktop, 16:9 mobile | centre |
 | About hero | about-archive.jpg | 3:2 desktop, 16:9 mobile | centre |
 | Pillar 01 | section1-study.jpg | 3:2 | centre |
 | Pillar 02 | pillar02-bioinfo.jpg | 3:2 | centre |
-| Pillar 03 | water-research.jpg | 3:2 | centre |
+| Pillar 03 | water-research-wide.jpg | 3:2 | centre |
 | Pillar 04 | integrative-health.jpg | 3:2 | left |
 | Pillar 06 | integrative-health.jpg | 3:2 | right |
 | Pillar 07 | food-lab.jpg | 3:2 | centre |
@@ -36,7 +36,7 @@ Pillar pages use a 16:9 frame below 1024px. **Pillar 13** has its own plate (`pi
 
 - Astro image pipeline (`src/components/Plate.astro`), AVIF then WebP sources, WebP fallback `<img>` with explicit width and height.
 - **Quality first (Anurag, 5 Dec 2026):** every rung is encoded at AVIF q68 / WebP q84, above the q62 / q78 floor. There are no byte budgets and no quality step-down.
-- Width ladder 480 / 768 / 1200 / 1672, never upscaled: a master narrower than a rung ships its own largest crop instead (1121w for the 1122px-wide 4:5 masters, 1448w for water-research). A wider master adds its own top rung (2172w for regeneration-wide).
+- Width ladder 480 / 768 / 1200 / 1672 / 2400 / 2880 on desktop sources (480 / 768 / 1200 / 1672 on art-directed mobile sources), never upscaled: a master narrower than a rung ships its own largest crop instead (1121w for the 1122px-wide 4:5 masters), and every ladder ends at the master crop width (2172w regeneration-wide, 3344w hero-wide, 2896w water-research-wide). A rung within 2% of the master crop is skipped.
 - The hero image on each page is `loading="eager"` with `fetchpriority="high"`; every other image is lazy.
 
 ## Exported sizes (largest file per master, role, format and width)
@@ -57,8 +57,6 @@ Pillar pages use a 16:9 frame below 1024px. **Pillar 13** has its own plate (`pi
 | food-lab | hero | webp | 480w 49 KB, 768w 100 KB, 1200w 179 KB, 1411w 224 KB, 1672w 264 KB |
 | get-involved | hero | avif | 480w 27 KB, 768w 53 KB, 1200w 97 KB, 1411w 121 KB, 1672w 156 KB |
 | get-involved | hero | webp | 480w 32 KB, 768w 61 KB, 1200w 113 KB, 1411w 135 KB, 1672w 165 KB |
-| hero | hero | avif | 480w 32 KB, 768w 64 KB, 1200w 116 KB, 1411w 145 KB, 1672w 168 KB |
-| hero | hero | webp | 480w 40 KB, 768w 79 KB, 1200w 143 KB, 1411w 179 KB, 1672w 200 KB |
 | hero-16x10 | hero | avif | 480w 18 KB, 768w 36 KB, 1121w 62 KB |
 | hero-16x10 | hero | webp | 480w 20 KB, 768w 39 KB, 1121w 68 KB |
 | hero-4x5 | hero | avif | 480w 26 KB, 768w 50 KB, 1121w 86 KB |
@@ -89,14 +87,25 @@ Pillar pages use a 16:9 frame below 1024px. **Pillar 13** has its own plate (`pi
 | regeneration-wide | plate, 16:10 mobile | webp | 480w 48 KB, 768w 109 KB, 1158w 202 KB |
 | section1-study | plate | avif | 480w 19 KB, 768w 37 KB, 1200w 69 KB, 1672w 111 KB |
 | section1-study | plate | webp | 480w 22 KB, 768w 43 KB, 1200w 79 KB, 1672w 118 KB |
-| water-research | hero | avif | 480w 28 KB, 768w 54 KB, 1200w 98 KB, 1448w 126 KB |
-| water-research | plate | avif | 480w 27 KB, 768w 53 KB, 1200w 95 KB, 1448w 123 KB |
-| water-research | hero | webp | 480w 34 KB, 768w 66 KB, 1200w 119 KB, 1448w 150 KB |
-| water-research | plate | webp | 480w 32 KB, 768w 64 KB, 1200w 115 KB, 1448w 146 KB |
+
+| hero-wide | Home hero 16:9 desktop | avif | 480w 28 KB, 768w 57 KB, 1200w 103 KB, 1672w 157 KB, 2400w 231 KB, 2880w 283 KB, 3344w 343 KB |
+| hero-wide | Home hero 16:9 desktop | webp | 480w 34 KB, 768w 70 KB, 1200w 129 KB, 1672w 194 KB, 2400w 285 KB, 2880w 351 KB, 3344w 410 KB |
+| hero-wide | Research hero 3:2 desktop | avif | 480w 31 KB, 768w 64 KB, 1200w 114 KB, 1672w 169 KB, 2400w 252 KB, 2823w 306 KB |
+| hero-wide | Research hero 3:2 desktop | webp | 480w 39 KB, 768w 80 KB, 1200w 144 KB, 1672w 213 KB, 2400w 309 KB, 2823w 368 KB |
+| hero-wide | Research hero 16:9 mobile | avif | 480w 28 KB, 768w 57 KB, 1200w 103 KB, 1672w 157 KB, 3344w 343 KB |
+| hero-wide | Research hero 16:9 mobile | webp | 480w 34 KB, 768w 70 KB, 1200w 129 KB, 1672w 194 KB, 3344w 410 KB |
+| water-research-wide | Home III 21:9 desktop | avif | 480w 21 KB, 768w 43 KB, 1200w 79 KB, 1672w 116 KB, 2400w 173 KB, 2896w 214 KB |
+| water-research-wide | Home III 21:9 desktop | webp | 480w 25 KB, 768w 51 KB, 1200w 95 KB, 1672w 138 KB, 2400w 212 KB, 2896w 254 KB |
+| water-research-wide | Home III 16:10 mobile | avif | 480w 27 KB, 768w 53 KB, 1200w 95 KB, 1672w 141 KB, 2896w 259 KB |
+| water-research-wide | Home III 16:10 mobile | webp | 480w 32 KB, 768w 64 KB, 1200w 116 KB, 1672w 171 KB, 2896w 316 KB |
+| water-research-wide | Pillar 03 hero 3:2 desktop | avif | 480w 28 KB, 768w 55 KB, 1200w 98 KB, 1672w 145 KB, 2400w 216 KB, 2896w 267 KB |
+| water-research-wide | Pillar 03 hero 3:2 desktop | webp | 480w 34 KB, 768w 66 KB, 1200w 119 KB, 1672w 175 KB, 2400w 263 KB, 2896w 324 KB |
+| water-research-wide | Pillar 03 hero 16:9 mobile | avif | 480w 25 KB, 768w 50 KB, 1200w 91 KB, 1672w 134 KB, 2896w 257 KB |
+| water-research-wide | Pillar 03 hero 16:9 mobile | webp | 480w 30 KB, 768w 60 KB, 1200w 111 KB, 1672w 162 KB, 2896w 307 KB |
 
 ## Known limits (master resolution)
 
-- `hero.jpg` (1672px wide): the Home hero is full-bleed on desktop, so it is sharp at 1x up to a 1672px-wide window; a 1440px 2x screen would want 2880px.
+- `hero-wide.jpg` (3344px wide) and `water-research-wide.jpg` (2896px wide) are 2x EDSR super-resolution masters; a 1440px 2x screen is served 2880w for the full-bleed Home hero and 2896w for the 1240px Home III slot.
 - `hero-16x10.jpg` (1122px wide): Home hero below 1024px, full width. Sharp at 2x up to 561px and 3x up to 374px.
 - `integrative-health-4x5.jpg` (1122px wide): Home IV slot is 560 CSS px wide (4:5). Sharp at 2x (1120px); 3x would want 1680px.
 - `regeneration-wide.jpg` (2172px wide, 3:1): Home V slot is up to 1240 CSS px wide. Served up to 2172w with no upscaling, about 1.75x; a full 2x desktop screen would want 2480px.

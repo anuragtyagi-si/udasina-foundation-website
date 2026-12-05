@@ -9,10 +9,10 @@ All photography on the site is the **generated v2 image set** supplied for Redes
 
 | Master | Pixels | Notes from the supplied QC |
 |---|---|---|
-| hero.jpg | 1672×941 | Laboratory corridor with living green wall |
+| hero-wide.jpg | 3344×1882 (2x super-resolution of the 1672×941 original) | Laboratory corridor with living green wall |
 | hero-4x5.jpg | 1122×1402 | Hands at a brass microscope over a lit dish |
 | hero-16x10.jpg | 1122×701 | Crop of hero-4x5.jpg |
-| water-research.jpg | 1448×1086 | Clay vessel beside laboratory glassware |
+| water-research-wide.jpg | 2896×2172 (2x super-resolution of the 1448×1086 original) | Clay vessel beside laboratory glassware |
 | integrative-health.jpg | 1672×941 | Researcher at microscope with herbs and mortar |
 | integrative-health-4x5.jpg | 1122×1402 | Brass mortar, roots and extraction glassware |
 | food-lab.jpg | 1672×941 | Produce and grains beside an analytical balance |

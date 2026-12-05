@@ -1,8 +1,8 @@
 // Generated editorial imagery (images-v2). Provenance and QC: docs/image-credits.md, docs/imagery-qc.md.
-import hero from '../assets/v2/hero.jpg';
+import hero from '../assets/v2/hero-wide.jpg';
 import hero45 from '../assets/v2/hero-4x5.jpg';
 import hero1610 from '../assets/v2/hero-16x10.jpg';
-import water from '../assets/v2/water-research.jpg';
+import water from '../assets/v2/water-research-wide.jpg';
 import pillar02 from '../assets/v2/pillar02-bioinfo.jpg';
 import pillar05 from '../assets/v2/pillar05-floral.jpg';
 import pillar10 from '../assets/v2/pillar10-remediation.jpg';

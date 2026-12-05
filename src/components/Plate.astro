@@ -11,7 +11,8 @@ const build = async (n: PlateName, [rw, rh]: Ratio, pos: string, ladder: number[
   const src = plates[n].src;
   // Largest crop of the master at the requested ratio; never upscaled.
   const cropW = Math.min(src.width, Math.floor(src.height * rw / rh));
-  const widths = [...ladder.filter(w => w < cropW), cropW];
+  // Skip a rung within 2% of the master crop so near-duplicate files are not shipped.
+  const widths = [...ladder.filter(w => w < cropW * 0.98), cropW];
   const h = (w: number) => Math.round(w * rh / rw);
   const variants = (format: 'avif' | 'webp') => Promise.all(widths.map(async w => ({ w, image: await getImage({ src, width: w, height: h(w), fit: 'cover', position: pos, format, quality: QUALITY[format] }) })));
   const avif = await variants('avif'), webp = await variants('webp');
@@ -19,8 +20,8 @@ const build = async (n: PlateName, [rw, rh]: Ratio, pos: string, ladder: number[
   const fb = webp.find(v => v.w >= 768) ?? webp[webp.length - 1];
   return { avif: srcset(avif), webp: srcset(webp), fallback: fb.image, fw: fb.w, fh: h(fb.w) };
 };
-const main = await build(name, ratio, position, [480, 768, 1200, 1672]);
-const small = mobile ? await build(mobile.name ?? name, mobile.ratio, mobile.position ?? position, [480, 768, 1200]) : null;
+const main = await build(name, ratio, position, [480, 768, 1200, 1672, 2400, 2880]);
+const small = mobile ? await build(mobile.name ?? name, mobile.ratio, mobile.position ?? position, [480, 768, 1200, 1672]) : null;
 const img = small ?? main;
 const alt = decorative ? '' : plates[mobile?.name && small ? mobile.name : name].alt;
 const cls = small ? [`ar-${mobile!.ratio.join('x')}`, `ar-lg-${ratio.join('x')}`] : [`ar-${ratio.join('x')}`];
