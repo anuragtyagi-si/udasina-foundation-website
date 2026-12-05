@@ -27,10 +27,10 @@ const structuredData = {'@context':'https://schema.org','@graph':[
  <link rel="preload" href={interFont} as="font" type="font/woff2" crossorigin/>
  <link rel="preload" href={frauncesFont} as="font" type="font/woff2" crossorigin/>
  <title>{title}</title><meta name="description" content={description}/><meta name="theme-color" content="#0A1628"/>
- <link rel="canonical" href={canonical}/><link rel="icon" type="image/jpeg" href={url('logo.jpg')}/><link rel="apple-touch-icon" href={url('logo.jpg')}/>
+ <link rel="canonical" href={canonical}/><link rel="icon" type="image/x-icon" href={url('favicon.ico')}/><link rel="icon" type="image/png" sizes="32x32" href={url('favicon-32.png')}/><link rel="apple-touch-icon" sizes="180x180" href={url('apple-touch-icon.png')}/>
  <meta property="og:type" content="website"/><meta property="og:locale" content="en_GB"/><meta property="og:site_name" content="Udasina Foundation"/>
  <meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/><meta property="og:image" content={image}/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content="Udasina Foundation — Ancient Wisdom, Modern Science"/>
- <meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content={title}/><meta name="twitter:description" content={description}/><meta name="twitter:image" content={image}/>
+ <meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content={title}/><meta name="twitter:description" content={description}/><meta name="twitter:image" content={image}/><meta name="twitter:image:alt" content="Udasina Foundation — Ancient Wisdom, Modern Science"/>
  <link rel="sitemap" href={url('sitemap.xml')}/>
  <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g,'\\u003c')}/>
  <slot name="head"/>
