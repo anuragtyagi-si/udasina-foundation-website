@@ -1,0 +1,143 @@
+/* Design Direction v2 §5 token layer (docs/design-direction-v2.md). */
+/* ==========================================================================
+   UDASINA FOUNDATION — DESIGN SYSTEM V2 TOKENS
+   Benchmark: Broad Institute / HHMI / Allen Institute + Institutional Warmth
+   Logo Anchors (Untouched): Navy #021841 · Gold #E69D0F · Teal #0293A1
+   ========================================================================== */
+
+:root {
+  /* 1. COLOUR PALETTE — SCIENCE (DEEP BLUE) */
+  --uf-navy-950: #021841;          /* Primary Science canvas, Logo navy anchor */
+  --uf-navy-900: #08214F;          /* Elevated dark surface (ANANTA ledger, dark cards) */
+  --uf-navy-800: #102E66;          /* Interactive dark surface hover */
+  --uf-science-700: #1B4B8A;       /* Science accent text/icon on light (8.11:1 on ivory) */
+  --uf-science-300: #7FA9E0;       /* Science accent icon/label on dark (7.84:1 on navy) */
+  --uf-science-100: #EDF3FA;       /* Science icon vessel fill on light */
+
+  /* 2. COLOUR PALETTE — WISDOM (GOLD AS LIGHT) */
+  --uf-gold-500: #E69D0F;          /* Primary Wisdom Gold, Logo anchor, dark CTA fill, sweeps */
+  --uf-gold-400: #F0B840;          /* Luminous Gold text/numerals on dark (9.62:1 on navy) */
+  --uf-gold-750: #8C5800;          /* Burnished Gold text/numerals on light (5.59:1 on ivory) */
+  --uf-gold-100: #FBF2DC;          /* Wisdom icon vessel fill on light */
+
+  /* 3. COLOUR PALETTE — NATURE (BOTANICAL TEAL-GREEN) */
+  --uf-nature-500: #0293A1;        /* Primary Nature Teal, Logo anchor, strokes/rules */
+  --uf-nature-700: #0B6B6E;        /* Botanical Teal text/icon on light (5.87:1 on ivory) */
+  --uf-nature-300: #4CC5C9;        /* Bio-Teal icon/highlight on dark (8.38:1 on navy) */
+  --uf-nature-100: #EAF5F5;        /* Nature icon vessel fill on light */
+  --uf-nature-50: #EEF5F3;         /* Mineral-Sage canvas (Section V Planetary Regeneration) */
+
+  /* 4. SURFACES & ARCHIVAL PAPER */
+  --uf-paper-pure: #FFFFFF;        /* Header logo bed, elevated cards, footer seal medallion */
+  --uf-paper-ivory: #FAF7F0;       /* Primary warm ivory page canvas */
+  --uf-paper-parchment: #F2ECE0;   /* Secondary warm parchment tonal band */
+
+  /* 5. EDITORIAL INK */
+  --uf-ink-primary: #0B192E;       /* Primary headings & body ink on light (16.46:1 on ivory) */
+  --uf-ink-secondary: #3B495E;     /* Lead copy & card descriptors on light (8.53:1 on ivory) */
+  --uf-ink-muted: #5B6779;         /* Metadata & captions on light (5.36:1 on ivory) */
+  --uf-ink-dark-primary: #FAF7F0;  /* Primary ink on dark navy (16.22:1 on navy) */
+  --uf-ink-dark-secondary: #C6D1E2;/* Body & footer ink on dark navy (11.26:1 on navy) */
+
+  /* 6. STRUCTURAL BORDERS & HAIRLINES */
+  --uf-border-light: #E3DAC9;                     /* 1px limestone hairline on light */
+  --uf-border-strong: #CBBFA8;                    /* Architectural button border on light */
+  --uf-border-gold-light: rgba(140, 88, 0, 0.35); /* Card hover gilded border on light */
+  --uf-border-gold-dark: rgba(240, 184, 64, 0.24);/* 1px gilded divider on deep navy */
+  --uf-border-gold-medallion: rgba(240, 184, 64, 0.40);
+  --uf-border-nature-horizon: rgba(2, 147, 161, 0.25);
+
+  /* 7. TYPOGRAPHY FAMILIES */
+  --uf-font-serif: "Newsreader Variable", "Newsreader", Georgia, "Times New Roman", serif;
+  --uf-font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* 8. FLUID TYPE SCALE (375px → 1280px) */
+  --uf-text-display-hero: clamp(2.375rem, 1.7rem + 2.88vw, 4rem);       /* 38px → 64px */
+  --uf-text-display-page: clamp(2.125rem, 1.65rem + 2vw, 3.25rem);      /* 34px → 52px */
+  --uf-text-h2: clamp(1.75rem, 1.42rem + 1.35vw, 2.5rem);               /* 28px → 40px */
+  --uf-text-h3: clamp(1.375rem, 1.22rem + 0.66vw, 1.75rem);             /* 22px → 28px */
+  --uf-text-card-title: clamp(1.1875rem, 1.13rem + 0.22vw, 1.3125rem);  /* 19px → 21px */
+  --uf-text-lead: clamp(1.03125rem, 0.96rem + 0.28vw, 1.1875rem);       /* 16.5px → 19px */
+  --uf-text-body: clamp(1rem, 0.985rem + 0.06vw, 1.03125rem);           /* 16px → 16.5px */
+  --uf-text-body-sm: 0.90625rem;                                        /* 14.5px */
+  --uf-text-eyebrow: clamp(0.71875rem, 0.705rem + 0.06vw, 0.75rem);     /* 11.5px → 12px */
+  --uf-text-tagline: clamp(0.65625rem, 0.62rem + 0.16vw, 0.75rem);      /* 10.5px → 12px */
+  --uf-text-button: 0.9375rem;                                          /* 15px */
+  --uf-text-numeral-lg: clamp(2.5rem, 2.05rem + 1.8vw, 3.5rem);         /* 40px → 56px */
+  --uf-text-numeral-card: clamp(1.25rem, 1.14rem + 0.44vw, 1.5rem);     /* 20px → 24px */
+
+  /* 9. LINE HEIGHTS & TRACKING */
+  --uf-leading-hero: 1.08;
+  --uf-leading-display: 1.12;
+  --uf-leading-h2: 1.18;
+  --uf-leading-h3: 1.25;
+  --uf-leading-card: 1.30;
+  --uf-leading-lead: 1.62;
+  --uf-leading-body: 1.68;
+  --uf-tracking-display: -0.025em;
+  --uf-tracking-heading: -0.015em;
+  --uf-tracking-eyebrow: 0.18em;
+  --uf-tracking-tagline: 0.26em;
+
+  /* 10. SPACING & LAYOUT GEOMETRY (8px BASELINE) */
+  --uf-space-1: 0.25rem;   /* 4px */
+  --uf-space-2: 0.5rem;    /* 8px */
+  --uf-space-3: 0.75rem;   /* 12px */
+  --uf-space-4: 1rem;      /* 16px */
+  --uf-space-5: 1.25rem;   /* 20px */
+  --uf-space-6: 1.5rem;    /* 24px */
+  --uf-space-8: 2rem;      /* 32px */
+  --uf-space-10: 2.5rem;   /* 40px */
+  --uf-space-12: 3rem;     /* 48px */
+  --uf-space-16: 4rem;     /* 64px  — Mobile section padding */
+  --uf-space-24: 6rem;     /* 96px  — Tablet section padding */
+  --uf-space-28: 7rem;     /* 112px — Desktop standard section padding */
+  --uf-space-32: 8rem;     /* 128px — Desktop flagship band (ANANTA) */
+
+  --uf-container-max: 80rem;    /* 1280px */
+  --uf-measure-prose: 42.5rem;  /* 680px (~65ch) */
+  --uf-header-height: 5.5rem;   /* 88px desktop */
+  --uf-header-scrolled: 4.25rem;/* 68px scrolled / mobile */
+
+  /* 11. RADII */
+  --uf-radius-sm: 4px;
+  --uf-radius-btn: 6px;
+  --uf-radius-card: 8px;
+  --uf-radius-plate: 10px;
+  --uf-radius-medallion: 12px;
+  --uf-radius-pill: 9999px;
+
+  /* 12. ELEVATION & SHADOWS (SUBTLE ARCHITECTURAL DEPTH) */
+  --uf-shadow-header: 0 4px 20px rgba(2, 24, 65, 0.06);
+  --uf-shadow-card-hover: 0 12px 28px rgba(2, 24, 65, 0.08);
+  --uf-shadow-btn-navy: 0 8px 20px rgba(2, 24, 65, 0.18);
+  --uf-shadow-btn-gold: 0 8px 24px rgba(230, 157, 15, 0.28);
+  --uf-shadow-btn-arch: 0 4px 12px rgba(11, 25, 46, 0.07);
+  --uf-shadow-medallion: 0 8px 24px rgba(2, 24, 65, 0.35);
+
+  /* 13. MOTION TOKENS */
+  --uf-dur-press: 80ms;
+  --uf-dur-fast: 200ms;
+  --uf-dur-micro: 220ms;
+  --uf-dur-sweep: 280ms;
+  --uf-dur-card-reveal: 480ms;
+  --uf-dur-reveal: 520ms;
+  --uf-dur-plate: 680ms;
+  --uf-dur-draw: 720ms;
+  --uf-dur-beacon: 2800ms;
+  --uf-dur-resonance: 12000ms;
+
+  --uf-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --uf-ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+  --uf-ease-ambient: cubic-bezier(0.45, 0, 0.55, 1);
+
+  /* 14. Z-INDEX LAYERS */
+  --uf-z-base: 0;
+  --uf-z-sticky: 20;
+  --uf-z-header: 40;
+  --uf-z-drawer: 50;
+  --uf-z-modal: 60;
+}
+
+/* ==========================================================================
+   TAILWIND CSS V4 @theme MAPPING

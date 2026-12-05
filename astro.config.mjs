@@ -9,6 +9,6 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'always',
   build: { inlineStylesheets: 'never' },
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: page => !/\/404\/?$/.test(page) })],
   vite: { plugins: [tailwindcss()], build: { assetsInlineLimit: 0 } },
 });

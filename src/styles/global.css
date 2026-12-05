@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./tokens.css";
+@import "./tokens-v2.css";
 @theme inline {
  --color-navy:var(--color-navy-institutional); --color-abyssal:var(--color-navy-abyssal);
  --color-gold:var(--color-gold-heritage); --color-ochre:var(--color-ochre-antique);

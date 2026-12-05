@@ -1,27 +1,25 @@
 ---
-import '@fontsource/newsreader/400.css';
-import '@fontsource/newsreader/500.css';
-import '@fontsource/newsreader/400-italic.css';
-import '@fontsource/ibm-plex-sans/400.css';
-import '@fontsource/ibm-plex-sans/500.css';
-import '@fontsource/ibm-plex-sans/600.css';
-import '@fontsource/ibm-plex-sans/400-italic.css';
-import plexFont from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url';
-import newsreaderFont from '@fontsource/newsreader/files/newsreader-latin-400-normal.woff2?url';
+import '@fontsource-variable/newsreader/wght.css';
+import '@fontsource-variable/newsreader/wght-italic.css';
+import '@fontsource-variable/plus-jakarta-sans/wght.css';
+import plexFont from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url';
+import newsreaderFont from '@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 import '../styles/desktop.css';
 import '../styles/accessibility.css';
 import '../styles/design-direction.css';
 import '../styles/ananta.css';
 import '../styles/review.css';
-import { Menu, X, ChevronDown, BookOpen, Mail, Layers } from '@lucide/astro';
+import '../styles/v2.css';
+import { Menu, X, ChevronDown, BookOpen, Handshake, Layers } from '@lucide/astro';
 import { ananta, anantaLive } from '../data/ananta';
 import { clusters, pillars, pillarUrl, url } from '../data/pillars';
-interface Props { title: string; description: string; }
-const {title,description}=Astro.props;
+interface Props { title: string; description: string; noindex?: boolean; }
+const {title,description,noindex=false}=Astro.props;
 const canonical=new URL(Astro.url.pathname,Astro.site);
 const image=new URL(url('og-image.png'),Astro.site);
-const nav=[['Home',''],['About Us','about/'],['Research Pillars','research/'],['ANANTA','ananta/'],['Get Involved','get-involved/'],['Contact','contact/']];
+const nav=[['Research','research/'],['ANANTA','ananta/'],['About','about/'],['Contact','contact/'],['Get Involved','get-involved/']];
+const year=new Date().getFullYear();
 const active=(path:string)=>path ? Astro.url.pathname.startsWith(url(path)) : Astro.url.pathname===url('');
 const current=(path:string)=>Astro.url.pathname===url(path);
 // ANANTA sameAs is intentionally omitted until its official YouTube URL is confirmed.
@@ -36,7 +34,7 @@ const structuredData = {'@context':'https://schema.org','@graph':[
  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
  <link rel="preload" href={plexFont} as="font" type="font/woff2" crossorigin/>
  <link rel="preload" href={newsreaderFont} as="font" type="font/woff2" crossorigin/>
- <title>{title}</title><meta name="description" content={description}/><meta name="theme-color" content="#0D2847"/>
+ <title>{title}</title>{noindex&&<meta name="robots" content="noindex"/>}<meta name="description" content={description}/><meta name="theme-color" content="#021841"/>
  <link rel="canonical" href={canonical}/><link rel="icon" type="image/x-icon" href={url('favicon.ico')}/><link rel="icon" type="image/png" sizes="32x32" href={url('favicon-32.png')}/><link rel="apple-touch-icon" sizes="180x180" href={url('apple-touch-icon.png')}/>
  <meta property="og:type" content="website"/><meta property="og:locale" content="en_GB"/><meta property="og:site_name" content="Udasina Foundation"/>
  <meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/><meta property="og:image" content={image}/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content="Udasina Foundation seal"/>
@@ -47,27 +45,31 @@ const structuredData = {'@context':'https://schema.org','@graph':[
 </head><body>
  <a class="skip-link" href="#main">Skip to content</a>
  <header class="site-banner">
- <div class="utility"><div class="container"><span>SCIENCE · CONSCIOUSNESS · LIFE · NATURE</span><span>For a Healthier Planet</span></div></div>
  <div class="site-header">
   <div class="container header-inner">
-   <a class="brand" href={url('')} aria-label="UDASINA FOUNDATION home"><img src={url('logo.jpg')} alt="Udasina Foundation seal" width="72" height="72"/><span>UDASINA{' '}<span class="brand-sub">FOUNDATION</span><span class="brand-motto"><span class="sr-only"> — </span>Ancient Wisdom • Modern Sciences</span></span></a>
+   <a class="brand" href={url('')} aria-label="UDASINA FOUNDATION home"><img src={url('logo.jpg')} alt="Udasina Foundation seal" width="64" height="64"/><i class="brand-rule" aria-hidden="true"></i><span class="brand-text"><span class="brand-name">UDASINA FOUNDATION</span><span class="brand-motto"><span class="sr-only"> — </span>Ancient Wisdom • Modern Sciences</span></span></a>
    <button class="menu-toggle" aria-expanded="false" aria-controls="main-navigation"><Menu class="menu-open" size={23} aria-hidden="true"/><X class="menu-close" size={23} aria-hidden="true"/><span>Menu</span></button>
    <nav id="main-navigation" aria-label="Main navigation">
     {nav.map(([label,path])=>path==='research/' ? <div class="research-nav">
      <a class:list={['nav-link',{'active':active(path)}]} href={url(path)} aria-current={current(path)?'page':undefined}>{label}</a>
      <button class="research-toggle" aria-expanded="false" aria-controls="research-mega"><Layers size={15} aria-hidden="true"/><span>Clusters</span><ChevronDown class="toggle-state" size={14} aria-hidden="true"/></button>
      <div id="research-mega" class="mega-menu" hidden><div class="container"><div class="mega-grid">{clusters.map(c=><div><a class="mega-title" href={url(`research/#cluster-${c.id}`)}>{c.id} · {c.title}</a>{pillars.filter(p=>p.cluster===c.id).map(p=><a href={pillarUrl(p)}><span>{String(p.number).padStart(2,'0')}</span>{p.title}</a>)}</div>)}</div><a class="mega-all" href={url('research/')}><BookOpen size={17} aria-hidden="true"/>All 13 research pillars</a></div></div>
-    </div> : <a class:list={['nav-link',{'active':active(path)},{'nav-contact':path==='contact/'}]} href={url(path)} aria-current={current(path)?'page':undefined}>{path==='contact/'&&<Mail size={15} aria-hidden="true"/>}{label}</a>)}
+    </div> : path==='get-involved/' ? <a class:list={['nav-cta',{'active':active(path)}]} href={url(path)} aria-current={current(path)?'page':undefined}><Handshake size={16} stroke-width={1.75} aria-hidden="true"/>{label}</a>
+     : <a class:list={['nav-link',{'active':active(path)},{'nav-flagship':path==='ananta/'}]} href={url(path)} aria-current={current(path)?'page':undefined}>{label}</a>)}
    </nav>
   </div>
+  <i class="read-progress" aria-hidden="true"></i>
  </div>
  </header>
  <main id="main" tabindex="-1"><slot/></main>
- <footer class="site-footer"><div class="container">
-  <div class="footer-top"><div class="footer-identity"><a class="brand footer-brand seal-plate" href={url('')}><img src={url('logo.jpg')} alt="Udasina Foundation seal" width="80" height="80"/></a><p class="footer-name">Udasina Foundation</p><p class="footer-motto">Ancient Wisdom • Modern Sciences</p></div>
-  <div><h2 class="footer-heading">Explore the Foundation</h2>{nav.slice(1).map(([label,path])=><a href={url(path)}>{label}</a>)}</div>
-  <div class="footer-research"><h2 class="footer-heading">Our research framework</h2>{clusters.map(c=><div><a href={url(`research/#cluster-${c.id}`)}>{c.title}</a><div class="footer-pillar-numbers">{pillars.filter(p=>p.cluster===c.id).map(p=><a href={pillarUrl(p)} aria-label={`Pillar ${String(p.number).padStart(2,'0')}: ${p.title}`}>{String(p.number).padStart(2,'0')}</a>)}</div></div>)}</div></div>
-  <div class="footer-bottom"><span>© {new Date().getFullYear()} Udasina Foundation. All rights reserved.</span><a href={url('about/#research-integrity')}>Research integrity</a></div>
+ <footer class="uf-footer"><div class="container">
+  <div class="uf-footer-grid">
+   <div class="uf-footer-id"><a class="seal-medallion" href={url('')} aria-label="Udasina Foundation home"><img src={url('logo.jpg')} alt="Udasina Foundation seal" width="108" height="108" loading="lazy" decoding="async"/></a><p class="uf-footer-name">UDASINA FOUNDATION</p><p class="uf-footer-motto">Ancient Wisdom • Modern Sciences</p><p class="uf-colophon">An independent interdisciplinary research initiative exploring life, consciousness, health, and planetary regeneration through open scientific inquiry and scholarly dialogue.</p></div>
+   <nav aria-labelledby="footer-research"><h2 id="footer-research">Research &amp; Programmes</h2><a href={url('research/')}>Research Overview</a><a href={url('research/#pillars')}>The 13 Research Pillars</a><a href={url('#innovation')}>Research → Innovation</a><a href={url('#health')}>Health &amp; Conscious Living</a><a href={url('#planet')}>Planetary Regeneration</a></nav>
+   <nav aria-labelledby="footer-institution"><h2 id="footer-institution">Platform &amp; Institution</h2><a href={url('ananta/')}>ANANTA Platform</a><a href={url('about/')}>About the Foundation</a><a href={url('about/#research-integrity')}>Founding Vision &amp; Integrity</a><a href={url('get-involved/')}>Collaborate / Get Involved</a></nav>
+   <nav aria-labelledby="footer-correspondence"><h2 id="footer-correspondence">Correspondence</h2><a href={url('contact/')}>Contact &amp; Enquiries</a><a href={url('get-involved/#contribute-1')}>Research Collaboration</a><a href={url('privacy/')}>Privacy &amp; Terms</a></nav>
+  </div>
+  <div class="uf-footer-bar"><span>© {year} Udasina Foundation. All rights reserved.</span><span class="uf-footer-tag">Science • Consciousness • Life • Nature</span></div>
  </div></footer>
  <script>
   const menu=document.querySelector<HTMLButtonElement>('.menu-toggle');
@@ -124,5 +126,26 @@ const structuredData = {'@context':'https://schema.org','@graph':[
    else if(!mobile.matches&&focusInMega)toggle?.focus();
    else if(!mobile.matches&&focusOnMenu)nav?.querySelector<HTMLAnchorElement>('a')?.focus();
   });
+ </script>
+ <script>
+  // Design Direction v2 §4: reveals, gold-rule draw-ins, header compression, ANANTA ambient.
+  const calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const banner=document.querySelector('.site-banner');
+  const onScroll=()=>banner?.classList.toggle('is-scrolled',window.scrollY>120);
+  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+  if(!calm&&'IntersectionObserver' in window){
+   const show=(el:Element)=>el.classList.add('is-shown');
+   const io=new IntersectionObserver(entries=>{
+    let i=0;
+    entries.forEach(e=>{if(!e.isIntersecting)return;const el=e.target as HTMLElement;el.style.setProperty('--uf-stagger',Math.min(i++*55,275)+'ms');show(el);io.unobserve(el);});
+   },{threshold:0.12,rootMargin:'0px 0px -48px 0px'});
+   document.querySelectorAll<HTMLElement>('[data-reveal],[data-gold-rule]').forEach(el=>{
+    // Only content still below the fold is armed, so nothing visible ever flashes or stays hidden.
+    if(el.getBoundingClientRect().top<window.innerHeight)return;
+    el.classList.add('is-armed');io.observe(el);
+   });
+   const ambient=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('is-in-view',e.isIntersecting)));
+   document.querySelectorAll('[data-ambient]').forEach(el=>ambient.observe(el));
+  }
  </script>
 </body></html>

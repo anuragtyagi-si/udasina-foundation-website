@@ -20,7 +20,7 @@ async function scan(dir) {
 await scan('dist');
 // Only a data-enabled live build allows the privacy-enhanced click-to-load iframe.
 const live=(await readFile('dist/ananta/index.html','utf8')).includes('data-video=');
-const source=(await readFile('public/_headers','utf8')).replace("frame-src 'none'",live?"frame-src https://www.youtube-nocookie.com":"frame-src 'none'");
+const source=(await readFile('public/_headers','utf8')).replace("frame-src https://hcaptcha.com",live?"frame-src https://www.youtube-nocookie.com https://hcaptcha.com":"frame-src https://hcaptcha.com");
 await writeFile('dist/_headers',source.replace("script-src 'self'",`script-src 'self' ${[...hashes].join(' ')}`));
 console.log(`Cloudflare security headers generated with ${hashes.size} CSP hashes; no unsafe-inline.`);
 await copyFile('dist/sitemap-index.xml','dist/sitemap.xml');

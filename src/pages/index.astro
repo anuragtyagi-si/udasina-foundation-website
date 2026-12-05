@@ -1,28 +1,100 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Action from '../components/Action.astro';
-import Photo from '../components/Photo.astro';
-import ClusterIcon from '../components/ClusterIcon.astro';
+import Plate from '../components/Plate.astro';
+import PillarGrid from '../components/PillarGrid.astro';
+import AnantaLedger from '../components/AnantaLedger.astro';
 import AnantaBroadcast from '../components/AnantaBroadcast.astro';
-import { content, clusters, plain, seo, url } from '../data/pillars';
-import { Microscope, FlaskConical, ClipboardCheck, BookOpen, CircleDot, Info } from '@lucide/astro';
-import { anantaLive, anantaCopy, planningNote } from '../data/ananta';
+import { content, pillars, pillarUrl, plain, seo, url } from '../data/pillars';
+import { FlaskConical, ClipboardCheck, Microscope, Building, Stethoscope, Info } from '@lucide/astro';
+import { anantaLive, anantaCopy } from '../data/ananta';
 import { enquiriesOpen, enquiryCopy } from '../data/enquiries';
-const sections=content.home;
+const s = content.home;
+const byNumber = (n: number) => pillars[n - 1];
+const health = [4, 6, 7].map(byNumber);
+const planet = [[8, 10], [9, 11]].map(g => g.map(byNumber));
+const stages = [
+ { Icon: FlaskConical, n: '01', title: 'Define the question', text: 'Frame proposed investigations around clear scientific questions.' },
+ { Icon: ClipboardCheck, n: '02', title: 'Evaluate the evidence', text: 'Examine materials, biological processes and practices through systematic investigation.' },
+ { Icon: Microscope, n: '03', title: 'Explore responsible applications', text: 'Assess findings for sustainability, scientific validity and societal relevance.' },
+];
+const pathwayIcons = [Microscope, Building, Stethoscope];
+const pathways = content.categories.slice(0, 3);
 ---
 <Layout {...seo('Home')}>
- <section class="home-hero"><div class="container hero-grid">
-  <div class="hero-copy"><p class="eyebrow hero-identity">Ancient Wisdom • Modern Sciences</p><h1>Awaken Within. Transform the World.</h1><p class="hero-lead">Exploring the interconnected dimensions of life, consciousness, health and nature through ancient wisdom and modern scientific inquiry.</p><div class="actions"><Action href={url('research/')} icon="research">Explore Our Research</Action><Action href={url('ananta/')} icon="tv" variant="outline">Discover ANANTA</Action></div></div>
-  <div class="hero-image"><Photo name="laboratory" eager/></div>
+ <section class="uf-hero">
+  <div class="container uf-hero-grid">
+   <div class="uf-hero-copy">
+    <p class="uf-motto"><i data-gold-rule="center" aria-hidden="true"></i><span>Ancient Wisdom • Modern Sciences</span><i data-gold-rule="center" aria-hidden="true"></i></p>
+    <h1>Awaken Within. <span><em>Transform</em> the World.</span></h1>
+    <p class="uf-hero-lead">Exploring the interconnected dimensions of life, consciousness, health and nature through ancient wisdom and modern scientific inquiry.</p>
+    <div class="uf-hero-actions"><Action href={url('research/')} icon="compass" variant="gold" size="lg">Explore Our Research</Action><Action href={url('ananta/')} icon="orbit" variant="light" size="lg">Discover ANANTA</Action></div>
+   </div>
+   <div class="uf-hero-art"><div class="uf-bloom" aria-hidden="true"></div><Plate name="hero45" ratio={[4,5]} mobile={{name:'hero1610',ratio:[16,10]}} sizes="448px" eager class="uf-hero-plate"/></div>
+  </div>
+  <div class="uf-tagline"><p><span>Science</span><i aria-hidden="true">•</i><span>Consciousness</span><i aria-hidden="true">•</i><span>Life</span><i aria-hidden="true">•</i><span>Nature</span></p></div>
+ </section>
+
+ <section class="uf-section uf-ivory" id="foundation"><div class="container uf-split">
+  <div class="uf-split-head"><p class="uf-eyebrow" data-reveal><span class="uf-roman">I</span>{s[0].eyebrow}</p><h2 data-reveal>{s[0].title}</h2><p class="uf-thesis" data-reveal>{s[0].paragraphs[0]}</p></div>
+  <div class="uf-split-body">
+   <div class="uf-triad-rule" data-gold-rule aria-hidden="true"><i></i><i></i><i></i></div>
+   <p data-reveal>{plain(s[0].paragraphs[1])}</p>
+   <ul class="uf-triad" data-reveal><li data-role="science"><strong>Science</strong>Modern scientific inquiry</li><li data-role="wisdom"><strong>Wisdom</strong>Traditional knowledge systems</li><li data-role="nature"><strong>Nature</strong>Life and the natural world</li></ul>
+   <div data-reveal="plate"><Plate name="consciousness" ratio={[16,9]} sizes="(max-width: 1023px) calc(100vw - 40px), 700px"/></div>
+   <Action href={url('about/')} icon="bookText" variant="text">Read Our Founding Vision</Action>
+  </div>
  </div></section>
- <div class="discipline-band"><div class="container"><p class="tagline-strip"><span>Science</span><CircleDot size={8} aria-hidden="true"/><span>Consciousness</span><CircleDot size={8} aria-hidden="true"/><span>Life</span><CircleDot size={8} aria-hidden="true"/><span>Nature</span></p></div></div>
- <section class="section foundation-section"><div class="container"><div class="section-heading split-heading"><div><p class="eyebrow"><span class="roman">I</span>{sections[0].eyebrow}</p><h2>{sections[0].title}</h2></div><div class="prose">{sections[0].paragraphs.map(p=><p>{plain(p)}</p>)}<Action href={url('about/')} icon="book" variant="text">Discover Our Foundation</Action></div></div></div></section>
- <section class="section research-section"><div class="container"><div class="section-heading"><p class="eyebrow"><span class="roman">II</span>{sections[1].eyebrow}</p><h2>{sections[1].title}</h2><p class="page-intro">{plain(sections[1].paragraphs[0])}</p></div>
- <div class="cluster-overview">{clusters.map(c=><a href={url(`research/#cluster-${c.id}`)} class="cluster-tile"><div><ClusterIcon id={c.id} size={26}/><span>{c.id} / RESEARCH CLUSTER · {c.members.length} PILLARS</span></div><h3>{c.title}</h3><p>{c.description}</p><span class="tile-link"><BookOpen size={15} aria-hidden="true"/>Explore the cluster</span></a>)}</div>
- <div class="section-end"><Action href={url('research/')} icon="layers" variant="outline">View all 13 research pillars</Action></div></div></section>
- <section class="section innovation-section navy"><div class="container"><div class="split-heading"><div><p class="eyebrow"><span class="roman">III</span>{sections[2].eyebrow}</p><h2>{sections[2].title}</h2></div><div class="prose">{sections[2].paragraphs.map(p=><p>{p}</p>)}</div></div><div class="process-grid">{[{Icon:FlaskConical,n:'01',title:'Define the question',text:'Frame proposed investigations around clear scientific questions.'},{Icon:ClipboardCheck,n:'02',title:'Evaluate the evidence',text:'Examine materials, biological processes and practices through systematic investigation.'},{Icon:Microscope,n:'03',title:'Explore responsible applications',text:'Assess findings for sustainability, scientific validity and societal relevance.'}].map(({Icon,n,title,text})=><div><span class="process-number">{n}</span><Icon size={25} stroke-width={1.4} aria-hidden="true"/><h3>{title}</h3><p>{text}</p></div>)}</div><Action href={url('research/')} icon="research" variant="light">Explore Our Research Initiatives</Action></div></section>
- <section class="section feature-section"><div class="container"><div class="feature-copy feature-copy-wide"><p class="eyebrow"><span class="roman">IV</span>{sections[3].eyebrow}</p><h2>{sections[3].title}</h2>{sections[3].paragraphs.map(p=><p>{p}</p>)}<Action href={url('research/#cluster-B')} icon="research" variant="text">Explore Human Health Research</Action></div></div></section>
- <section class="section feature-section planet-section"><div class="container feature-grid"><div class="feature-copy"><p class="eyebrow"><span class="roman">V</span>{sections[4].eyebrow}</p><h2>{sections[4].title}</h2>{sections[4].paragraphs.map(p=><p>{p}</p>)}<Action href={url('research/#cluster-C')} icon="leaf" variant="text">Explore Planetary Research</Action></div><Photo name="forest"/></div></section>
- <section class="section ananta-feature navy"><div class="container"><div class="ananta-feature-grid"><div><p class="eyebrow"><span class="roman">VI</span>{sections[5].eyebrow}</p><div class="ananta-wordmark">ANANTA<span class="status dark-status">{anantaLive?'Now Live':'Coming Soon'}</span></div><h2>Ancient Wisdom. Modern Science. Infinite Possibilities.</h2><div class="actions"><Action href={url('ananta/')} icon="tv" variant="light">Discover ANANTA</Action><Action href={url('ananta/#topics')} icon="book" variant="gold">{anantaLive?'Browse playlists':'Preview planned topics'}</Action></div></div><div class="prose">{sections[5].paragraphs.map(p=><p>{anantaCopy(p)}</p>)}{anantaLive?<AnantaBroadcast/>:<p class="planning-note">{planningNote}</p>}</div></div></div></section>
- <section class="section collaborate-section"><div class="container"><p class="eyebrow"><span class="roman">VII</span>{sections[6].eyebrow}</p><div class="split-heading"><h2>{sections[6].title}</h2><div class="prose">{sections[6].paragraphs.map(p=><p>{enquiryCopy(p)}</p>)}{!enquiriesOpen&&<p class="status-note"><Info size={16} aria-hidden="true"/><span><strong>Enquiries are not open yet.</strong> A verified contact route will be published before expressions of interest are accepted.</span></p>}<Action href={url('get-involved/')} icon="users">{enquiriesOpen?'Get Involved':'Ways to contribute'}</Action></div></div><div class="trust-strip"><a href={url('about/#philosophy')}>Our guiding philosophy</a><a href={url('about/#research-integrity')}>Scientific integrity</a><a href={url('contact/')}>{enquiriesOpen?'Contact the Foundation':'Enquiry status'}</a></div></div></section>
+
+ <section class="uf-section uf-parchment" id="research-pillars"><div class="container">
+  <div class="uf-head"><p class="uf-eyebrow" data-reveal><span class="uf-roman">II</span>{s[1].eyebrow}</p><h2 data-reveal>{s[1].title}</h2><p class="uf-lead" data-reveal>{plain(s[1].paragraphs[0])}</p></div>
+  <PillarGrid/>
+  <div class="uf-end"><Action href={url('research/')} icon="grid" variant="outline">View All 13 Programmes</Action></div>
+ </div></section>
+
+ <section class="uf-section uf-ivory" id="innovation"><div class="container">
+  <div class="uf-head"><p class="uf-eyebrow" data-reveal><span class="uf-roman">III</span>{s[2].eyebrow}</p><h2 data-reveal>{s[2].title}</h2><p class="uf-lead" data-reveal>{s[2].paragraphs[0]}</p></div>
+  <div data-reveal="plate"><Plate name="water" ratio={[21,9]} position="centre" mobile={{ratio:[16,10]}} sizes="(max-width: 1320px) calc(100vw - 80px), 1240px"/></div>
+  <ol class="uf-spine"><li class="uf-spine-line" data-gold-rule aria-hidden="true"></li>{stages.map(({ Icon, n, title, text }) => <li data-reveal="card"><span class="uf-node">{n}</span><Icon size={22} stroke-width={1.5} aria-hidden="true"/><h3>{title}</h3><p>{text}</p></li>)}</ol>
+  <p class="uf-closing" data-reveal>{s[2].paragraphs[1]} Each research pillar reflects an ongoing framework of foundational inquiry and interdisciplinary dialogue; published notes document evolving methodologies and open questions rather than finalised clinical conclusions.</p>
+  <div class="uf-end"><Action href={url('research/')} icon="flask" variant="outline">Explore Translational Pathways</Action></div>
+ </div></section>
+
+ <section class="uf-section uf-parchment" id="health"><div class="container uf-half">
+  <div>
+   <p class="uf-eyebrow" data-reveal><span class="uf-roman">IV</span>{s[3].eyebrow}</p><h2 data-reveal>{s[3].title}</h2>
+   {s[3].paragraphs.map(p => <p data-reveal>{p}</p>)}
+   <ul class="uf-ledger-rows">{health.map(p => <li data-reveal="card"><a href={pillarUrl(p)}><strong>{p.title}</strong><span>{p.outcome}</span></a></li>)}</ul>
+   <Action href={url('research/#cluster-B')} icon="heart">Explore Health &amp; Living</Action>
+  </div>
+  <div data-reveal="plate"><Plate name="health45" ratio={[4,5]} sizes="(max-width: 1023px) calc(100vw - 40px), 560px"/></div>
+ </div></section>
+
+ <section class="uf-section uf-sage" id="planet"><div class="container">
+  <div class="uf-planet-head"><div><p class="uf-eyebrow uf-eyebrow-nature" data-reveal><span class="uf-roman">V</span>{s[4].eyebrow}</p><h2 data-reveal>{s[4].title}</h2><p class="uf-lead" data-reveal>{s[4].paragraphs[0]}</p></div><Action href={url('research/#cluster-C')} icon="sprout">Explore Ecological Initiatives</Action></div>
+  <div data-reveal="plate"><Plate name="regeneration" ratio={[16,7]} mobile={{ratio:[16,10]}} sizes="(max-width: 1320px) calc(100vw - 80px), 1240px"/></div>
+  <div class="uf-diptych">{planet.map(g => <ul data-reveal="card">{g.map(p => <li><a href={pillarUrl(p)}><strong>{p.title}</strong><span>{p.outcome}</span></a></li>)}</ul>)}</div>
+  <p class="uf-closing" data-reveal>{s[4].paragraphs[1]}</p>
+ </div></section>
+
+ <section class="uf-ananta" id="ananta" data-ambient>
+  <Plate name="studio" ratio={[16,9]} sizes="100vw" decorative class="uf-ananta-bg"/>
+  <div class="container">
+   <p class="uf-eyebrow uf-eyebrow-dark"><span class="uf-roman">VI</span>{s[5].eyebrow}</p>
+   <p class="uf-beacon"><i class="ananta-beacon" aria-hidden="true"></i>{anantaLive ? 'Inaugural series · Now live' : 'Inaugural series · Coming soon'}</p>
+   <h2 class="uf-ananta-title">ANANTA</h2><i class="uf-ananta-rule" data-gold-rule="center" aria-hidden="true"></i>
+   <p class="uf-ananta-line">Ancient Wisdom. Modern Science. Infinite Possibilities.</p>
+   <p class="uf-ananta-lead">{anantaCopy(s[5].paragraphs[0])}</p>
+   <AnantaLedger/>
+   {anantaLive && <AnantaBroadcast/>}
+   <div class="uf-ananta-actions"><Action href={url('ananta/#updates')} icon="bellRing" variant="gold" size="lg">Receive Launch Updates</Action><Action href={url('ananta/#topics')} icon="layers" variant="light" size="lg">Preview the Curriculum</Action></div>
+  </div>
+ </section>
+
+ <section class="uf-section uf-ivory uf-collab" id="collaborate"><div class="container">
+  <div class="uf-head uf-head-tight"><p class="uf-eyebrow"><span class="uf-roman">VII</span>{s[6].eyebrow}</p><h2>Collaborate Across Disciplines</h2><p class="uf-lead">{enquiriesOpen ? 'Bring your expertise to a shared purpose.' : 'The ways the Foundation intends to work with others.'}</p></div>
+  <div class="uf-pathways">{pathways.map((c, i) => { const Icon = pathwayIcons[i]; return <article class="uf-pathway" data-reveal="card"><Icon size={24} stroke-width={1.5} aria-hidden="true"/><h3>{c.title}</h3><p>{c.subtitle}</p><Action href={url(`get-involved/#contribute-${i + 1}`)} icon={(['handshake','users','mail'] as const)[i]} variant="text">{['Research collaboration','Institutional partnerships','Clinical research'][i]}</Action></article>; })}</div>
+  <div class="uf-collab-foot"><div data-reveal="plate"><Plate name="collaboration" ratio={[16,9]} sizes="(max-width: 1023px) calc(100vw - 40px), 600px"/></div>
+   <div>{s[6].paragraphs.map(p => <p data-reveal>{enquiryCopy(p)}</p>)}{!enquiriesOpen && <p class="uf-status-line"><Info size={16} aria-hidden="true"/><span><strong>Enquiries are not open yet.</strong> A verified contact route will be published before expressions of interest are accepted.</span></p>}<Action href={url('get-involved/')} icon="users">{enquiriesOpen ? 'Get Involved' : 'Ways to contribute'}</Action></div></div>
+ </div></section>
 </Layout>

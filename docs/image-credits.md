@@ -1,58 +1,28 @@
-# Image credits and usage
+# Image provenance
 
-All editorial images are real photographs downloaded into `src/assets/`.
-No image is hotlinked at runtime. Source links below are
-outbound credits, not image requests. No generative imagery is used.
+All photography on the site is the **generated v2 image set** supplied for Redesign v2 Stage 2 (5 December 2026). It replaces every earlier stock photograph; no Unsplash or other third-party imagery remains in the repository or the build.
 
-These photographs illustrate areas of inquiry; they do **not** depict Foundation
-facilities, staff, fieldwork or completed research. The same assets are reused
-decoratively on research cards (`alt=""`); editorial figures have descriptive alt
-text. Credits are kept in this file only, not on the pages. Do not replace them with wellness stock imagery.
+- **Origin:** generated with the ChatGPT image tool for this project and quality-checked before hand-off (photorealism, anatomy, lighting, composition, artefacts, colour consistency, relevance, premium feel). The supplied QC notes record a pass for all 12 files with no regenerations.
+- **Credits:** none are required and none are shown on any page.
+- **Nature of the images:** they are illustrative. They do not depict Udasina Foundation premises, staff, equipment, experiments or results, and alt text describes only what is visible.
+- **Masters:** `src/assets/v2/`, used exactly as supplied (JPEG). Web variants are produced at build time by Astro; see [imagery QC](imagery-qc.md).
 
-| Local source | Photographer | Original source | Licence |
-| --- | --- | --- | --- |
-| `src/assets/laboratory.jpg` | [Louis Reed](https://unsplash.com/@_louisreed) | [Refill of liquid on tubes](https://unsplash.com/photos/refill-of-liquid-on-tubes-pwcKF7L4-no), CDN ID `photo-1532187863486-abf9dbad1b69` | [Unsplash License](https://unsplash.com/license) |
-| `src/assets/forest.jpg` | [Łukasz Szmigiel](https://unsplash.com/@szmigieldesign) | [Forest trees](https://unsplash.com/photos/forest-trees-jFCViYFYcus), CDN ID `photo-1441974231531-c6227db76b6e` | [Unsplash License](https://unsplash.com/license) |
-| `src/assets/water.jpg` | [kazuend](https://unsplash.com/@kazuend) | [Mountain stream flowing over grey rocks](https://unsplash.com/photos/mountain-stream-flowing-over-grey-rocks-cCthPLHmrzI), CDN ID `photo-1437482078695-73f5ca6c96e2` | [Unsplash License](https://unsplash.com/license) |
+| Master | Pixels | Notes from the supplied QC |
+|---|---|---|
+| hero.jpg | 1672×941 | Laboratory corridor with living green wall |
+| hero-4x5.jpg | 1122×1402 | Hands at a brass microscope over a lit dish |
+| hero-16x10.jpg | 1122×701 | Crop of hero-4x5.jpg |
+| consciousness.jpg | 1672×941 | Meditator with sensors and brain-activity display |
+| water-research.jpg | 1448×1086 | Clay vessel beside laboratory glassware |
+| integrative-health.jpg | 1672×941 | Researcher at microscope with herbs and mortar |
+| integrative-health-4x5.jpg | 1122×1402 | Brass mortar, roots and extraction glassware |
+| food-lab.jpg | 1672×941 | Produce and grains beside an analytical balance |
+| regeneration.jpg | 1672×941 | Young forest path in morning light |
+| ananta-studio.jpg | 1672×941 | Two armchairs, bookshelves and a camera |
+| collaboration.jpg | 1672×941 | Researchers around a table |
+| about.jpg | 1672×941 | Glass-fronted building at dusk |
 
-Source/licence checked 5 December 2026. These are standard Unsplash photographs,
-not Unsplash+ assets. The Unsplash License permits downloading, copying, modifying
-and distributing images, including commercial use, without permission or required
-attribution. It excludes selling unmodified images and compiling a competing
-image service. Credits are retained voluntarily; this website does neither
-excluded activity. No identifiable people or third-party logos appear in the
-editorial photographs.
+## Other artwork
 
-## Local optimisation
-
-- `Photo.astro` emits responsive AVIF and WebP plus a local fallback using Astro's
-  image pipeline, at 480/768/1024 pixels and a maximum of 1440 pixels (1400 for
-  forest, 1200 for water, avoiding upscaling; hero capped at 1280). Encoder
-  quality is tuned per source to meet delivery budgets while preserving detail. The above-the-fold photograph loads
-  eagerly; below-fold photographs load lazily.
-- `PillarCard.astro` generates local 400/700-pixel AVIF/WebP variants. All generated
-  images include dimensions to reserve layout space.
-- Unused, separately encoded copies formerly in `public/images/` were removed;
-  `src/assets/` is the single source of editorial photography.
-
-## Client artwork, icons and social preview
-
-`public/logo.jpg` is the client-supplied Foundation logo, not stock photography.
-The `public/og-image.png` is a 1200×630 brand composition using that
-unchanged logo and typeset text, not a photograph or AI image. Its background and typography now follow the final
-Gemini tokens and Newsreader/IBM Plex Sans pairing. Usage follows the
-client's supplied artwork; the Unsplash License does not apply to it.
-
-`favicon.ico` (16/32/48 pixels), `favicon-32.png` and `apple-touch-icon.png`
-(180 pixels) are proportionally resized, non-destructively framed derivatives of the supplied logo, without
-redrawing or recolouring. Tab icons frame the outer gold seal (excluding only
-outside whitespace/tagline); the Apple icon frames the complete original on white
-with at least 8% margin. Lucide interface icons are distributed under
-the [ISC licence](https://lucide.dev/license), not stock photographs.
-
-## Mandatory imagery QC
-
-See [the eight-gate audit](imagery-qc.md) for every unique photo, original artwork,
-framed icon and social composite. No AI image was used. The original supplied
-logo remains byte-for-byte unchanged; responsive crops never imply Foundation
-ownership of a photographed facility or site.
+- `public/logo.jpg` is the client's seal, used byte-for-byte as supplied (SHA-256 `9ff04c3799190647d1fc651d95e1fdb42b2c32d761bc5977991016784d18d858`). Icons and the social preview derived from it are documented in the repository history.
+- Interface icons are from Lucide (ISC licence), bundled at build time.

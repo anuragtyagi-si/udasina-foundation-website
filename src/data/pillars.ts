@@ -3,10 +3,10 @@ import content from './content.json';
 export const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 export const url = (path = '') => `${base}/${path.replace(/^\//, '')}`;
 export const clusters = [
-  { id: 'A', title: 'Consciousness & Bioinformation', short: 'Consciousness & Bioinformation', description: 'Investigating consciousness, biological information and measurable human responses.', image: 'laboratory', members: [1, 2, 4, 5] },
-  { id: 'B', title: 'Body, Water, Food & Traditional Health', short: 'Body, Water & Health', description: 'Examining water, nutrition and traditional health systems through scientific inquiry.', image: null, members: [3, 6, 7] },
-  { id: 'C', title: 'Planet & Ecosystems', short: 'Planet & Ecosystems', description: 'Connecting biological resources, environmental quality and ecological regeneration.', image: 'forest', members: [8, 9, 10, 11] },
-  { id: 'D', title: 'Knowledge & AI', short: 'Knowledge & AI', description: 'Making knowledge accessible and investigating responsible technological development.', image: null, members: [12, 13] },
+  { id: 'A', title: 'Consciousness & Bioinformation', short: 'Consciousness & Bioinformation', description: 'Investigating consciousness, biological information and measurable human responses.', members: [1, 2, 4, 5] },
+  { id: 'B', title: 'Body, Water, Food & Traditional Health', short: 'Body, Water & Health', description: 'Examining water, nutrition and traditional health systems through scientific inquiry.', members: [3, 6, 7] },
+  { id: 'C', title: 'Planet & Ecosystems', short: 'Planet & Ecosystems', description: 'Connecting biological resources, environmental quality and ecological regeneration.', members: [8, 9, 10, 11] },
+  { id: 'D', title: 'Knowledge & AI', short: 'Knowledge & AI', description: 'Making knowledge accessible and investigating responsible technological development.', members: [12, 13] },
 ] as const;
 
 // DRAFT CONTENT PENDING CLIENT REVIEW: all editorial fields for pillars 1, 2,
@@ -59,12 +59,31 @@ const methods = [
   'Proposed activity would develop scientific documentation, publications, educational programmes and ANANTA content. Communication would distinguish open questions from established evidence.',
   'Proposed research would examine scientific data integration, research informatics and educational technologies against ethical considerations and human-centred objectives. Tools and evaluation protocols remain to be specified.',
 ];
+// Design Direction v2 §2.4: colour role and card descriptor per pillar (client-approved matrix).
+export const roles = ['wisdom','science','science','wisdom','nature','wisdom','wisdom','nature','nature','nature','nature','science','science'] as const;
+export type Role = (typeof roles)[number];
+export const roleLabel: Record<Role, string> = { science: 'Science', wisdom: 'Wisdom', nature: 'Nature' };
+const descriptors = [
+  'Investigating how consciousness, harmonic resonance, and bioinformational fields interact within living systems.',
+  'Mapping interconnected informational layers across cellular, neural, and systemic human physiology.',
+  'Examining the biophysical interface linking structured water, biological responsiveness, and genetic expression.',
+  'Exploring integrative pathways through which informational coherence supports multiscale health and restoration.',
+  'Studying subtle signalling, resilience, and bioinformational dynamics within plant and floral ecosystems.',
+  'Translating classical holistic frameworks into structured, testable models of modern systems biology.',
+  'Investigating how food quality, preparation, and conscious living patterns shape long-term vitality.',
+  'Designing closed-loop biological cycles that transform organic streams into regenerative resources.',
+  'Advancing interdisciplinary frameworks to restore ecological balance across interconnected planetary systems.',
+  'Researching clean, biologically aligned strategies for environmental remediation and pollution mitigation.',
+  'Partnering with natural ecological processes to rebuild resilient habitats, soils, and biodiversity.',
+  'Articulating complex interdisciplinary inquiry with clarity, rigour, and accessibility for global dialogue.',
+  'Shaping computational intelligence frameworks guided by human consciousness, transparency, and ethical stewardship.',
+];
 export const pillars = content.pillars.map((p, i) => {
   const cluster = clusters.find(c => (c.members as readonly number[]).includes(p.number))!;
   const slug = p.title.toLowerCase().normalize('NFKD').replace(/[–—]/g, '-').replace(/&/g, 'and').replace(/[^a-z0-9 -]/g, '').replace(/\s+/g, '-');
   return {
     ...p, slug, cluster: cluster.id, clusterTitle: cluster.title,
-    question: questions[i], outcome: outcomes[i],
+    question: questions[i], outcome: outcomes[i], role: roles[i], descriptor: descriptors[i],
     caveat: p.number === 3 ? 'No consciousness–genome mechanism is established or claimed.' : 'Proposed research. No findings, mechanisms or benefits are claimed.',
     // Only client-approved specifics are listed as measurements; everything else is labelled undecided.
     measures: p.number === 3 ? ['Water storage materials: comparative evaluation of traditional and contemporary materials.', 'Microbial safety of stored water.']

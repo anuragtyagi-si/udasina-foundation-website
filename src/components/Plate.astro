@@ -1,0 +1,42 @@
+---
+import { getImage } from 'astro:assets';
+import { plates, plateFiles, type PlateName } from '../data/plates';
+import { BUDGET, fitQuality } from '../lib/plate-budget';
+type Ratio = [number, number];
+interface Props { name: PlateName; ratio: Ratio; position?: string; sizes: string; eager?: boolean; decorative?: boolean; class?: string;
+  /** Art-directed alternative below 1024px. */ mobile?: { name?: PlateName; ratio: Ratio; position?: string }; }
+const { name, ratio, position = 'centre', sizes, eager = false, decorative = false, class: className, mobile } = Astro.props;
+const build = async (n: PlateName, [rw, rh]: Ratio, pos: string, ladder: number[]) => {
+  const src = plates[n].src;
+  // Largest crop of the master at the requested ratio; never upscaled.
+  const cropW = Math.min(src.width, Math.floor(src.height * rw / rh), 1600);
+  const widths = [...new Set(ladder.filter(w => w < cropW).concat(cropW))].filter(w => w <= ladder[ladder.length - 1] || w === cropW && !ladder.some(l => l >= cropW));
+  const h = (w: number) => Math.round(w * rh / rw);
+  const budget = eager ? BUDGET.hero : BUDGET.plate;
+  const variants = async (format: 'avif' | 'webp') => {
+    const fitted = await Promise.all(widths.map(async (w, i) => {
+      const q = await fitQuality(plateFiles[n], w, h(w), pos, format, budget);
+      // The smallest width always ships so the picture never loses a format.
+      const quality = q ?? (i === 0 ? (format === 'avif' ? 45 : 60) : null);
+      return quality === null ? null : { w, image: await getImage({ src, width: w, height: h(w), fit: 'cover', position: pos, format, quality }) };
+    }));
+    return fitted.filter(v => v !== null);
+  };
+  const avif = await variants('avif'), webp = await variants('webp');
+  const srcset = (v: typeof avif) => v.map(x => `${x.image.src} ${x.w}w`).join(', ');
+  const fb = webp.find(v => v.w >= 768) ?? webp[webp.length - 1];
+  return { avif: srcset(avif), webp: srcset(webp), fallback: fb.image, fw: fb.w, fh: h(fb.w) };
+};
+const main = await build(name, ratio, position, [480, 768, 1200, 1600]);
+const small = mobile ? await build(mobile.name ?? name, mobile.ratio, mobile.position ?? position, [480, 768]) : null;
+const img = small ?? main;
+const alt = decorative ? '' : plates[mobile?.name && small ? mobile.name : name].alt;
+const cls = small ? [`ar-${mobile!.ratio.join('x')}`, `ar-lg-${ratio.join('x')}`] : [`ar-${ratio.join('x')}`];
+---
+<picture class:list={['plate', ...cls, className]}>
+ {small && <source media="(min-width: 1024px)" type="image/avif" srcset={main.avif} sizes={sizes}/>}
+ {small && <source media="(min-width: 1024px)" type="image/webp" srcset={main.webp} sizes={sizes}/>}
+ <source type="image/avif" srcset={img.avif} sizes={small ? 'calc(100vw - 40px)' : sizes}/>
+ <source type="image/webp" srcset={img.webp} sizes={small ? 'calc(100vw - 40px)' : sizes}/>
+ <img src={img.fallback.src} width={img.fw} height={img.fh} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : 'auto'}/>
+</picture>

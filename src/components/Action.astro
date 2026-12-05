@@ -1,7 +1,8 @@
 ---
-import { Microscope, Play, Mail, Users, BookOpen, Layers, Leaf, Send, Bell, Tv, ShieldCheck, List } from '@lucide/astro';
-interface Props { href: string; icon?: 'research'|'play'|'mail'|'users'|'book'|'layers'|'leaf'|'send'|'bell'|'tv'|'shield'|'list'; variant?: 'primary'|'outline'|'light'|'text'|'gold'|'ghost'; }
-const { href, icon = 'research', variant = 'primary' } = Astro.props;
-const Icon = {research:Microscope,play:Play,mail:Mail,users:Users,book:BookOpen,layers:Layers,leaf:Leaf,send:Send,bell:Bell,tv:Tv,shield:ShieldCheck,list:List}[icon];
+import { Microscope, Play, Mail, Users, BookOpen, BookOpenText, Layers, Leaf, Send, Bell, BellRing, Tv, ShieldCheck, List, Compass, Orbit, LayoutGrid, FlaskConical, HeartPulse, Sprout, Handshake, House } from '@lucide/astro';
+const icons = {research:Microscope,play:Play,mail:Mail,users:Users,book:BookOpen,bookText:BookOpenText,layers:Layers,leaf:Leaf,send:Send,bell:Bell,bellRing:BellRing,tv:Tv,shield:ShieldCheck,list:List,compass:Compass,orbit:Orbit,grid:LayoutGrid,flask:FlaskConical,heart:HeartPulse,sprout:Sprout,handshake:Handshake,home:House};
+interface Props { href: string; icon?: keyof typeof icons; variant?: 'primary'|'outline'|'light'|'text'|'gold'|'ghost'; size?: 'sm'|'md'|'lg'; }
+const { href, icon = 'research', variant = 'primary', size = 'md' } = Astro.props;
+const Icon = icons[icon];
 ---
-<a href={href} class:list={['action',`action-${variant}`]}><Icon size={17} stroke-width={1.7} aria-hidden="true"/><span><slot /></span></a>
+<a href={href} class:list={['action',`action-${variant}`,`action-${size}`]}><Icon size={size==='sm'?16:18} stroke-width={1.75} aria-hidden="true"/><span><slot /></span></a>

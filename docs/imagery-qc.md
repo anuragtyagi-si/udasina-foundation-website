@@ -1,96 +1,86 @@
-# Final Gemini imagery QC
+# Imagery QC — Redesign v2 Stage 2
 
-Authority: `docs/design-direction.md`, §6(b). Reviewed unique source assets at full
-resolution; responsive/cropped instances and generated AVIF/WebP share the source
-review. No AI-generated photography is present. Photo provenance/licences:
-`docs/image-credits.md`. These are illustrations of inquiry, **not** Foundation
-facilities, personnel, projects or results. Client-owned photography/approval
-remains a launch input.
+All imagery is the supplied generated v2 set (`src/assets/v2`, 12 masters). No other image source is used. Provenance: [image-credits.md](image-credits.md).
 
-## Eight-gate matrix
+## Placements
 
-**P** = passes the applicable gate. **—** = not applicable, not a photographic
-claim: no person, no instrument/text, no natural subject, or intentionally
-non-photographic approved identity/vector artwork. A dash is not a waived failure.
+| Placement | Master | Frame | Crop focus |
+|---|---|---|---|
+| Home hero, 1024px and wider | hero-4x5.jpg | 4:5 | centre |
+| Home hero, below 1024px | hero-16x10.jpg | 16:10 | centre |
+| Home I — inset | consciousness.jpg | 16:9 | centre |
+| Home III — panoramic | water-research.jpg | 21:9 desktop, 16:10 mobile | centre |
+| Home IV — portrait | integrative-health-4x5.jpg | 4:5 | centre |
+| Home V — panoramic | regeneration.jpg | 16:7 desktop, 16:10 mobile | centre |
+| Home VI and /ananta backdrop (about 18% opacity, decorative) | ananta-studio.jpg | 16:9 | centre |
+| Home VII, About feature, Get Involved | collaboration.jpg | 16:9 / 21:9 | centre |
+| Research overview hero | hero.jpg | 3:2 desktop, 16:9 mobile | centre |
+| About hero | about.jpg | 3:2 desktop, 16:9 mobile | centre |
+| Pillar 01 | consciousness.jpg | 3:2 | left |
+| Pillar 02 | consciousness.jpg | 3:2 | right |
+| Pillar 03 | water-research.jpg | 3:2 | centre |
+| Pillar 04 | integrative-health.jpg | 3:2 | left |
+| Pillar 06 | integrative-health.jpg | 3:2 | right |
+| Pillar 07 | food-lab.jpg | 3:2 | centre |
+| Pillar 05 | regeneration.jpg | 4:3 | left |
+| Pillar 08 | regeneration.jpg | 16:9 | right |
+| Pillar 09 | regeneration.jpg | 16:9 | centre |
+| Pillar 10 | regeneration.jpg | 4:3 | top |
+| Pillar 11 | regeneration.jpg | 3:2 | bottom |
+| Pillar 12 | collaboration.jpg | 3:2 | centre |
+| Pillar 13 | about.jpg | 3:2 | centre |
 
-| Unique asset | 1 Optical | 2 Anatomy | 3 Science/text | 4 Light | 5 Colour | 6 Nature | 7 Authenticity | 8 Cropping |
-| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `src/assets/laboratory.jpg` — Louis Reed | P | — | P | P | P | — | P | P |
-| `src/assets/forest.jpg` — Łukasz Szmigiel | P | — | — | P | P | P | P | P |
+Pillar pages use a 16:9 frame below 1024px. **Pillar 13** uses the `about.jpg` crop rather than a second `collaboration.jpg` crop, so Pillars 12 and 13 do not show the same people.
 
-| `public/logo.jpg` — original client artwork | — | — | P | — | P | — | P | P |
-| `public/og-image.png` — 1200×630 brand composite | — | — | P | — | P | — | P | P |
-| `public/favicon-32.png` — framed seal | — | — | P | — | P | — | P | P |
-| `public/favicon.ico` — 16/32/48px framed seal | — | — | P | — | P | — | P | P |
-| `public/apple-touch-icon.png` — complete artwork | — | — | P | — | P | — | P | P |
-| ANANTA orbital reticle — decorative SVG | — | — | — | — | P | — | P | P |
-| Repeated Lucide UI icons — licensed SVG family | — | — | P | — | P | — | P | P |
+## Export
 
-### Per-photo observations
+- Astro image pipeline (`src/components/Plate.astro`), AVIF then WebP sources, WebP fallback `<img>` with explicit width and height.
+- Width ladder 480 / 768 / 1200 / 1600, never upscaled: a master narrower than a rung ships its own largest crop instead (for example 1121w for the 1122px-wide 4:5 masters, 1448w for water-research).
+- The hero image on each page is `loading="eager"` with `fetchpriority="high"`; every other image is lazy.
+- **Budgets:** hero images at most 110 KB, plates at most 85 KB. AVIF q62 and WebP q78 are the quality ceilings. A variant over budget steps down in quality (floor AVIF q45, WebP q60); if it still does not fit, that width is left out of the srcset (`src/lib/plate-budget.ts`, results cached in `src/data/plate-budget.json`).
+- Result: every one of the 250 srcset entries in the build is within budget.
 
-**Laboratory.** Natural sensor texture and optical depth-of-field falloff; real
-pipette, clear wells and plausible reflected highlights; no person/hand to
-misrepresent. The pipette tip remains the focal point in the 4:5, 4:3 and card
-crops. Cropped peripheral wells are a repeated background, not clipped key
-specimens. The purple is the actual photographed pipette, not an atmospheric
-magenta tint or synthetic colour grade. Neutral steel/glass and navy shadows
-dominate; no duotone or CSS saturation filter is applied. The image does not
-establish any experimental finding or imply an operational Foundation laboratory.
+## Exported sizes (largest file per master, role, format and width)
 
-**Forest.** Genuine fine foliage/bark texture and coherent side-lit tree shadows;
-no people, signage or equipment. Recognisable woodland structure, natural greens
-and earth tones, with no apparent melted/cloned canopy or neon treatment. The
-central trail and trunks remain readable in portrait/landscape crops. Narrow
-research cards use their own 50% 90% focal point so the trail is not lost below
-the frame (editorial images remain 50% 50%). No claim
-of a Foundation-owned/restored forest is made.
+| Master | Role | Format | Widths and sizes |
+|---|---|---|---|
+| about | hero | avif | 480w 33 KB, 768w 71 KB, 1200w 93 KB |
+| about | hero | webp | 480w 41 KB, 768w 89 KB |
+| ananta-studio | hero | avif | 480w 23 KB, 768w 45 KB, 1200w 85 KB, 1600w 103 KB |
+| ananta-studio | plate | avif | 480w 23 KB, 768w 45 KB, 1200w 70 KB, 1600w 83 KB |
+| ananta-studio | hero | webp | 480w 29 KB, 768w 57 KB, 1200w 104 KB |
+| ananta-studio | plate | webp | 480w 29 KB, 768w 57 KB, 1200w 77 KB |
+| collaboration | hero | avif | 480w 26 KB, 768w 48 KB, 1200w 84 KB, 1411w 104 KB, 1600w 100 KB |
+| collaboration | plate | avif | 480w 25 KB, 768w 47 KB, 1200w 70 KB, 1600w 82 KB |
+| collaboration | hero | webp | 480w 33 KB, 768w 60 KB, 1200w 100 KB, 1411w 107 KB |
+| collaboration | plate | webp | 480w 31 KB, 768w 60 KB, 1200w 79 KB |
+| consciousness | hero | avif | 480w 19 KB, 768w 36 KB, 1200w 65 KB, 1411w 85 KB, 1600w 88 KB |
+| consciousness | plate | avif | 480w 18 KB, 768w 33 KB, 1200w 61 KB, 1600w 73 KB |
+| consciousness | hero | webp | 480w 22 KB, 768w 42 KB, 1200w 72 KB, 1411w 89 KB, 1600w 98 KB |
+| consciousness | plate | webp | 480w 21 KB, 768w 39 KB, 1200w 69 KB, 1600w 78 KB |
+| food-lab | hero | avif | 480w 31 KB, 768w 62 KB, 1200w 95 KB, 1411w 96 KB, 1600w 106 KB |
+| food-lab | hero | webp | 480w 41 KB, 768w 81 KB |
+| hero | hero | avif | 480w 25 KB, 768w 50 KB, 1200w 92 KB, 1411w 95 KB, 1600w 99 KB |
+| hero | hero | webp | 480w 32 KB, 768w 63 KB, 1200w 99 KB, 1411w 106 KB |
+| hero-16x10 | hero | avif | 480w 14 KB, 768w 28 KB, 1121w 49 KB |
+| hero-16x10 | hero | webp | 480w 15 KB, 768w 30 KB, 1121w 52 KB |
+| hero-4x5 | hero | avif | 480w 21 KB, 768w 40 KB, 1121w 68 KB |
+| hero-4x5 | hero | webp | 480w 22 KB, 768w 43 KB, 1121w 72 KB |
+| integrative-health | hero | avif | 480w 26 KB, 768w 50 KB, 1200w 89 KB, 1411w 101 KB, 1600w 97 KB |
+| integrative-health | hero | webp | 480w 33 KB, 768w 62 KB, 1200w 97 KB, 1411w 102 KB, 1600w 104 KB |
+| integrative-health-4x5 | plate | avif | 480w 44 KB, 768w 73 KB |
+| integrative-health-4x5 | plate | webp | 480w 54 KB, 768w 80 KB |
+| regeneration | hero | avif | 480w 45 KB, 768w 103 KB |
+| regeneration | plate | avif | 480w 37 KB, 768w 71 KB |
+| regeneration | hero | webp | 480w 58 KB, 768w 105 KB |
+| regeneration | plate | webp | 480w 47 KB, 768w 82 KB |
+| water-research | hero | avif | 480w 22 KB, 768w 43 KB, 1200w 78 KB, 1448w 101 KB |
+| water-research | plate | avif | 480w 21 KB, 768w 41 KB, 1200w 62 KB, 1448w 81 KB |
+| water-research | hero | webp | 480w 27 KB, 768w 52 KB, 1200w 94 KB, 1448w 104 KB |
+| water-research | plate | webp | 480w 26 KB, 768w 51 KB, 1200w 75 KB, 1448w 83 KB |
 
-**Water.** Real rock texture and optically plausible long-exposure stream flow,
-coherent daylight through the canopy, mineral-blue water/natural green foliage.
-No people, scientific instruments or text. The central channel remains intact
-in 4:5, 4:3 and wider crops; no water-quality, location or restoration claim is
-inferred from the photograph.
+## Known limits
 
-### Identity/vector observations
-
-The source logo has no filter, blend mode, background removal, redraw or animation.
-SHA-256: `9ff04c3799190647d1fc651d95e1fdb42b2c32d761bc5977991016784d18d858`.
-Its literal artwork colours are intentionally exempt from UI token recolouring.
-The complete seal and tagline are visible on the footer Archival Seal Plate,
-Apple icon and social composition. Favicons use the expressly permitted tight
-outer-ring framing rather than pretending the small tagline remains readable.
-The social composite uses exact final brand grounds and licensed Newsreader/IBM
-Plex Sans typography; the original logo is only proportionally sized/positioned.
-Orbital geometry is explicitly decorative, never a research chart or fake data.
-Lucide control icons have accompanying labels/accessibility names, not fabricated
-institutional marks or bare-arrow actions.
-
-## Delivery checks
-
-- Astro `Picture` emits local AVIF/WebP sources and dimensioned fallbacks. Hero is
-  eager/high-priority; below-fold imagery is lazy/async. No runtime hotlinks.
-- Photo focal points are explicit in `src/data/photos.ts`, consumed through data
-  attributes/static CSS (not inline styles, preserving strict CSP).
-- Source-size caps prevent upscaling: laboratory 1800×1200, forest 1400×932,
-  water 1200×800. Editorial srcsets: 480/768/1024 plus the available capped
-  maximum; the hero is capped at 1280. Cards use 400/700 variants.
-- Maximum generated editorial bytes, rounded to KiB: laboratory 121.3 AVIF /
-  69.2 WebP (1440px), forest 88.2 / 149.6 (1400px), water 70.6 / 80.8 (1200px).
-  These fit their hero/biosphere/health placement budgets. Quality is tuned per
-  source (68/40/50 respectively), rather than applying one encoder number to
-  structurally different image content. The OG PNG is 124,338 bytes, 1200×630.
-- All original photos and client artwork remain unchanged. Optimisation and
-  framing are derivatives only; captions are on solid adjacent surfaces.
-
-Responsive verification covers the production output at 360, 768 and 1440px.
-[Final browser verification](https://app.devin.ai/sessions/f0b6accbd71f483b97acfe27372f05ce?testRecording=1292f4c0-bbe9-4276-a53f-f5375daa6a85) confirms the final forest-card crop and required self-hosted fonts. The final
-rendered-layout regression also covers captions, overflow, keyboard, reduced
-motion and dark-surface contrast; see `verification.md`.
-
-## Design-review revision
-
-- `src/assets/water.jpg` (kazuend) was removed from the site and repository: the review found it read as wellness stock beside the health feature. It is no longer a shipped asset.
-- Pillar cards are now typographic (discipline icon, number, title, question); no photograph is repeated per card.
-- The laboratory photograph appears on the Home hero and once as the Cluster A header; the forest photograph appears on Home section V and once as the Cluster C header. Clusters B and D carry no photograph because no licensed image directly depicts those topics.
-- The About page photograph placement was removed (the 768px source was upscaled on desktop).
-- Every remaining placement carries an adjacent credit and an illustrative-use disclosure.
+- `regeneration.jpg` is very detailed (foliage). No variant wider than 768w fits the budget at the quality floor, so on wide desktop screens the Home V panoramic and the five regeneration pillar plates are upscaled from 768w. Raising the plate budget for this master, or supplying a calmer master, would restore the 1200w and 1600w rungs.
+- `integrative-health-4x5.jpg` tops out at 768w for the same reason; it is displayed at about 560px wide, so this is only visible on high-density desktop screens.
+- The 4:5 hero masters are 1122px wide, so there is no 1200w or 1600w rung for the Home hero.

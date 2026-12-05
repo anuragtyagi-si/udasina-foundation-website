@@ -2,11 +2,16 @@
 import Layout from '../../layouts/Layout.astro';
 import PageHero from '../../components/PageHero.astro';
 import Action from '../../components/Action.astro';
-import PillarExplorer from '../../components/PillarExplorer.astro';
-import {seo,url} from '../../data/pillars';
+import PillarGrid from '../../components/PillarGrid.astro';
+import ClusterIcon from '../../components/ClusterIcon.astro';
+import { clusters, pillars, pillarUrl, seo, url } from '../../data/pillars';
 ---
 <Layout {...seo('Research Pillars Index')}>
- <PageHero eyebrow="THE ARCHITECTURE OF OUR RESEARCH" title="13 Research Pillars" description="Thirteen pillars in four clusters, each framed by a research question and a proposed method of inquiry."><div class="actions hero-actions"><Action href="#pillars" icon="layers">Browse the 13 pillars</Action><Action href={url('about/#research-integrity')} icon="shield" variant="outline">Research integrity</Action></div></PageHero>
- <section class="section"><div class="container"><PillarExplorer/><div class="intro-columns index-intro"><p>The pillars define distinct fields of inquiry while recognising that significant scientific questions often extend beyond disciplinary boundaries. Each identifies proposed investigations through which traditional concepts, contemporary scientific understanding and emerging hypotheses may be examined with appropriate methods and critical judgement.</p><p>The framework connects fundamental research with the development of sustainable applications, the advancement of public understanding and the Foundation's wider commitment to human and planetary welfare.</p></div></div></section>
+ <PageHero eyebrow="THE ARCHITECTURE OF OUR RESEARCH" title="13 Research Pillars" description="Thirteen pillars in four clusters, each framed by a research question and a proposed method of inquiry." plate="hero"><div class="actions hero-actions"><Action href="#pillars" icon="layers" variant="gold">Browse the 13 Pillars</Action><Action href={url('about/#research-integrity')} icon="shield" variant="light">Research Integrity</Action></div></PageHero>
+ <section class="uf-section uf-parchment"><div class="container"><PillarGrid/></div></section>
+ <section class="uf-section uf-ivory" id="clusters"><div class="container">
+  <div class="uf-head"><p class="uf-eyebrow">FOUR RESEARCH CLUSTERS</p><h2>How the pillars connect</h2></div>
+  <div class="uf-clusters">{clusters.map(c => <section class="uf-cluster" aria-labelledby={`cluster-${c.id}`}><div class="uf-cluster-head"><ClusterIcon id={c.id} size={24}/><span>Cluster {c.id} · {c.members.length} pillars</span></div><h3 id={`cluster-${c.id}`} tabindex="-1">{c.title}</h3><p>{c.description}</p><ul>{pillars.filter(p => p.cluster === c.id).map(p => <li><a href={pillarUrl(p)}><span>{String(p.number).padStart(2,'0')}</span>{p.title}</a></li>)}</ul></section>)}</div>
+  <div class="intro-columns index-intro"><p>The pillars define distinct fields of inquiry while recognising that significant scientific questions often extend beyond disciplinary boundaries. Each identifies proposed investigations through which traditional concepts, contemporary scientific understanding and emerging hypotheses may be examined with appropriate methods and critical judgement.</p><p>The framework connects fundamental research with the development of sustainable applications, the advancement of public understanding and the Foundation's wider commitment to human and planetary welfare. Each research pillar reflects an ongoing framework of foundational inquiry and interdisciplinary dialogue; published notes document evolving methodologies and open questions rather than finalised clinical conclusions.</p></div>
+ </div></section>
 </Layout>
-<style>.index-intro{margin-top:48px;padding-top:32px;border-top:1px solid var(--line)}</style>

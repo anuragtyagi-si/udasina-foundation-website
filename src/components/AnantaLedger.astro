@@ -1,0 +1,9 @@
+---
+// Design Direction v2 §2.5: the three client-verified programme numerals.
+const columns = [
+ ['104', 'Episodes', 'A structured, long-form journey unfolding across foundational science and contemplative insight.'],
+ ['05', 'Progressive Levels', 'Curated tiers moving from core principles to deep interdisciplinary synthesis.'],
+ ['12', 'Dialogues', 'Extended cross-disciplinary conversations bridging scientists, scholars, and practitioners.'],
+];
+---
+<dl class="uf-ledger">{columns.map(([n, label, text]) => <div data-reveal="card"><dt><span class="numeral-editorial">{n}</span>{label}</dt><dd>{text}</dd></div>)}</dl>

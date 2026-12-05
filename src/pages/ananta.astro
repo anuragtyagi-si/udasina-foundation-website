@@ -1,24 +1,39 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Action from '../components/Action.astro';
-import { pillars, pillarUrl, seo } from '../data/pillars';
+import { pillars, pillarUrl, seo, url } from '../data/pillars';
 import { BookOpen, Play, List } from '@lucide/astro';
 import AnantaBroadcast from '../components/AnantaBroadcast.astro';
 import AnantaNotify from '../components/AnantaNotify.astro';
 import { ananta, anantaState, anantaLive, learningLevels, planningNote } from '../data/ananta';
 import { Picture } from 'astro:assets';
+import Plate from '../components/Plate.astro';
+import AnantaLedger from '../components/AnantaLedger.astro';
+import { enquiriesOpen } from '../data/enquiries';
 // No fictional episode or speaker records; the live state is driven only by ananta.ts + episodes.ts.
 const publishedEpisodes=anantaState.published;
 const featuredTopics=pillars.filter(p=>[3,9,13].includes(p.number));
 const topic=(p:(typeof pillars)[number])=>p.playlist.replace(/^Playlist \d+ — /,'');
 ---
 <Layout {...seo('ANANTA')}>
- <section class="page-hero ananta-hero navy"><div class="container"><div class="hero-status"><p class="eyebrow">RESEARCH &amp; SCIENTIFIC LEARNING</p><span class="status dark-status">{anantaLive?'Now Live':'Coming Soon'}</span></div><h1 class="ananta-display">ANANTA</h1><p class="ananta-line">Ancient Wisdom. Modern Science. Infinite Possibilities.</p><p class="page-intro">{anantaLive?'Educational episodes on the questions, methods and limits of the Foundation\'s research areas.':'A planned educational programme on the questions, methods and limits of the Foundation\'s proposed research areas.'}</p><div class="actions"><Action href="#topics" icon="book" variant="light">{anantaLive?'Browse playlists':'Preview planned topics'}</Action></div>{anantaLive?<AnantaBroadcast/>:null}</div></section>
+ <section class="uf-ananta uf-ananta-page" data-ambient>
+  <Plate name="studio" ratio={[16,9]} sizes="100vw" decorative eager class="uf-ananta-bg"/>
+  <div class="container">
+   <p class="uf-eyebrow uf-eyebrow-dark">RESEARCH &amp; SCIENTIFIC LEARNING</p>
+   <p class="uf-beacon"><i class="ananta-beacon" aria-hidden="true"></i>{anantaLive?'Inaugural series · Now live':'Inaugural series · Coming soon'}</p>
+   <h1 class="uf-ananta-title">ANANTA</h1><i class="uf-ananta-rule" aria-hidden="true"></i>
+   <p class="uf-ananta-line">Ancient Wisdom. Modern Science. Infinite Possibilities.</p>
+   <p class="uf-ananta-lead">{anantaLive?'Educational episodes on the questions, methods and limits of the Foundation\'s research areas.':'The Foundation\'s structured learning and dialogue programme, now in preparation: episodes, progressive levels and expert dialogues on the questions, methods and limits of its research areas.'}</p>
+   <AnantaLedger/>
+   <div class="uf-ananta-actions"><Action href="#updates" icon="bellRing" variant="gold" size="lg">Receive Launch Updates</Action><Action href="#topics" icon="layers" variant="light" size="lg">{anantaLive?'Browse Playlists':'Preview the Curriculum'}</Action></div>
+   {anantaLive?<AnantaBroadcast/>:null}
+  </div>
+ </section>
  <section class="section"><div class="container editorial-grid"><div><p class="eyebrow">PURPOSE</p><h2>Questions, methods and evidence</h2></div><div class="editorial-content"><p>ANANTA is conceived as the educational and scientific communication programme of Udasina Foundation. Its planned content will examine fundamental concepts, emerging research questions and the methods through which scientific understanding develops.</p><p>Traditional knowledge is presented as a subject of inquiry alongside contemporary scientific perspectives, with a clear distinction between established evidence, interpretation and open questions.</p></div></div></section>
  <section class="section research-section" id="topics"><div class="container"><div class="section-heading"><p class="eyebrow">{anantaLive?'PLAYLISTS':'PLANNED TOPICS'}</p><h2>{anantaLive?'Playlists by research pillar':'Planned topics by research pillar'}</h2><p class="page-intro">Each planned playlist corresponds to one research pillar and links to its research brief.</p></div>
  {anantaLive ? <div class="playlist-grid">{pillars.map(p=>{const available=publishedEpisodes.filter(e=>e.playlist===p.number);const first=available[0];const playlistUrl=ananta.playlistUrls[p.number];return <article class="playlist-card" data-cluster={p.cluster} id={`playlist-${String(p.number).padStart(2,'0')}`}>{anantaLive&&first?.poster&&<Picture src={first.poster} formats={['avif','webp']} widths={[400,700]} alt={first.title} loading="lazy" decoding="async"/>}<div class="card-top"><span class="pillar-number">PL-{String(p.number).padStart(2,'0')}</span><span class="status">{anantaLive&&available.length>0?`${available.length} episodes · Live`:'Episodes forthcoming'}</span></div><h3>{p.playlist.replace(/^Playlist \d+ — /,'')}</h3><p>{p.playlistDescription}</p><a class="card-link" href={pillarUrl(p)}><BookOpen size={16} aria-hidden="true"/>Explore the research pillar</a>{anantaLive&&playlistUrl&&available.length>0?<a class="card-link" href={playlistUrl}><Play size={16} aria-hidden="true"/>Watch Playlist</a>:<span class="status">Episodes forthcoming</span>}</article>})}</div> : <><div class="topic-cards">{featuredTopics.map(p=><article class="playlist-card" data-cluster={p.cluster}><div class="card-top"><span class="pillar-number">PL-{String(p.number).padStart(2,'0')}</span><span class="status">Planned</span></div><h3>{topic(p)}</h3><p>{p.playlistDescription}</p><a class="card-link" href={pillarUrl(p)}><BookOpen size={16} aria-hidden="true"/>Read the research brief<span class="sr-only">: {p.title}</span></a></article>)}</div>
  <details class="all-topics"><summary><List size={18} aria-hidden="true"/>All 13 planned topics</summary><ol>{pillars.map(p=><li><a href={pillarUrl(p)}><span>{String(p.number).padStart(2,'0')}</span>{topic(p)}</a></li>)}</ol></details></>}
  </div></section>
  <section class="section" id="levels"><div class="container editorial-grid"><div><p class="eyebrow">LEARNING PATHWAY</p><h2>Five learning levels</h2></div><div class="editorial-content"><div class="level-rows">{learningLevels.map(level=>{const count=publishedEpisodes.filter(e=>e.level===level.number).length;const target=ananta.levelUrls[level.number];return <div class="level-row"><span class="level-number">{String(level.number).padStart(2,'0')}</span><div><h3>{level.name}</h3><p>{level.description}</p>{anantaLive&&target&&count>0?<a class="card-link" href={target}><Play size={16} aria-hidden="true"/>{count} {count===1?'episode':'episodes'} · Watch</a>:<span class="status">{anantaLive?'Episodes forthcoming':'Planned learning level'}</span>}</div></div>})}</div>{!anantaLive&&<p class="planning-note" id="planning">{planningNote}</p>}</div></div></section>
- {anantaLive&&<AnantaNotify/>}
+ {anantaLive&&enquiriesOpen?<AnantaNotify/>:<section class="uf-section uf-parchment" id="updates"><div class="container uf-updates"><div><p class="uf-eyebrow">LAUNCH UPDATES</p><h2>Launch updates open with the inaugural series</h2></div><div><p>Sign-up for launch updates is not open yet. It will open here, on this page, once the Foundation's enquiry service is live. Until then no details are collected.</p><div class="uf-end"><Action href="#topics" icon="layers" variant="outline">Preview the Curriculum</Action><Action href={url('research/')} icon="compass" variant="text">Explore Our Research</Action></div></div></div></section>}
 </Layout>

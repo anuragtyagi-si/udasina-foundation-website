@@ -1,0 +1,30 @@
+---
+import { pillars, roles, roleLabel, type Role } from '../data/pillars';
+import PillarCard from './PillarCard.astro';
+import { LayoutGrid, Atom, Sun, Leaf } from '@lucide/astro';
+const count = (r: Role) => roles.filter(x => x === r).length;
+const filters = [{ id: 'science', Icon: Atom }, { id: 'wisdom', Icon: Sun }, { id: 'nature', Icon: Leaf }] as const;
+---
+<div class="uf-pillars" id="pillars" data-filter="all">
+ <div class="uf-filters" role="group" aria-label="Filter research pillars by domain">
+  <button type="button" data-role-filter="all" aria-pressed="true"><LayoutGrid size={16} aria-hidden="true"/>All Pillars <span>({pillars.length})</span></button>
+  {filters.map(({ id, Icon }) => <button type="button" data-role-filter={id} aria-pressed="false"><Icon size={16} aria-hidden="true"/>{roleLabel[id]} <span>({count(id)})</span></button>)}
+ </div>
+ <p class="sr-only" aria-live="polite" data-filter-status>Showing all 13 research pillars.</p>
+ <div class="uf-pillar-grid">{pillars.map(p => <PillarCard pillar={p}/>)}</div>
+</div>
+<script>
+ document.querySelectorAll<HTMLElement>('.uf-pillars').forEach(root => {
+  const buttons = root.querySelectorAll<HTMLButtonElement>('[data-role-filter]');
+  const cards = root.querySelectorAll<HTMLElement>('.uf-pillar');
+  const status = root.querySelector('[data-filter-status]');
+  buttons.forEach(b => b.addEventListener('click', () => {
+   const f = b.dataset.roleFilter!;
+   let n = 0;
+   cards.forEach(c => { c.hidden = f !== 'all' && c.dataset.role !== f; if (!c.hidden) { n++; c.classList.add('is-shown'); } });
+   buttons.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+   root.dataset.filter = f;
+   if (status) status.textContent = `Showing ${n} ${f === 'all' ? '' : f + ' '}research pillars.`;
+  }));
+ });
+</script>

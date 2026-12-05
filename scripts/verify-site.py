@@ -49,8 +49,10 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--serve-origin', help='File-only HTTP origin, e.g. http://127.0.0.1:4173')
 args = parser.parse_args()
 root = Path('dist').resolve()
-html_files = sorted(root.rglob('*.html'))
-assert len(html_files) == 19, f'Expected 19 pages; found {len(html_files)}'
+not_found = root / '404.html'
+assert not_found.is_file() and 'content="noindex"' in not_found.read_text(), '404 page must exist and be noindex'
+html_files = sorted(p for p in root.rglob('*.html') if p != not_found)
+assert len(html_files) == 20, f'Expected 20 pages (19 + privacy); found {len(html_files)}'
 home = Page((root / 'index.html').read_text())
 home_url = home.links['canonical']
 site = urlsplit(home_url)
@@ -129,6 +131,7 @@ assert locations == [home_url + 'sitemap-0.xml'], locations
 check_ref(locations[0], home_url, True)
 sitemap = ElementTree.parse(resolve(locations[0]))
 assert {node.text for node in sitemap.findall('.//s:loc', ns)} == set(pages)
+assert home_url + 'privacy/' in pages and not any('404' in u for u in pages)
 robots = (root / 'robots.txt').read_text()
 assert f'Sitemap: {home_url}sitemap.xml' in robots
 assert 'User-agent: *' in robots and 'Allow: /' in robots
@@ -153,4 +156,4 @@ if args.serve_origin:
             assert response.status == 200, path
             response.read()
     print(f'HTTP 200: {len(requested)} unique page/asset/SEO URLs (no SPA fallback).')
-print(f'PASS: {len(pages)} pages, {refs} local references, anchors, 19 SEO rows, local imagery, sitemap, robots, icons and form contract.')
+print(f'PASS: {len(pages)} pages, {refs} local references, anchors, 20 SEO rows, noindex 404, local imagery, sitemap, robots, icons and form contract.')

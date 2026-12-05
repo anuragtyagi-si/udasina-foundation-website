@@ -82,7 +82,7 @@ Never commit private keys, inbox credentials or private API tokens. `.gitignore`
 
 1. Rebuild for the approved HTTPS hostname and verify all canonical/OG/Twitter/NGO/WebSite URLs. Pillars include BreadcrumbList. Validate the 1200×630 social preview.
 2. In [Google Search Console](https://search.google.com/search-console/), add the final domain property, publish its exact DNS TXT verification record through the authorised DNS provider and verify ownership. No fake verification token.
-3. Submit `https://FINAL-HOST/sitemap.xml`: this generated index references `sitemap-0.xml` with all 19 pages. Robots references sitemap.xml. Inspect home/a pillar, request indexing and monitor crawl errors/Core Web Vitals.
+3. Submit `https://FINAL-HOST/sitemap.xml`: this generated index references `sitemap-0.xml` with all 20 indexable pages. Robots references sitemap.xml. Inspect home/a pillar, request indexing and monitor crawl errors/Core Web Vitals.
 4. Optionally verify [Bing Webmaster Tools](https://www.bing.com/webmasters/) ownership (or import Search Console) and submit the same sitemap.
 5. Add ANANTA sameAs only when its official channel is confirmed.
 
@@ -90,7 +90,7 @@ Never commit private keys, inbox credentials or private API tokens. `.gitignore`
 
 ### Final design authority
 
-`docs/design-direction.md` is the supplied Gemini file, preserved verbatim. Its seal-derived navy `#0D2847`, gold `#D49B27` and teal `#0B727B` override Premium v2's earlier palette. Newsreader (400/500 display plus 400 italic) and IBM Plex Sans (400/500/600 plus 400 italic) are self-hosted through Fontsource with swap. Alabaster, white, Abyssal Navy, accessible Ochre/light-surface text and Luminous Teal/dark-surface links follow the companion tokens. No logo filter, recolouring, animation or blend mode is used. The dark footer holds the untouched source in an Archival Seal Plate. The four established cluster memberships and client-approved content/SEO remain unchanged.
+`docs/design-direction-v2.md` is the supplied Gemini v2 direction and is the design authority; it supersedes `docs/design-direction.md`. Its tokens live in `src/styles/tokens-v2.css` (navy `#021841`, gold `#E69D0F`, teal `#0293A1`), components in `src/styles/v2.css`. Newsreader and Plus Jakarta Sans are self-hosted variable fonts through Fontsource with swap.
 
 ### ANANTA: switch to live through data, not template edits
 
@@ -102,13 +102,13 @@ Never commit private keys, inbox credentials or private API tokens. `.gitignore`
 
 The 52-cell cadence and five learning labels are explicitly **proposed**, not confirmed release dates, produced episodes, approved allocations or an operational studio. No new institutional claims, legal-policy links, research PDFs or imaginary facilities are invented to fill the design mock-up.
 
-Real illustrative Unsplash photography is downloaded locally, never hotlinked or claimed as Foundation facilities: laboratory (`photo-1532187863486-abf9dbad1b69`), forest by Łukasz Szmigiel, water by kazuend. Photographic figures link credits, including Louis Reed for the laboratory image. Exact sources, licences, artwork provenance and optimisation are documented in [image credits](docs/image-credits.md). Originals are under `src/assets/`; the [Unsplash licence](https://unsplash.com/license) permits use. Replace with approved client photography when available. Astro produces responsive AVIF/WebP with descriptive alt text, eager hero/lazy below-fold loading; card images are decorative (`alt=""`). Self-hosted Fontsource fonts use font-display swap.
+All photography is the supplied generated v2 set in `src/assets/v2` (12 masters), mapped to placements in `src/data/plates.ts` and rendered through `src/components/Plate.astro`. No third-party or stock imagery is used and no credit lines appear on pages. Provenance is in [image credits](docs/image-credits.md); placements, crops, exported sizes and budgets are in [imagery QC](docs/imagery-qc.md).
 
 Benchmarks inspected: Broad Institute research areas, Allen Institute, HHMI, Wellcome Leap and Flatiron/Simons; MIT Media Lab groups returned 403. Applied research-led hierarchy, grouped navigation, real credited photography, method/output transparency, refined editorial typography and generous navy/ivory layouts rather than wellness imagery/gradients. This does not imply comparable institutional scale, facilities or achievements.
 
 ## Verification
 
-Run `npm run build`, `npm run verify:site`, `npm run test:contact`, `npm run test:ananta` and `npm audit` before publication. The site audit checks all 19 pages, approved SEO rows, internal links and anchors, local image/font assets, OG/Twitter tags, icons, robots and sitemap URLs under the configured base. With a file-only server serving `dist` beneath the deployment base (no SPA fallback), use `npm run verify:site -- --serve-origin http://127.0.0.1:4173` to also request every resolved URL. The verification script uses Python 3's standard library; the application itself remains a Node 24/Astro build. Contact tests exercise the real submission script with stubbed provider responses; they never send messages to Web3Forms. Inspect generated headers and secret patterns before publication. `docs/verification.md` records actual Lighthouse scores, verification and launch-only gaps. Lab Lighthouse scores are not field Core Web Vitals guarantees; monitor real-user data after launch.
+Run `npm run build`, `npm run verify:site`, `npm run test:contact`, `npm run test:ananta` and `npm audit` before publication. The site audit checks all 20 indexable pages and the noindex 404, approved SEO rows, internal links and anchors, local image/font assets, OG/Twitter tags, icons, robots and sitemap URLs under the configured base. With a file-only server serving `dist` beneath the deployment base (no SPA fallback), use `npm run verify:site -- --serve-origin http://127.0.0.1:4173` to also request every resolved URL. The verification script uses Python 3's standard library; the application itself remains a Node 24/Astro build. Contact tests exercise the real submission script with stubbed provider responses; they never send messages to Web3Forms. Inspect generated headers and secret patterns before publication. `docs/verification.md` records actual Lighthouse scores, verification and launch-only gaps. Lab Lighthouse scores are not field Core Web Vitals guarantees; monitor real-user data after launch.
 
 ## Enquiry status gating
 
@@ -117,3 +117,11 @@ Until a verified Web3Forms key is supplied, the site does not solicit enquiries:
 To open enquiries, build with `PUBLIC_WEB3FORMS_ACCESS_KEY=<verified key>` (see `src/data/enquiries.ts`). The form, its validation, honeypot and the upstream CTAs are then rendered automatically. Verify real delivery and the failure states before launch.
 
 The ANANTA notification form is rendered only when ANANTA is live, `notificationsEnabled` is true and the key is set.
+
+## Stage 2: captcha, analytics, fallback route, privacy and 404
+
+- **hCaptcha (Web3Forms' native captcha).** The widget and `https://js.hcaptcha.com/1/api.js` render only when the form is open **and** `PUBLIC_HCAPTCHA_SITE_KEY` (a public site key) is set at build time; see `src/data/enquiries.ts`. With no key the form keeps its honeypot only, and with no Web3Forms key there is no form at all. No key is stored in this repository. Verify server-side token validation in the Web3Forms dashboard before launch.
+- **CSP allowances** (`public/_headers`): `https://hcaptcha.com` and `https://*.hcaptcha.com` in `script-src`, `frame-src` and `connect-src` for hCaptcha; `https://static.cloudflareinsights.com` in `script-src` and `connect-src` for Cloudflare Web Analytics. No analytics beacon is included in the build; if the beacon reports to `cloudflareinsights.com` on the final zone, add that host to `connect-src` when analytics is switched on. Cloudflare Turnstile remains an option: it would need `https://challenges.cloudflare.com` in the same three directives instead of the hCaptcha hosts.
+- **Fallback enquiry route.** Contact always renders an enquiry-route line (`#enquiry-route`). It shows a `mailto:` link only when `PUBLIC_ENQUIRY_EMAIL` holds the Foundation's verified address; otherwise it says the address will be published once verified. Never put an unverified address there.
+- **Privacy.** `/privacy/` is linked from the footer ("Privacy & Terms") and from the consent note under the form. Update it if the launch services differ from Web3Forms, hCaptcha and Cloudflare Web Analytics.
+- **404.** `src/pages/404.astro` builds `404.html`, is `noindex` and is excluded from the sitemap. GitHub Pages and Cloudflare Pages both serve it for unknown paths.
