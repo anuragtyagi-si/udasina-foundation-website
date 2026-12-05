@@ -48,10 +48,14 @@ for p in pillars:
     p['playlistDescription']=match[2].strip()
 
 get=s.split('## 5. GET INVOLVED / COLLABORATE')[1].split('### CONTACT PAGE')[0]
+contact=s.split('### CONTACT PAGE')[1].split('## 6. SEO TABLE')[0]
+contact_categories=[line[2:] for line in contact.split('Category dropdown options\n\n')[1].split('\n\n')[0].splitlines() if line.startswith('- ')]
 categories=[]
 for b in re.split(r'^### ', get, flags=re.M)[2:]:
     ps=paras(b)
-    categories.append(dict(title=ps[0],subtitle=ps[1],description=ps[2],cta=ps[3].replace('CTA: ','')))
+    enquiry_category=contact_categories[len(categories)]
+    assert ps[0].casefold()==enquiry_category.casefold()
+    categories.append(dict(title=ps[0],enquiryCategory=enquiry_category,subtitle=ps[1],description=ps[2],cta=ps[3].replace('CTA: ','')))
 
 seo={}
 for row in s.split('## 6. SEO TABLE')[1].splitlines():
@@ -63,6 +67,6 @@ for row in s.split('## 6. SEO TABLE')[1].splitlines():
             seo[key]=dict(title=title,description=description)
 
 result=dict(home=home, about=dict(title='An Institution for Inquiry, Innovation and Human Welfare',paragraphs=paras(about_intro)),pillars=pillars,categories=categories,seo=seo)
-assert len(pillars)==13 and len(home)==7 and len(categories)==8 and len(seo)==19
+assert len(pillars)==13 and len(home)==7 and len(categories)==len(contact_categories)==8 and len(seo)==19
 (ROOT/'src/data/content.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
 print('Imported 13 pillars, 7 homepage sections, 8 categories and 19 SEO entries.')
