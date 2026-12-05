@@ -3,7 +3,7 @@
 .site-header { position: relative; top: auto; z-index: auto; }
 
 /* The disclosure follows its trigger in both reading and keyboard order. */
-.mega-menu { top: 100%; max-height: calc(100dvh - 104px); overflow-y: auto; }
+.mega-menu { top: 100%; max-height: calc(100dvh - var(--header-height, 104px) - 32px); overflow-y: auto; }
 .nav-link.active::after { background: #796013; }
 .field input, .field select, .field textarea { border-color: #737f79; }
 .field input::placeholder, .field textarea::placeholder { color: #606b67; opacity: 1; }
