@@ -1,13 +1,13 @@
 # Image credits and usage
 
 All editorial images are real photographs downloaded into `src/assets/`.
-No image is hotlinked at runtime. Source links below and figure captions are
+No image is hotlinked at runtime. Source links below are
 outbound credits, not image requests. No generative imagery is used.
 
 These photographs illustrate areas of inquiry; they do **not** depict Foundation
 facilities, staff, fieldwork or completed research. The same assets are reused
 decoratively on research cards (`alt=""`); editorial figures have descriptive alt
-text and visible credits. Do not replace them with wellness stock imagery.
+text. Credits are kept in this file only, not on the pages. Do not replace them with wellness stock imagery.
 
 | Local source | Photographer | Original source | Licence |
 | --- | --- | --- | --- |

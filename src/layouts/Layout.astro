@@ -47,10 +47,10 @@ const structuredData = {'@context':'https://schema.org','@graph':[
 </head><body>
  <a class="skip-link" href="#main">Skip to content</a>
  <header class="site-banner">
- <div class="utility"><div class="container"><span>INTERDISCIPLINARY RESEARCH</span><span>Proposed research framework</span></div></div>
+ <div class="utility"><div class="container"><span>SCIENCE · CONSCIOUSNESS · LIFE · NATURE</span><span>For a Healthier Planet</span></div></div>
  <div class="site-header">
   <div class="container header-inner">
-   <a class="brand" href={url('')} aria-label="UDASINA FOUNDATION home"><img src={url('logo.jpg')} alt="Udasina Foundation seal" width="72" height="72"/><span>UDASINA{' '}<span class="brand-sub">FOUNDATION</span></span></a>
+   <a class="brand" href={url('')} aria-label="UDASINA FOUNDATION home"><img src={url('logo.jpg')} alt="Udasina Foundation seal" width="72" height="72"/><span>UDASINA{' '}<span class="brand-sub">FOUNDATION</span><span class="brand-motto"><span class="sr-only"> — </span>Ancient Wisdom • Modern Sciences</span></span></a>
    <button class="menu-toggle" aria-expanded="false" aria-controls="main-navigation"><Menu class="menu-open" size={23} aria-hidden="true"/><X class="menu-close" size={23} aria-hidden="true"/><span>Menu</span></button>
    <nav id="main-navigation" aria-label="Main navigation">
     {nav.map(([label,path])=>path==='research/' ? <div class="research-nav">
@@ -64,7 +64,7 @@ const structuredData = {'@context':'https://schema.org','@graph':[
  </header>
  <main id="main" tabindex="-1"><slot/></main>
  <footer class="site-footer"><div class="container">
-  <div class="footer-top"><div class="footer-identity"><a class="brand footer-brand seal-plate" href={url('')}><img src={url('logo.jpg')} alt="Udasina Foundation seal" width="80" height="80"/></a><p class="footer-name">Udasina Foundation</p><p>A proposed interdisciplinary research framework. No research findings are claimed on this website.</p></div>
+  <div class="footer-top"><div class="footer-identity"><a class="brand footer-brand seal-plate" href={url('')}><img src={url('logo.jpg')} alt="Udasina Foundation seal" width="80" height="80"/></a><p class="footer-name">Udasina Foundation</p><p class="footer-motto">Ancient Wisdom • Modern Sciences</p></div>
   <div><h2 class="footer-heading">Explore the Foundation</h2>{nav.slice(1).map(([label,path])=><a href={url(path)}>{label}</a>)}</div>
   <div class="footer-research"><h2 class="footer-heading">Our research framework</h2>{clusters.map(c=><div><a href={url(`research/#cluster-${c.id}`)}>{c.title}</a><div class="footer-pillar-numbers">{pillars.filter(p=>p.cluster===c.id).map(p=><a href={pillarUrl(p)} aria-label={`Pillar ${String(p.number).padStart(2,'0')}: ${p.title}`}>{String(p.number).padStart(2,'0')}</a>)}</div></div>)}</div></div>
   <div class="footer-bottom"><span>© {new Date().getFullYear()} Udasina Foundation. All rights reserved.</span><a href={url('about/#research-integrity')}>Research integrity</a></div>

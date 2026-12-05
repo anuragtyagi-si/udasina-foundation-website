@@ -920,9 +920,9 @@ Phase 1 page metadata. SEO titles are limited to 60 characters and meta descript
 
 | Page | SEO title | Meta description |
 |---|---|---|
-| Home | Udasina Foundation \| Interdisciplinary Research | Udasina Foundation is developing a proposed interdisciplinary research framework across life, health and the environment. Explore the research areas. |
+| Home | Udasina Foundation \| Ancient Wisdom, Modern Science | Exploring the interconnected dimensions of life, consciousness, health and nature through ancient wisdom and modern scientific inquiry. |
 | About Us | About Udasina Foundation \| Vision & Mission | Discover the vision, mission and philosophy of Udasina Foundation, connecting traditional knowledge, scientific inquiry and societal welfare. |
-| Research Pillars Index | Research Areas \| Udasina Foundation | Explore Udasina Foundation's 13 proposed research pillars across four clusters, with status, proposed methods and research-integrity standards. |
+| Research Pillars Index | 13 Research Pillars \| Udasina Foundation | Explore 13 interdisciplinary research pillars spanning consciousness, biology, water science, human health, ecology and ethical AI. |
 | Pillar 01 | Consciousness, Resonance & Bioinformation \| Udasina | Explore proposed research into consciousness, resonance phenomena, biological information transfer and physiological regulation. |
 | Pillar 02 | Multilayer Human Bioinformation \| Udasina Foundation | Examine research questions concerning Pañcakośa, Prāṇa, bioelectricity and the integration of human biological systems. |
 | Pillar 03 | Water–Consciousness–Genome Axis \| Udasina Foundation | Explore proposed research into water's molecular properties, biomolecular interactions, microbial safety and sustainable storage materials. |
@@ -936,7 +936,7 @@ Phase 1 page metadata. SEO titles are limited to 60 characters and meta descript
 | Pillar 11 | Nature-Based Regeneration \| Udasina Foundation | Discover proposed research into bioremediation, phytoremediation, soil microbiome processes and sustainable ecological technologies. |
 | Pillar 12 | Knowledge & Scientific Communication \| Udasina Foundation | Explore plans for scientific publications, educational programmes, interdisciplinary dialogue and accessible knowledge dissemination. |
 | Pillar 13 | Conscious & Ethical AI \| Udasina Foundation | Explore proposed research into ethical AI, scientific data integration, research informatics and human-centred technological innovation. |
-| ANANTA | ANANTA — Research & Scientific Learning \| Udasina Foundation | ANANTA is Udasina Foundation's planned research and scientific-learning initiative. Preview the planned topics; no episodes or dates are announced yet. |
+| ANANTA | ANANTA — Infinite Possibilities \| Udasina Foundation | ANANTA is Udasina Foundation's planned knowledge initiative: 104 episodes a year, five learning levels and 12 expert dialogues. Coming soon. |
 | Get Involved | Get Involved & Collaborate \| Udasina Foundation | Explore ways to contribute to Udasina Foundation's proposed research framework: partnerships, volunteering and internships. |
 | Contact | Contact Udasina Foundation | Enquiries to Udasina Foundation are not open yet. See the current status and explore the proposed interdisciplinary research framework. |
 

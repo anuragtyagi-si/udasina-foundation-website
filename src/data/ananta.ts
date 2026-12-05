@@ -24,4 +24,4 @@ export const learningLevels = [
 ] as const;
 // Until a verified channel exists, display copy must not describe ANANTA as an official YouTube channel.
 export const anantaCopy = (text: string) => anantaLive ? text : text.replace('its official YouTube-based educational and scientific communication channel', 'its planned educational and scientific communication programme').replace('ANANTA, the official YouTube knowledge channel of Udasina Foundation, is conceived', 'ANANTA, the planned educational programme of Udasina Foundation, is conceived');
-export const planningNote = 'Planning targets, not commitments: 104 episodes a year and 12 expert dialogues, across 13 playlists and five learning levels. No channel, episode, speaker or date has been announced.';
+export const planningNote = 'ANANTA is planned as 104 episodes a year and 12 expert dialogues, across 13 playlists and five learning levels.';

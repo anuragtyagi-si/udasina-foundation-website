@@ -16,7 +16,7 @@ const assets={laboratory,forest};
  <p class="filter-result sr-only" aria-live="polite">Showing all 13 research pillars.</p>
  {clusters.map(c=><section class="cluster-section" data-cluster={c.id} aria-labelledby={`cluster-${c.id}`}>
  <div class="cluster-heading"><span class="cluster-id">{c.id}</span><div><h2 id={`cluster-${c.id}`} tabindex="-1">{c.title}</h2><p>{c.description}</p></div><span class="cluster-count">{c.members.length} pillars</span></div>
- {c.image && <figure class="cluster-visual" data-focal={photos[c.image].cardFocalPoint}><Picture src={assets[c.image]} alt={photos[c.image].alt} widths={[400,768]} sizes="(max-width:767px) calc(100vw - 40px), 360px" formats={['avif','webp']} quality={photos[c.image].quality} decoding="async" loading="lazy"/><figcaption>Illustrative photograph: <a href={photos[c.image].source} target="_blank" rel="noreferrer">{photos[c.image].credit}</a>. It does not depict Foundation facilities, staff or research.</figcaption></figure>}
+ {c.image && <figure class="cluster-visual" data-focal={photos[c.image].cardFocalPoint}><Picture src={assets[c.image]} alt={photos[c.image].alt} widths={[400,768]} sizes="(max-width:767px) calc(100vw - 40px), 360px" formats={['avif','webp']} quality={photos[c.image].quality} decoding="async" loading="lazy"/></figure>}
  <div class="pillar-grid">{pillars.filter(p=>p.cluster===c.id).map(p=><PillarCard pillar={p}/>)}</div>
  </section>)}
 </div>
