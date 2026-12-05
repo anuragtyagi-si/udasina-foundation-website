@@ -67,6 +67,19 @@ const structuredData = {'@context':'https://schema.org','@graph':[
   const mega=document.querySelector<HTMLElement>('#research-mega');
   const research=document.querySelector('.research-nav');
   const mobile=window.matchMedia('(max-width: 980px)');
+  let previousMobile=mobile.matches;
+  let breakpointFocus:HTMLElement|null=null;
+  // CSS may blur a disappearing control before the media-query callback runs.
+  // Save only that crossing's outgoing focus, never a stale last-focused link.
+  document.addEventListener('focusout',e=>{
+   if(mobile.matches===previousMobile||e.relatedTarget!==null||!(e.target instanceof HTMLElement))return;
+   if(mobile.matches?nav?.contains(e.target):e.target===menu)breakpointFocus=e.target;
+  },true);
+  window.addEventListener('blur',()=>{breakpointFocus=null;});
+  document.addEventListener('pointerdown',e=>{
+   const target=e.target as Node;
+   if(!nav?.contains(target)&&!menu?.contains(target))breakpointFocus=null;
+  },true);
   const closeMega=()=>{if(mega)mega.hidden=true;toggle?.setAttribute('aria-expanded','false');};
   const closeMenu=()=>{closeMega();menu?.setAttribute('aria-expanded','false');nav?.classList.remove('is-open');};
   menu?.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';if(!open){closeMenu();return;}menu.setAttribute('aria-expanded','true');nav?.classList.add('is-open');});
@@ -77,6 +90,7 @@ const structuredData = {'@context':'https://schema.org','@graph':[
    else if(menu?.getAttribute('aria-expanded')==='true'){e.preventDefault();closeMenu();menu.focus();}
   });
   document.addEventListener('focusin',e=>{
+   breakpointFocus=null;
    const target=e.target as Node;
    if(!research?.contains(target))closeMega();
    if(mobile.matches&&target!==menu&&!nav?.contains(target))closeMenu();
@@ -88,9 +102,14 @@ const structuredData = {'@context':'https://schema.org','@graph':[
    if((target as Element).closest('a')&&nav?.contains(target))closeMenu();
   });
   mobile.addEventListener('change',()=>{
-   const focusInside=nav?.contains(document.activeElement);
-   const focusInMega=mega?.contains(document.activeElement);
-   const focusOnMenu=document.activeElement===menu;
+   const active=document.activeElement;
+   const lostFocus=active===document.body||active===document.documentElement;
+   const focused=lostFocus&&document.hasFocus()?(breakpointFocus??active):active;
+   breakpointFocus=null;
+   previousMobile=mobile.matches;
+   const focusInside=nav?.contains(focused);
+   const focusInMega=mega?.contains(focused);
+   const focusOnMenu=focused===menu;
    closeMenu();
    if(mobile.matches&&focusInside)menu?.focus();
    else if(!mobile.matches&&focusInMega)toggle?.focus();
