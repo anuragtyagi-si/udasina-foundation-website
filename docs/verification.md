@@ -33,8 +33,11 @@ Lighthouse 12.8.2, separate headless Chrome, default mobile emulation/simulated 
 | Local production Home | 97 | 100 | 100 | 100 |
 | Local production ANANTA | 99 | 100 | 100 | 100 |
 | Local production Pillar 03 | 99 | 100 | 100 | 100 |
+| Live Home — 08:30:14 UTC | **100** | **100** | **100** | **100** |
+| Live ANANTA — 08:30:30 UTC | **99** | **100** | **100** | **100** |
+| Live Pillar 03 — 08:30:47 UTC | **100** | **100** | **100** | **100** |
 
-Live revalidation of this revision follows deployment; older live measurements are not substituted. An initial unoptimised-variable-font pass was below target (88–90 performance); smaller static Fontsource faces fixed that actual bottleneck without changing the required type families.
+Live measurements above use [the published Gemini implementation](https://github.com/anuragtyagi-si/udasina-foundation-website/commit/18f339425863800b0349e7673b1efdfc5c854c3d), whose [Pages deployment passed](https://github.com/anuragtyagi-si/udasina-foundation-website/actions/runs/47499175743). All 19 live routes return HTTP 200; deployed CSS hashes, logo, OG, robots and sitemap match the current build. Home FCP/LCP are 1.3/1.7s, CLS 0.004 and TBT 0ms. ANANTA LCP is 1.8s; Pillar 03 LCP is 1.3s. All four targets are met. The final follow-up only clarifies two photo alt descriptions and records this verification; it changes no styling, font assets or interaction code. An initial unoptimised-variable-font pass was below target (88–90 performance); smaller static Fontsource faces fixed that actual bottleneck without changing the required type families.
 
 Command (Node 24 loaded through NVM):
 
@@ -62,7 +65,7 @@ npx --yes lighthouse@12.8.2 https://anuragtyagi-si.github.io/udasina-foundation-
 | SEO 2 — metadata / OG | **Done** | Every title/description matches Premium v2's 19-row table; canonical, Open Graph, Twitter cards and 1200×630 logo composite verified. |
 | SEO 3 — sitemaps / robots | **Done** | Live robots references sitemap.xml; index references sitemap-0.xml containing all 19 canonical page URLs; all return 200. |
 | SEO 4 — JSON-LD | **Pending-at-launch** | NGO (Organization subtype), WebSite and 13 BreadcrumbLists validated. ANANTA sameAs placeholder is intentionally empty until the official YouTube URL is confirmed. |
-| SEO 5 — performance | **Done** | Latest live Lighthouse 96/100/100/100. Astro responsive AVIF/WebP, lazy below-fold images, self-hosted swap fonts and small external interaction scripts. Field CWV is not yet available. |
+| SEO 5 — performance | **Done** | Latest Gemini live Lighthouse: Home 100/100/100/100; ANANTA 99/100/100/100; Pillar 03 100/100/100/100. Astro responsive AVIF/WebP, lazy below-fold images, self-hosted swap fonts and small external interaction scripts. Field CWV is not yet available. |
 | SEO 6 — URLs / internal links | **Done** | Descriptive trailing-slash research URLs; all generated internal page links resolve. Related pillars, programme context, ANANTA playlists and collaboration are linked without invented Phase 2 routes. |
 | SEO 7 — accessibility | **Done** | Alt attributes, AA contrast/focus/skip link, reduced-motion support; Lighthouse accessibility 100. Responsive and keyboard browser checks supplement automated checks; this is not a formal WCAG certification. |
 | SEO 8 — search ownership | **Pending-at-launch** | README gives Search Console DNS verification and sitemap submission, plus optional Bing Webmaster. No domain ownership token is fabricated. |

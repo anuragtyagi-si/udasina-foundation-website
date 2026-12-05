@@ -10,7 +10,7 @@ export const photos = {
   },
   forest: {
     quality: 40,
-    alt: 'Sunlight falling across a trail through tall forest trees.',
+    alt: 'Sunlight falling across a woodland trail between the trunks of tall forest trees.',
     focalPoint: '50% 50%',
     cardFocalPoint: '50% 90%',
     credit: 'Łukasz Szmigiel / Unsplash',
@@ -18,7 +18,7 @@ export const photos = {
   },
   water: {
     quality: 50,
-    alt: 'Flowing freshwater passing over rocks in a forest stream.',
+    alt: 'Flowing freshwater passing over rocks and small cascades in a forest stream.',
     focalPoint: '50% 50%',
     cardFocalPoint: '50% 50%',
     credit: 'kazuend / Unsplash',
