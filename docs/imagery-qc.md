@@ -1,6 +1,6 @@
 # Imagery QC — Redesign v2 Stage 2
 
-All imagery is the supplied generated v2 set (`src/assets/v2`, 16 masters). No other image source is used. Provenance: [image-credits.md](image-credits.md).
+All imagery is the supplied generated v2 set (`src/assets/v2`, 18 masters). No other image source is used. Provenance: [image-credits.md](image-credits.md).
 
 ## Placements
 
@@ -22,10 +22,10 @@ All imagery is the supplied generated v2 set (`src/assets/v2`, 16 masters). No o
 | Pillar 04 | integrative-health.jpg | 3:2 | left |
 | Pillar 06 | integrative-health.jpg | 3:2 | right |
 | Pillar 07 | food-lab.jpg | 3:2 | centre |
-| Pillar 05 | regeneration.jpg | 4:3 | left |
+| Pillar 05 | pillar05-floral.jpg | 4:3 | centre |
 | Pillar 08 | regeneration.jpg | 16:9 | right |
 | Pillar 09 | regeneration.jpg | 16:9 | centre |
-| Pillar 10 | regeneration.jpg | 4:3 | top |
+| Pillar 10 | pillar10-remediation.jpg | 4:3 | centre |
 | Pillar 11 | regeneration.jpg | 3:2 | bottom |
 | Pillar 12 | collaboration.jpg | 3:2 | centre |
 | Pillar 13 | pillar13-ai.jpg | 3:2 | centre |
@@ -71,6 +71,14 @@ Pillar pages use a 16:9 frame below 1024px. **Pillar 13** has its own plate (`pi
 | pillar13-ai | hero | webp | 480w 24 KB, 768w 44 KB, 1200w 76 KB, 1411w 94 KB, 1672w 116 KB |
 | pillar02-bioinfo | hero | avif | 480w 25 KB, 768w 51 KB, 1200w 99 KB, 1411w 128 KB, 1672w 149 KB |
 | pillar02-bioinfo | hero | webp | 480w 29 KB, 768w 57 KB, 1200w 108 KB, 1411w 138 KB, 1672w 157 KB |
+| pillar05-floral | hero, 4:3 crop | avif | 480w 45 KB, 768w 88 KB, 1200w 158 KB, 1254w 170 KB |
+| pillar05-floral | hero, 4:3 crop | webp | 480w 55 KB, 768w 109 KB, 1200w 194 KB, 1254w 207 KB |
+| pillar05-floral | hero, 16:9 | avif | 480w 38 KB, 768w 75 KB, 1200w 140 KB, 1672w 223 KB |
+| pillar05-floral | hero, 16:9 | webp | 480w 46 KB, 768w 92 KB, 1200w 173 KB, 1672w 266 KB |
+| pillar10-remediation | hero, 4:3 crop | avif | 480w 52 KB, 768w 108 KB, 1200w 197 KB, 1254w 213 KB |
+| pillar10-remediation | hero, 4:3 crop | webp | 480w 67 KB, 768w 138 KB, 1200w 257 KB, 1254w 277 KB |
+| pillar10-remediation | hero, 16:9 | avif | 480w 42 KB, 768w 90 KB, 1200w 175 KB, 1672w 285 KB |
+| pillar10-remediation | hero, 16:9 | webp | 480w 52 KB, 768w 115 KB, 1200w 226 KB, 1672w 359 KB |
 | regeneration | hero | avif | 480w 59 KB, 768w 132 KB, 1200w 248 KB, 1254w 269 KB, 1411w 293 KB, 1672w 338 KB |
 | regeneration | plate | avif | 480w 49 KB, 768w 111 KB, 1200w 220 KB, 1505w 308 KB, 1672w 269 KB |
 | regeneration | hero | webp | 480w 69 KB, 768w 157 KB, 1200w 306 KB, 1254w 330 KB, 1411w 355 KB, 1672w 402 KB |

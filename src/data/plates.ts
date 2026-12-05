@@ -4,6 +4,8 @@ import hero45 from '../assets/v2/hero-4x5.jpg';
 import hero1610 from '../assets/v2/hero-16x10.jpg';
 import water from '../assets/v2/water-research.jpg';
 import pillar02 from '../assets/v2/pillar02-bioinfo.jpg';
+import pillar05 from '../assets/v2/pillar05-floral.jpg';
+import pillar10 from '../assets/v2/pillar10-remediation.jpg';
 import health from '../assets/v2/integrative-health.jpg';
 import health45 from '../assets/v2/integrative-health-4x5.jpg';
 import food from '../assets/v2/food-lab.jpg';
@@ -22,6 +24,8 @@ export const plates = {
   hero1610: { src: hero1610, alt: 'Hands focusing a brass microscope above a lit dish of aquatic plants.' },
   water: { src: water, alt: 'A clay water vessel beside laboratory glassware filled with clear blue water.' },
   pillar02: { src: pillar02, alt: 'A researcher at a desk studying anatomical wall charts beside an anatomical torso model and glass specimen jars.' },
+  pillar05: { src: pillar05, alt: 'A researcher examining a flower through a hand lens among potted flowering plants in a sunlit glasshouse.' },
+  pillar10: { src: pillar10, alt: 'A field researcher crouching at a riverbank, filling a glass sample bottle beside a tray of bottles and young saplings.' },
   health: { src: health, alt: 'A researcher at a microscope beside herbs, roots and a stone mortar.' },
   health45: { src: health45, alt: 'A brass mortar of crushed herbs beside roots and laboratory extraction glassware.' },
   food: { src: food, alt: 'Fresh produce, grains and sprouts on a laboratory bench beside an analytical balance.' },
@@ -40,9 +44,9 @@ export type PlateName = keyof typeof plates;
 export const pillarPlates: { name: PlateName; position: string }[] = [
   { name: 'study', position: 'centre' }, { name: 'pillar02', position: 'centre' },
   { name: 'water', position: 'centre' }, { name: 'health', position: 'left' },
-  { name: 'regeneration', position: 'left' }, { name: 'health', position: 'right' },
+  { name: 'pillar05', position: 'centre' }, { name: 'health', position: 'right' },
   { name: 'food', position: 'centre' }, { name: 'regeneration', position: 'right' },
-  { name: 'regeneration', position: 'centre' }, { name: 'regeneration', position: 'top' },
+  { name: 'regeneration', position: 'centre' }, { name: 'pillar10', position: 'centre' },
   { name: 'regeneration', position: 'bottom' }, { name: 'collaboration', position: 'centre' },
   { name: 'pillar13', position: 'centre' },
 ];
