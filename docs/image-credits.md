@@ -32,3 +32,17 @@ All photography on the site is the **generated v2 image set** supplied for Redes
 
 - `public/logo.jpg` is the client's seal, used byte-for-byte as supplied (SHA-256 `9ff04c3799190647d1fc651d95e1fdb42b2c32d761bc5977991016784d18d858`). Icons and the social preview derived from it are documented in the repository history.
 - Interface icons are from Lucide (ISC licence), bundled at build time.
+
+## Changes round 2 (6 Dec 2026): EDSR 2x masters
+
+Four local EDSR super-resolution masters replace their originals (composition unchanged, QC-passed at 100% crops):
+
+| Master | Size | Replaces | Serves |
+|---|---|---|---|
+| ananta-studio-wide.jpg | 3344×1882 | ananta-studio.jpg | Home ANANTA band, ANANTA learning-levels plate |
+| regeneration-2x.jpg | 3344×1882 | regeneration.jpg | Pillars 08, 09, 11; Natural Khad card (Products & Services) |
+| collaboration-wide.jpg | 3344×1882 | collaboration.jpg | About feature plate, Pillar 12 |
+| integrative-health-4x5-wide.jpg | 2244×2804 | integrative-health-4x5.jpg | Home Section IV |
+
+Home V keeps regeneration-wide.jpg. Ladders run 480 / 768 / 1200 / 1672 / 2400 / 2880 plus the master crop width, AVIF q68 / WebP q84, never upscaled.
+No new imagery was generated for Publications or Products & Services: they reuse about-archive, water-research-wide (clay vessel crop) and regeneration-2x.

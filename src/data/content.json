@@ -411,7 +411,7 @@
       "description": "Explore the proposed scientific investigation of Ayurveda, Yoga, homeopathy, biological regulation and integrative health interventions."
     },
     "Pillar 07": {
-      "title": "Food & Conscious Living | Udasina Foundation",
+      "title": "Jaisa Ann Vaisa Man | Food & Conscious Living | Udasina",
       "description": "Discover proposed research into natural nutrition, metabolic health, dietary interventions and evidence-informed lifestyle practices."
     },
     "Pillar 08": {
@@ -453,6 +453,14 @@
     "Privacy": {
       "title": "Privacy Notice | Udasina Foundation",
       "description": "How the Udasina Foundation website handles enquiries: what the form collects, why, how long it is kept, and its no-cookie, no-tracker approach."
+    },
+    "Publications": {
+      "title": "Publications | Udasina Foundation",
+      "description": "Books and publications associated with Udasina Foundation. Titles and links are forthcoming and will be listed on this page."
+    },
+    "Products & Services": {
+      "title": "Products & Services | Udasina Foundation",
+      "description": "A showcase of products and a wellness service associated with Udasina Foundation: a clay water bottle, natural khad and an Energy Scan in Delhi NCR."
     }
   }
 }

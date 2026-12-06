@@ -110,3 +110,17 @@ Pillar pages use a 16:9 frame below 1024px. **Pillar 13** has its own plate (`pi
 - `integrative-health-4x5.jpg` (1122px wide): Home IV slot is 560 CSS px wide (4:5). Sharp at 2x (1120px); 3x would want 1680px.
 - `regeneration-wide.jpg` (2172px wide, 3:1): Home V slot is up to 1240 CSS px wide. Served up to 2172w with no upscaling, about 1.75x; a full 2x desktop screen would want 2480px.
 - Slot widths are the layout's `sizes` values, not browser measurements.
+
+## Changes round 2 (6 Dec 2026): EDSR 2x masters
+
+Four local EDSR super-resolution masters replace their originals (composition unchanged, QC-passed at 100% crops):
+
+| Master | Size | Replaces | Serves |
+|---|---|---|---|
+| ananta-studio-wide.jpg | 3344×1882 | ananta-studio.jpg | Home ANANTA band, ANANTA learning-levels plate |
+| regeneration-2x.jpg | 3344×1882 | regeneration.jpg | Pillars 08, 09, 11; Natural Khad card (Products & Services) |
+| collaboration-wide.jpg | 3344×1882 | collaboration.jpg | About feature plate, Pillar 12 |
+| integrative-health-4x5-wide.jpg | 2244×2804 | integrative-health-4x5.jpg | Home Section IV |
+
+Home V keeps regeneration-wide.jpg. Ladders run 480 / 768 / 1200 / 1672 / 2400 / 2880 plus the master crop width, AVIF q68 / WebP q84, never upscaled.
+No new imagery was generated for Publications or Products & Services: they reuse about-archive, water-research-wide (clay vessel crop) and regeneration-2x.

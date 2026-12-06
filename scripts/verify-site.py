@@ -52,7 +52,7 @@ root = Path('dist').resolve()
 not_found = root / '404.html'
 assert not_found.is_file() and 'content="noindex"' in not_found.read_text(), '404 page must exist and be noindex'
 html_files = sorted(p for p in root.rglob('*.html') if p != not_found)
-assert len(html_files) == 20, f'Expected 20 pages (19 + privacy); found {len(html_files)}'
+assert len(html_files) == 22, f'Expected 22 pages (19 + privacy, publications, products & services); found {len(html_files)}'
 home = Page((root / 'index.html').read_text())
 home_url = home.links['canonical']
 site = urlsplit(home_url)
@@ -157,4 +157,4 @@ if args.serve_origin:
             assert response.status == 200, path
             response.read()
     print(f'HTTP 200: {len(requested)} unique page/asset/SEO URLs (no SPA fallback).')
-print(f'PASS: {len(pages)} pages, {refs} local references, anchors, 20 SEO rows, noindex 404, local imagery, sitemap, robots, icons and form contract.')
+print(f'PASS: {len(pages)} pages, {refs} local references, anchors, 22 SEO rows, noindex 404, local imagery, sitemap, robots, icons and form contract.')

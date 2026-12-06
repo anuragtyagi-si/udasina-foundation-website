@@ -56,6 +56,7 @@ const pathways = content.categories.slice(0, 3);
  <section class="uf-section uf-eco-section uf-dark" id="ecosystem"><div class="container">
   <div class="uf-head"><p class="uf-eyebrow">The Institutional Ecosystem</p><h2>One Foundation, Thirteen Pillars</h2></div>
   <Ecosystem/>
+  <p class="uf-eco-flagship"><span>Flagship project</span><a href={`${pillarUrl(byNumber(3))}#flagship`}>Jaisa Pani Vaisi Vani</a><em>“As the water, so the speech”: the theme explored by the Foundation's water research.</em></p>
  </div></section>
 
  <section class="uf-section uf-parchment" id="research-pillars"><div class="container">
@@ -80,6 +81,16 @@ const pathways = content.categories.slice(0, 3);
    <Action href={url('research/#cluster-B')} icon="heart">Explore Health &amp; Living</Action>
   </div>
   <div data-reveal="plate"><Plate name="health45" ratio={[4,5]} sizes="(max-width: 1023px) calc(100vw - 40px), 560px"/></div>
+ </div></section>
+
+ <section class="uf-section uf-ivory" id="food"><div class="container uf-half uf-half-flip">
+  <div data-reveal="plate"><Plate name="food" ratio={[16,10]} sizes="(max-width: 1023px) calc(100vw - 40px), 600px"/></div>
+  <div>
+   <p class="uf-eyebrow" data-reveal>Food &amp; Nutrition</p><h2 data-reveal>Jaisa Ann Vaisa Man</h2>
+   <p class="uf-gloss" data-reveal>“As the food, so the mind.”</p>
+   <p data-reveal>The Foundation's food and nutrition research takes this saying as its title. {byNumber(7).essence}</p>
+   <Action href={pillarUrl(byNumber(7))} icon="leaf" variant="outline">Explore Food &amp; Conscious Living</Action>
+  </div>
  </div></section>
 
  <section class="uf-section uf-sage" id="planet"><div class="container">

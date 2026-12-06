@@ -1,0 +1,42 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Action from '../components/Action.astro';
+import Plate from '../components/Plate.astro';
+import { MapPin, Sparkles } from '@lucide/astro';
+import type { PlateName } from '../data/plates';
+import { pillars, pillarUrl, seo, url } from '../data/pillars';
+const abs = (path: string) => new URL(url(path), Astro.site).href;
+const data = {'@context':'https://schema.org','@graph':[
+ {'@type':'CollectionPage','@id':abs('products-services/#page'),name:'Products & Services',url:abs('products-services/'),isPartOf:{'@id':abs('#website')},about:{'@id':abs('#organisation')}},
+ {'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:abs('')},{'@type':'ListItem',position:2,name:'Products & Services',item:abs('products-services/')}]},
+]};
+// Showcase only: no prices, stock or checkout. Add a product here only from details the Foundation supplies.
+const products: { id: string; name: string; text: string; plate: PlateName; position: string; related?: number }[] = [
+ { id: 'clay-water-bottle', name: 'Clay Water Bottle', text: 'A water bottle made of clay. The Foundation\'s water research includes the proposed development of a sustainable clay-based water bottle.', plate: 'water', position: 'left', related: 3 },
+ { id: 'natural-khad', name: 'Natural Khad', text: 'Natural khad, a natural fertiliser for soil and plants.', plate: 'regeneration', position: 'left bottom' },
+];
+---
+<Layout {...seo('Products & Services')}>
+ <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(data).replace(/</g,'\\u003c')}/>
+ <PageHero eyebrow="FROM THE FOUNDATION" title="Products & Services" description="A small showcase of products and a wellness service associated with the Foundation. Each is available by enquiry."/>
+ <section class="uf-section uf-ivory" id="products"><div class="container">
+  <div class="uf-head"><p class="uf-eyebrow">PRODUCTS</p><h2>Made with natural materials</h2></div>
+  <div class="uf-offers">
+   {products.map(p=><article class="uf-offer" id={p.id}>
+    <Plate name={p.plate} ratio={[4,3]} position={p.position} sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1320px) calc((100vw - 128px) / 3), 400px"/>
+    <div class="uf-offer-body"><p class="uf-offer-kind">Product</p><h3>{p.name}</h3><p>{p.text}</p>
+     {p.related&&<a class="card-link" href={pillarUrl(pillars[p.related-1])}>Related research: Pillar {String(p.related).padStart(2,'0')}</a>}
+     <Action href={url('contact/')} icon="mail" variant="outline">Enquire<span class="sr-only"> about the {p.name}</span></Action></div>
+   </article>)}
+   <article class="uf-offer uf-offer-soon"><div class="uf-offer-body"><Sparkles size={24} stroke-width={1.5} aria-hidden="true"/><p class="uf-offer-kind">Coming soon</p><h3>More products in preparation</h3><p>Further products will be added to this page as they are ready.</p></div></article>
+  </div>
+ </div></section>
+ <section class="uf-section uf-parchment" id="services"><div class="container">
+  <div class="uf-head"><p class="uf-eyebrow">SERVICES</p><h2>A wellness experience</h2></div>
+  <article class="uf-service uf-dark" id="energy-scan">
+   <div><p class="uf-service-place"><MapPin size={16} stroke-width={1.75} aria-hidden="true"/>Delhi NCR</p><h3>Energy Scan (Biowell)</h3></div>
+   <div><p>An Energy Scan session with the Biowell device, offered in Delhi NCR as a wellness experience. It is not a medical test and does not diagnose or treat any condition.</p><p>Session details are shared on enquiry.</p><Action href={url('contact/')} icon="mail" variant="gold">Enquire<span class="sr-only"> about the Energy Scan</span></Action></div>
+  </article>
+ </div></section>
+</Layout>

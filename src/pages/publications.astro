@@ -1,0 +1,41 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Action from '../components/Action.astro';
+import { BookOpen, BookMarked, Link2, PenLine } from '@lucide/astro';
+import { books } from '../data/publications';
+import { pillars, pillarUrl, seo, url } from '../data/pillars';
+const abs = (path: string) => new URL(url(path), Astro.site).href;
+const data = {'@context':'https://schema.org','@graph':[
+ {'@type':'CollectionPage','@id':abs('publications/#page'),name:'Publications',url:abs('publications/'),isPartOf:{'@id':abs('#website')},about:{'@id':abs('#organisation')},
+  ...(books.length?{hasPart:books.map(b=>({'@type':'Book',name:b.title,author:{'@type':'Person',name:b.author},url:b.url,...(b.year?{datePublished:String(b.year)}:{}),...(b.publisher?{publisher:{'@type':'Organization',name:b.publisher}}:{})}))}:{})},
+ {'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:abs('')},{'@type':'ListItem',position:2,name:'Publications',item:abs('publications/')}]},
+]};
+const entry = [
+ { Icon: PenLine, title: 'Title and author', text: 'Each book is listed under its published title and the name of its author.' },
+ { Icon: BookMarked, title: 'About the book', text: 'A short description, with the publisher and year where they apply.' },
+ { Icon: Link2, title: 'Where to find it', text: 'A direct link to where the book can be read or obtained.' },
+];
+---
+<Layout {...seo('Publications')}>
+ <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(data).replace(/</g,'\\u003c')}/>
+ <PageHero eyebrow="BOOKS & PUBLISHED WORK" title="Publications" description={books.length?'Published books associated with the Foundation, each with a link to where it can be found.':'Published books associated with the Foundation will be gathered on this page, each with a link to where it can be found.'} plate="about"/>
+ <section class="uf-section uf-ivory" id="books"><div class="container">
+  {books.length ? <>
+   <div class="uf-head"><p class="uf-eyebrow">BOOKS</p><h2>Published books</h2></div>
+   <ul class="uf-books">{books.map(b=><li class="uf-book"><BookOpen size={24} stroke-width={1.5} aria-hidden="true"/><div><h3>{b.title}</h3><p class="uf-book-by">{b.author}{b.publisher&&<>, {b.publisher}</>}{b.year&&<>, {b.year}</>}</p>{b.summary&&<p>{b.summary}</p>}<a class="card-link" href={b.url} rel="noopener"><BookOpen size={16} aria-hidden="true"/>View the book<span class="sr-only">: {b.title}</span></a></div></li>)}</ul>
+  </> : <div class="uf-forth">
+   <div class="uf-forth-panel uf-dark">
+    <p class="uf-beacon"><i class="ananta-beacon" aria-hidden="true"></i>Forthcoming</p>
+    <h2>The Foundation's bookshelf is being prepared</h2>
+    <i class="uf-forth-rule" aria-hidden="true"></i>
+    <p>Titles and links will appear here as soon as they are confirmed.</p>
+   </div>
+   <div class="uf-forth-body">
+    <p class="uf-eyebrow">HOW EACH BOOK WILL APPEAR</p>
+    <ul class="uf-forth-list">{entry.map(({Icon,title,text})=><li><Icon size={22} stroke-width={1.5} aria-hidden="true"/><div><h3>{title}</h3><p>{text}</p></div></li>)}</ul>
+   </div>
+  </div>}
+ </div></section>
+ <section class="uf-section uf-parchment"><div class="container uf-updates"><div><p class="uf-eyebrow">KNOWLEDGE &amp; COMMUNICATION</p><h2>Publishing within the research framework</h2></div><div><p>Scientific publication and accessible communication form one of the Foundation's thirteen research pillars, alongside ANANTA, its planned educational programme.</p><div class="uf-end"><Action href={pillarUrl(pillars[11])} icon="bookText" variant="outline">Read Pillar 12</Action><Action href={url('ananta/')} icon="play" variant="text">Explore ANANTA</Action></div></div></div></section>
+</Layout>
