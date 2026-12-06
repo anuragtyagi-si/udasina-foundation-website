@@ -17,6 +17,12 @@ import about from '../assets/v2/about-archive.jpg';
 import study from '../assets/v2/section1-study.jpg';
 import pillar13 from '../assets/v2/pillar13-ai.jpg';
 import involved from '../assets/v2/get-involved.jpg';
+// Round 2 presentation plates, generated from description; not photographs of the Foundation's own products.
+import clayBottle from '../assets/v2/clay-bottle-hero.jpg';
+import khad from '../assets/v2/natural-khad.jpg';
+import wellness from '../assets/v2/biowell-space.jpg';
+import pani from '../assets/v2/jaisa-pani-vaisi-vani.jpg';
+import ann from '../assets/v2/jaisa-ann-vaisa-man.jpg';
 
 export const plates = {
   hero: { src: hero, alt: 'A researcher walks along a sunlit laboratory corridor beside a living green wall.' },
@@ -37,6 +43,11 @@ export const plates = {
   study: { src: study, alt: 'A woman reading at a wooden desk beside a sunlit window, with a carafe of water and a brass compass.' },
   pillar13: { src: pillar13, alt: 'A researcher studying printed charts at a desk with notebooks, a laptop and a brass lamp.' },
   involved: { src: involved, alt: 'Two colleagues in conversation while walking through a stone colonnade beside a garden.' },
+  clayBottle: { src: clayBottle, alt: 'A terracotta bottle with a clay cap beside a brass tumbler of water on a stone ledge.' },
+  khad: { src: khad, alt: 'Cupped hands holding dark soil with young seedlings above rows of crops.' },
+  wellness: { src: wellness, alt: 'A quiet room with a reclining chair, plants and a person seated at a desk.' },
+  pani: { src: pani, alt: 'Water poured from a brass vessel into a glass in a garden.' },
+  ann: { src: ann, alt: 'A brass platter of rice, lentils, vegetables and flatbread, with hands serving from a bowl.' },
 } as const;
 export type PlateName = keyof typeof plates;
 

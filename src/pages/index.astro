@@ -56,7 +56,7 @@ const pathways = content.categories.slice(0, 3);
  <section class="uf-section uf-eco-section uf-dark" id="ecosystem"><div class="container">
   <div class="uf-head"><p class="uf-eyebrow">The Institutional Ecosystem</p><h2>One Foundation, Thirteen Pillars</h2></div>
   <Ecosystem/>
-  <p class="uf-eco-flagship"><span>Flagship project</span><a href={`${pillarUrl(byNumber(3))}#flagship`}>Jaisa Pani Vaisi Vani</a><em>“As the water, so the speech”: the theme explored by the Foundation's water research.</em></p>
+  <p class="uf-eco-flagship"><span>Flagship project</span><a href={`${pillarUrl(byNumber(3))}#flagship`} lang="hi-Latn">Jaisa Pani Vaisi Vani</a><em>“As the water, so the speech”: the theme explored by the Foundation's water research.</em></p>
  </div></section>
 
  <section class="uf-section uf-parchment" id="research-pillars"><div class="container">
@@ -84,17 +84,17 @@ const pathways = content.categories.slice(0, 3);
  </div></section>
 
  <section class="uf-section uf-ivory" id="food"><div class="container uf-half uf-half-flip">
-  <div data-reveal="plate"><Plate name="food" ratio={[16,10]} sizes="(max-width: 1023px) calc(100vw - 40px), 620px"/></div>
+  <div data-reveal="plate"><Plate name="ann" ratio={[16,10]} sizes="(max-width: 1023px) calc(100vw - 40px), 620px"/></div>
   <div>
-   <p class="uf-eyebrow" data-reveal>Food &amp; Nutrition</p><h2 data-reveal>Jaisa Ann Vaisa Man</h2>
+   <p class="uf-eyebrow" data-reveal><span class="uf-roman">V</span>Food &amp; Nutrition</p><h2 data-reveal lang="hi-Latn">Jaisa Ann Vaisa Man</h2>
    <p class="uf-gloss" data-reveal>“As the food, so the mind.”</p>
-   <p data-reveal>The Foundation's food and nutrition research takes this saying as its title. {byNumber(7).essence}</p>
+   <p data-reveal>The Foundation's food and nutrition research takes this saying as its title. It investigates how food and everyday practices relate to metabolic health.</p>
    <Action href={pillarUrl(byNumber(7))} icon="leaf" variant="outline">Explore Food &amp; Conscious Living</Action>
   </div>
  </div></section>
 
  <section class="uf-section uf-sage" id="planet"><div class="container">
-  <div class="uf-planet-head"><div><p class="uf-eyebrow uf-eyebrow-nature" data-reveal><span class="uf-roman">V</span>{s[4].eyebrow}</p><h2 data-reveal>{s[4].title}</h2><p class="uf-lead" data-reveal>{s[4].paragraphs[0]}</p></div><Action href={url('research/#cluster-C')} icon="sprout">Explore Ecological Initiatives</Action></div>
+  <div class="uf-planet-head"><div><p class="uf-eyebrow uf-eyebrow-nature" data-reveal><span class="uf-roman">VI</span>{s[4].eyebrow}</p><h2 data-reveal>{s[4].title}</h2><p class="uf-lead" data-reveal>{s[4].paragraphs[0]}</p></div><Action href={url('research/#cluster-C')} icon="sprout">Explore Ecological Initiatives</Action></div>
   <div data-reveal="plate"><Plate name="regenerationWide" ratio={[3,1]} mobile={{ratio:[16,10]}} sizes="(max-width: 1320px) calc(100vw - 80px), 1240px"/></div>
   <div class="uf-diptych">{planet.map(g => <ul data-reveal="card">{g.map(p => <li><a href={pillarUrl(p)}><strong>{p.title}</strong><span>{p.outcome}</span></a></li>)}</ul>)}</div>
   <p class="uf-closing" data-reveal>{s[4].paragraphs[1]}</p>
@@ -103,7 +103,7 @@ const pathways = content.categories.slice(0, 3);
  <section class="uf-ananta" id="ananta" data-ambient>
   <Plate name="studio" ratio={[16,9]} sizes="120vw" decorative class="uf-ananta-bg"/>
   <div class="container">
-   <p class="uf-eyebrow uf-eyebrow-dark"><span class="uf-roman">VI</span>{s[5].eyebrow}</p>
+   <p class="uf-eyebrow uf-eyebrow-dark"><span class="uf-roman">VII</span>{s[5].eyebrow}</p>
    <p class="uf-beacon"><i class="ananta-beacon" aria-hidden="true"></i>{anantaLive ? 'Inaugural series · Now live' : 'Inaugural series · Coming soon'}</p>
    <h2 class="uf-ananta-title">ANANTA</h2><i class="uf-ananta-rule" data-gold-rule="center" aria-hidden="true"></i>
    <p class="uf-ananta-line">Ancient Wisdom. Modern Sciences. Infinite Possibilities.</p>
@@ -115,7 +115,7 @@ const pathways = content.categories.slice(0, 3);
  </section>
 
  <section class="uf-section uf-ivory uf-collab" id="collaborate"><div class="container">
-  <div class="uf-head uf-head-tight"><p class="uf-eyebrow"><span class="uf-roman">VII</span>{s[6].eyebrow}</p><h2>Collaborate Across Disciplines</h2><p class="uf-lead">{enquiriesOpen ? 'Bring your expertise to a shared purpose.' : 'The ways the Foundation intends to work with others.'}</p></div>
+  <div class="uf-head uf-head-tight"><p class="uf-eyebrow"><span class="uf-roman">VIII</span>{s[6].eyebrow}</p><h2>Collaborate Across Disciplines</h2><p class="uf-lead">{enquiriesOpen ? 'Bring your expertise to a shared purpose.' : 'The ways the Foundation intends to work with others.'}</p></div>
   <div class="uf-pathways">{pathways.map((c, i) => { const Icon = pathwayIcons[i]; return <article class="uf-pathway" data-reveal="card"><Icon size={24} stroke-width={1.5} aria-hidden="true"/><h3>{c.title}</h3><p>{c.subtitle}</p><Action href={url(`get-involved/#contribute-${i + 1}`)} icon={(['handshake','users','mail'] as const)[i]} variant="text">{['Research collaboration','Institutional partnerships','Clinical research'][i]}</Action></article>; })}</div>
   <div class="uf-collab-foot"><div>{s[6].paragraphs.map(p => <p data-reveal>{enquiryCopy(p)}</p>)}<Action href={url('get-involved/')} icon="users">{enquiriesOpen ? 'Get Involved' : 'Ways to contribute'}</Action></div></div>
  </div></section>

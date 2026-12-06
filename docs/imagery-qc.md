@@ -124,3 +124,17 @@ Four local EDSR super-resolution masters replace their originals (composition un
 
 Home V keeps regeneration-wide.jpg. Ladders run 480 / 768 / 1200 / 1672 / 2400 / 2880 plus the master crop width, AVIF q68 / WebP q84, never upscaled.
 No new imagery was generated for Publications or Products & Services: they reuse about-archive, water-research-wide (clay vessel crop) and regeneration-2x.
+
+## Round 2 presentation plates (6 Dec 2026)
+
+Five plates generated from description for the new sections. They are premium presentation imagery, **not photographs of the Foundation's own products or premises**; Sarika's own product photos are pending and will replace them at launch. They are never captioned as the actual products, and alt text describes only what is pictured.
+
+| Master | Size | Serves | Crop |
+|---|---|---|---|
+| clay-bottle-hero.jpg | 1122×1402 | Clay Water Bottle card (Products & Services) | 8:9, to 1122w |
+| natural-khad.jpg | 1672×941 | Natural Khad card | 8:9, to 836w |
+| biowell-space.jpg | 1672×941 | Energy Scan card | 3:2, to 1411w |
+| jaisa-pani-vaisi-vani.jpg | 1672×941 | Pillar 03 flagship section | 16:9, to 1672w |
+| jaisa-ann-vaisa-man.jpg | 1672×941 | Home food section | 16:10, to 1505w |
+
+All five passed the eight-gate check on first render (photorealism, anatomy, lighting, palette, no text or artefacts, composition, cultural authenticity, editorial feel). AVIF q68 / WebP q84, never upscaled, lazy-loaded. clay-bottle-lifestyle.jpg was supplied but is not placed.
