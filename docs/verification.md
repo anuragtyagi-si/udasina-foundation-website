@@ -1,4 +1,4 @@
-> **Stage 2 (Redesign v2) supersedes the figures below where they differ:** 20 indexable pages plus a noindex `404.html`, 20 SEO rows, generated v2 imagery only (no Unsplash), Newsreader + Plus Jakarta Sans variable fonts. See README "Stage 2" and [imagery QC](imagery-qc.md).
+> **Stage 2 (Redesign v2) supersedes the figures below where they differ:** 22 indexable pages plus a noindex `404.html`, 22 SEO rows, generated v2 imagery only (no Unsplash), Newsreader + Plus Jakarta Sans variable fonts. See README "Stage 2" and [imagery QC](imagery-qc.md).
 
 # Phase 1 production verification — final Gemini revision
 

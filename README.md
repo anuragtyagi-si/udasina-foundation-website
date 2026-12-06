@@ -13,11 +13,11 @@ npm run build
 npm run preview
 ```
 
-Local path: `/udasina-foundation-website/`. Build runs Astro checking, generates 20 indexable pages and `404.html`, optimises images, generates sitemaps and hash-based CSP headers into `dist/`. Commit `package-lock.json`; CI uses `npm ci`. Run `npm audit` before shipping updates. Weekly npm and Actions Dependabot updates are configured; enable Dependabot alerts/security updates in repository **Settings → Code security**.
+Local path: `/udasina-foundation-website/`. Build runs Astro checking, generates 22 indexable pages and `404.html`, optimises images, generates sitemaps and hash-based CSP headers into `dist/`. Commit `package-lock.json`; CI uses `npm ci`. Run `npm audit` before shipping updates. Weekly npm and Actions Dependabot updates are configured; enable Dependabot alerts/security updates in repository **Settings → Code security**.
 
 ## Pages and editing
 
-Home, About, Research index, 13 pillar details, ANANTA, Get Involved, Contact and Privacy. Pillar URLs are descriptive, e.g. `/research/water-consciousness-genome-axis/`.
+Home, About, Research index, 13 pillar details, ANANTA, Publications, Products & Services, Get Involved, Contact and Privacy (22 indexable pages). Pillar URLs are descriptive, e.g. `/research/water-consciousness-genome-axis/`.
 
 | File | Purpose |
 | --- | --- |
@@ -82,7 +82,7 @@ Never commit private keys, inbox credentials or private API tokens. `.gitignore`
 
 1. Rebuild for the approved HTTPS hostname and verify all canonical/OG/Twitter/NGO/WebSite URLs. Pillars include BreadcrumbList. Validate the 1200×630 social preview.
 2. In [Google Search Console](https://search.google.com/search-console/), add the final domain property, publish its exact DNS TXT verification record through the authorised DNS provider and verify ownership. No fake verification token.
-3. Submit `https://FINAL-HOST/sitemap.xml`: this generated index references `sitemap-0.xml` with all 20 indexable pages. Robots references sitemap.xml. Inspect home/a pillar, request indexing and monitor crawl errors/Core Web Vitals.
+3. Submit `https://FINAL-HOST/sitemap.xml`: this generated index references `sitemap-0.xml` with all 22 indexable pages. Robots references sitemap.xml. Inspect home/a pillar, request indexing and monitor crawl errors/Core Web Vitals.
 4. Optionally verify [Bing Webmaster Tools](https://www.bing.com/webmasters/) ownership (or import Search Console) and submit the same sitemap.
 5. Add ANANTA sameAs only when its official channel is confirmed.
 
@@ -108,7 +108,7 @@ Benchmarks inspected: Broad Institute research areas, Allen Institute, HHMI, Wel
 
 ## Verification
 
-Run `npm run build`, `npm run verify:site`, `npm run test:contact`, `npm run test:ananta` and `npm audit` before publication. The site audit checks all 20 indexable pages and the noindex 404, approved SEO rows, internal links and anchors, local image/font assets, OG/Twitter tags, icons, robots and sitemap URLs under the configured base. With a file-only server serving `dist` beneath the deployment base (no SPA fallback), use `npm run verify:site -- --serve-origin http://127.0.0.1:4173` to also request every resolved URL. The verification script uses Python 3's standard library; the application itself remains a Node 24/Astro build. Contact tests exercise the real submission script with stubbed provider responses; they never send messages to Web3Forms. Inspect generated headers and secret patterns before publication. `docs/verification.md` records actual Lighthouse scores, verification and launch-only gaps. Lab Lighthouse scores are not field Core Web Vitals guarantees; monitor real-user data after launch.
+Run `npm run build`, `npm run verify:site`, `npm run test:contact`, `npm run test:ananta` and `npm audit` before publication. The site audit checks all 22 indexable pages and the noindex 404, approved SEO rows, internal links and anchors, local image/font assets, OG/Twitter tags, icons, robots and sitemap URLs under the configured base. With a file-only server serving `dist` beneath the deployment base (no SPA fallback), use `npm run verify:site -- --serve-origin http://127.0.0.1:4173` to also request every resolved URL. The verification script uses Python 3's standard library; the application itself remains a Node 24/Astro build. Contact tests exercise the real submission script with stubbed provider responses; they never send messages to Web3Forms. Inspect generated headers and secret patterns before publication. `docs/verification.md` records actual Lighthouse scores, verification and launch-only gaps. Lab Lighthouse scores are not field Core Web Vitals guarantees; monitor real-user data after launch.
 
 ## Enquiry status gating
 
