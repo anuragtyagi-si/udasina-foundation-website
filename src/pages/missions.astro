@@ -17,7 +17,7 @@ const nn = (n: number) => String(n).padStart(2, '0');
 ---
 <Layout {...seo('Missions')}>
  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(data).replace(/</g,'\\u003c')}/>
- <PageHero eyebrow="KNOWLEDGE IN SERVICE" title="UDASINA Missions" description="Translation of knowledge into human and planetary welfare." plate="regenerationWide"/>
+ <PageHero eyebrow="KNOWLEDGE IN SERVICE" title="UDASINA Missions" description="Translation of knowledge into human and planetary welfare." plate="regeneration"/>
  <section class="uf-section uf-ivory" id="about-missions"><div class="container uf-updates"><div><p class="uf-eyebrow">THE SECOND DIMENSION</p><h2>From research to welfare</h2></div><div><p class="uf-lead">The proposed application of research-informed knowledge through sustainable innovations, human welfare initiatives, animal stewardship and ecological regeneration.</p><div class="uf-end"><Action href={url('#dimensions')} icon="bookText" variant="text">The Three Fundamental Dimensions</Action></div></div></div></section>
  <section class="uf-section uf-parchment" id="initiatives"><div class="container">
   <div class="uf-head"><p class="uf-eyebrow">UDASINA MISSIONS</p><h2>Initiatives</h2><p class="uf-lead">{initiatives.length?'The initiatives under UDASINA Missions.':'The initiatives under UDASINA Missions will be presented here. Details are coming soon.'}</p></div>
