@@ -13,7 +13,7 @@ const data = {'@context':'https://schema.org','@graph':[
 ---
 <Layout {...seo('Webinars')}>
  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(data).replace(/</g,'\\u003c')}/>
- <PageHero eyebrow="DIALOGUE & LEARNING" title="Webinar Series" description={webinars.length?'Online sessions from the Foundation, listed with their topics, dates and speakers.':'A series of online sessions from the Foundation is in preparation. Topics, dates and speakers will be listed on this page once they are confirmed.'} plate="studio"/>
+ <PageHero eyebrow="DIALOGUE & LEARNING" title="Webinar Series" description={webinars.length?'Online sessions from the Foundation, listed with their topics, dates and speakers.':'A series of online sessions from the Foundation is in preparation. Topics, dates and speakers will be listed on this page once they are confirmed.'} plate="collaboration"/>
  <section class="uf-section uf-ivory" id="sessions"><div class="container">
   <div class="uf-head"><p class="uf-eyebrow">THE SERIES</p><h2>{webinars.length?'Sessions':'Sessions will be listed here'}</h2><p class="uf-lead">{webinars.length?'Each session is listed with its date, topic and speaker.':'Each session will appear with its date, topic and speaker.'}</p></div>
   <WebinarListing/>

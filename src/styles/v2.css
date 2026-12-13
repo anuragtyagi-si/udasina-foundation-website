@@ -601,6 +601,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .uf-web-home .action{margin-top:24px}
 .uf-inits{list-style:none;margin:0;padding:0;display:grid;gap:20px}
 @media (min-width:768px){.uf-inits{grid-template-columns:repeat(3,1fr);gap:24px}}
+@media (min-width:768px){.uf-inits{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:768px) and (max-width:1023.98px){.uf-inits{gap:16px}.uf-init{padding:28px 20px}}
 .uf-init{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:28px 24px;background:var(--uf-paper-pure);border:1px solid var(--uf-border-light);border-top:3px solid var(--uf-nature-500);border-radius:8px}
 .uf-init-icon{display:grid;place-items:center;width:48px;height:48px;margin-bottom:8px;border-radius:50%;background:var(--uf-nature-100);color:var(--uf-nature-700)}
 .uf-init .uf-label{color:var(--uf-nature-700)}
