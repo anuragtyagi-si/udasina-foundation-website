@@ -733,3 +733,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .uf-cx-card>p:not(.uf-label)+.uf-cx-chip{margin-block-start:auto}
 .uf-cx-card{row-gap:12px}.uf-cx-card .uf-cx-chip{translate:0 0}.uf-cx-card>p:nth-last-child(2):not(.uf-label){margin-bottom:12px}
 @media (max-width:767.98px){.uf-cx-desk .uf-etype{padding-right:22px}.uf-cx-desk .uf-etype h3{padding-right:36px}}
+/* Link hardening: nothing decorative can take a tap; links need no script. */
+a,button,summary,label,[role=button]{touch-action:manipulation}
+:where(section,header,footer,main,div,figure,picture,i,ul,li)::before,:where(section,header,footer,main,div,figure,picture,i,ul,li)::after{pointer-events:none}
+.uf-hero-bg,.uf-ananta-bg,.uf-eco-lines,.read-progress,.uf-cx-num{pointer-events:none}
+.action,.nav-cta{position:relative;z-index:1}
+@media (max-width:1279.98px){#main-navigation:not(.is-open){visibility:hidden;pointer-events:none}}
+@media (hover:none){.action:hover,.nav-cta:hover,.uf-cx-card:hover{transform:none}}
