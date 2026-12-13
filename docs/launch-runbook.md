@@ -46,7 +46,7 @@ Do not set the Web3Forms or hCaptcha variables for the Preview environment or th
 ```
 /*
   Strict-Transport-Security: max-age=31536000; includeSubDomains
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://hcaptcha.com https://*.hcaptcha.com; style-src 'self' https://hcaptcha.com https://*.hcaptcha.com; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com https://hcaptcha.com https://*.hcaptcha.com; form-action https://api.web3forms.com; frame-ancestors 'none'; frame-src https://hcaptcha.com https://*.hcaptcha.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://hcaptcha.com https://*.hcaptcha.com https://static.cloudflareinsights.com; style-src 'self' https://hcaptcha.com https://*.hcaptcha.com; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com https://hcaptcha.com https://*.hcaptcha.com https://cloudflareinsights.com; form-action https://api.web3forms.com; frame-ancestors 'none'; frame-src https://hcaptcha.com https://*.hcaptcha.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
@@ -59,6 +59,7 @@ https://:version.:project.pages.dev/*
 ```
 
 - hCaptcha hosts and `style-src-attr 'unsafe-inline'` appear only when the build includes the captcha. Without the keys the policy stays `script-src 'self'; style-src 'self'; frame-src 'none'`.
+- `https://static.cloudflareinsights.com` (script-src) and `https://cloudflareinsights.com` (connect-src) appear only when `PUBLIC_CF_ANALYTICS_TOKEN` is set.
 - HSTS with `includeSubDomains` commits every future subdomain to HTTPS for a year. Mail records are unaffected.
 
 **Redirects.** No `_redirects` file is needed.
@@ -146,7 +147,7 @@ Each step ends with a check. Do not start a step until the previous check passes
 | 1 | **Domain purchase** (section 4) | Domain shows in the Porkbun account; verification link clicked |
 | 2 | **Cloudflare DNS.** Add the site on the Free plan. Copy the two nameservers Cloudflare assigns into Porkbun, Domain Details, Authoritative Nameservers | Cloudflare shows the zone as Active; `dig NS udasinafoundation.org +short` lists the Cloudflare nameservers |
 | 3 | **Pages deploy.** Workers & Pages, Create, Pages, Connect to Git, this repository; settings from section 1, without the form key | `https://<project>.pages.dev/` loads; `curl -sI` on it shows the security headers and `X-Robots-Tag: noindex` |
-| 4 | **Custom domain and SSL.** Pages project, Custom domains, add `udasinafoundation.org`. Zone: Full (Strict), Always Use HTTPS, minimum TLS 1.2. Add the `www` record and Bulk Redirect | The four `curl` checks below pass |
+| 4 | **Custom domain and SSL.** Pages project, Custom domains, add `udasinafoundation.org`. Zone: Full (Strict), Always Use HTTPS, minimum TLS 1.2. Add the `www` record and Bulk Redirect | The five `curl` checks below pass |
 | 5 | **Zoho DNS** (section 3). Create the organisation, verify the domain, add MX, SPF, DKIM, DMARC; create `contact@`; turn on 2FA | Deliverability test passes for Gmail, Outlook and Yahoo |
 | 6 | **Form end to end** (section 2). Create the Web3Forms key, enable hCaptcha, set the three `PUBLIC_` variables, redeploy | All six tests in section 2 pass |
 | 7 | **DNSSEC.** Cloudflare, DNS, Settings, enable DNSSEC. Copy key tag, algorithm, digest type and digest into Porkbun's DNSSEC section | `dig DS udasinafoundation.org +short` returns the record; `dig +dnssec udasinafoundation.org @1.1.1.1` shows the `ad` flag |
@@ -161,6 +162,7 @@ curl -sI https://udasinafoundation.org/                  # 200, with HSTS, CSP, 
 curl -sI http://udasinafoundation.org/                   # 301 to https
 curl -sI https://www.udasinafoundation.org/about/        # 301 to https://udasinafoundation.org/about/
 curl -s -o /dev/null -w '%{http_code}\n' https://udasinafoundation.org/no-such-page/   # 404
+curl -sI https://udasinafoundation.org/ | grep -i x-robots-tag   # must return nothing: the live domain is indexable
 ```
 
 The handover note lists: the live URL; who owns each account (Porkbun, Cloudflare, Zoho, Web3Forms, UptimeRobot, GitHub) and where recovery codes are kept; the domain expiry date, the card on file and its expiry; calendar reminders at 60, 30 and 7 days before domain expiry; how to read mail (Zoho webmail or app); the 250 enquiries/month limit; how to request a content change; and the rollback table below.

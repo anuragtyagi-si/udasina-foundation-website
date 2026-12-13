@@ -71,7 +71,7 @@ Confirm Foundation email, phone, address, ANANTA YouTube URL, notification servi
 1. Enable **DNSSEC at Porkbun** with Cloudflare's correct DS records after final DNS setup; verify validation.
 2. Set Cloudflare SSL/TLS **Full (Strict)**, validate the origin certificate and enable **Always Use HTTPS**.
 3. Verify HSTS/all security headers on the final host; every relevant subdomain must support HTTPS before relying on includeSubDomains.
-4. Enable **Bot Fight Mode** where supported by the selected product/plan; test legitimate users/crawlers.
+4. Enable **Bot Fight Mode** only after two days of clean uptime monitoring (see `docs/launch-runbook.md`, section 5), where supported by the selected product/plan; then test legitimate users/crawlers.
 5. Enable registrar account **2FA**, protect recovery and review Cloudflare/GitHub security.
 6. Configure and test **hCaptcha** (Web3Forms' shared sitekey); restrict the public form key to final domains where supported.
 7. **Cloudflare Web Analytics:** off by default. Set `PUBLIC_CF_ANALYTICS_TOKEN` to the real site token at launch; the beacon and its CSP hosts are then added by the build. Avoid duplicate injection through the Cloudflare dashboard.

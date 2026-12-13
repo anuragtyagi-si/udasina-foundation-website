@@ -39,5 +39,5 @@ for(const [directive,extra] of Object.entries(add)){
 // hCaptcha sets inline style attributes on its container; allow attributes only, and only on builds that load it.
 if(captcha) headers=headers.replace(/(style-src [^;]*;)/,"$1 style-src-attr 'unsafe-inline';");
 await writeFile('dist/_headers',headers);
-console.log(`Cloudflare security headers generated with ${hashes.size} CSP hashes; no unsafe-inline; hCaptcha ${captcha?'allowed':'off'}; analytics ${analytics?'allowed':'off'}.`);
+console.log(`Cloudflare security headers generated with ${hashes.size} CSP hashes; ${captcha?"no unsafe-inline in script-src or style-src; style-src-attr 'unsafe-inline' for hCaptcha":'no unsafe-inline'}; hCaptcha ${captcha?'allowed':'off'}; analytics ${analytics?'allowed':'off'}.`);
 await copyFile('dist/sitemap-index.xml','dist/sitemap.xml');
