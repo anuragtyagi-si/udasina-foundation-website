@@ -1,0 +1,8 @@
+/* Loaded only when JavaScript is off: the menu is shown in full, so every nav link stays reachable. */
+@media (max-width:1279.98px){
+.site-banner{position:static!important}
+.header-inner{height:auto!important;flex-wrap:wrap;padding-block:12px}
+.menu-toggle,.research-toggle{display:none!important}
+#main-navigation{display:flex!important;flex-direction:column;align-items:stretch;gap:0;position:static!important;visibility:visible!important;pointer-events:auto!important;width:100%;max-height:none!important;padding:8px 0 0!important;box-shadow:none!important;border:0!important}
+}
+[data-reveal],[data-gold-rule]{opacity:1!important;transform:none!important}

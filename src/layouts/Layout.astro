@@ -43,6 +43,7 @@ const structuredData = {'@context':'https://schema.org','@graph':[
  <link rel="sitemap" href={url('sitemap.xml')}/>
  <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g,'\\u003c')}/>
  <slot name="head"/>
+ <noscript><link rel="stylesheet" href={url('noscript.css')}/></noscript>
 </head><body>
  <a class="skip-link" href="#main">Skip to content</a>
  <header class="site-banner">
