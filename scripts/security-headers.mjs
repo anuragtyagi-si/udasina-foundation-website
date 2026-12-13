@@ -36,6 +36,8 @@ for(const [directive,extra] of Object.entries(add)){
  if(!pattern.test(headers)) throw new Error(`CSP directive ${directive} missing from public/_headers`);
  headers=headers.replace(pattern,(_,value)=>`${directive} ${[...value.split(' ').filter(v=>v&&v!=="'none'"),...extra].join(' ')}`);
 }
+// hCaptcha sets inline style attributes on its container; allow attributes only, and only on builds that load it.
+if(captcha) headers=headers.replace(/(style-src [^;]*;)/,"$1 style-src-attr 'unsafe-inline';");
 await writeFile('dist/_headers',headers);
 console.log(`Cloudflare security headers generated with ${hashes.size} CSP hashes; no unsafe-inline; hCaptcha ${captcha?'allowed':'off'}; analytics ${analytics?'allowed':'off'}.`);
 await copyFile('dist/sitemap-index.xml','dist/sitemap.xml');
