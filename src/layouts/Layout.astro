@@ -19,7 +19,7 @@ interface Props { title: string; description: string; noindex?: boolean; }
 const {title,description,noindex=false}=Astro.props;
 const canonical=new URL(Astro.url.pathname,Astro.site);
 const image=new URL(url('og-image.png'),Astro.site);
-const nav=[['Research','research/'],['ANANTA','ananta/'],['Publications','publications/'],['Products & Services','products-services/'],['About','about/'],['Contact','contact/'],['Get Involved','get-involved/']];
+const nav=[['Research','research/'],['Missions','missions/'],['ANANTA','ananta/'],['Webinars','webinars/'],['Publications','publications/'],['Products & Services','products-services/'],['About','about/'],['Contact','contact/'],['Get Involved','get-involved/']];
 const year=new Date().getFullYear();
 const active=(path:string)=>path ? Astro.url.pathname.startsWith(url(path)) : Astro.url.pathname===url('');
 const current=(path:string)=>Astro.url.pathname===url(path);
@@ -53,7 +53,7 @@ const structuredData = {'@context':'https://schema.org','@graph':[
    <nav id="main-navigation" aria-label="Main navigation">
     {nav.map(([label,path])=>path==='research/' ? <div class="research-nav">
      <a class:list={['nav-link',{'active':active(path)}]} href={url(path)} aria-current={current(path)?'page':undefined}>{label}</a>
-     <button class="research-toggle" aria-expanded="false" aria-controls="research-mega"><Layers size={15} aria-hidden="true"/><span>Initiatives</span><ChevronDown class="toggle-state" size={14} aria-hidden="true"/></button>
+     <button class="research-toggle" aria-expanded="false" aria-controls="research-mega"><Layers size={15} aria-hidden="true"/><span>Pillars</span><ChevronDown class="toggle-state" size={14} aria-hidden="true"/></button>
      <div id="research-mega" class="mega-menu" hidden><div class="container"><div class="mega-grid">{clusters.map(c=><div><a class="mega-title" href={url(`research/#cluster-${c.id}`)}>{c.id} · {c.title}</a>{pillars.filter(p=>p.cluster===c.id).map(p=><a href={pillarUrl(p)}><span>{String(p.number).padStart(2,'0')}</span>{p.title}</a>)}</div>)}</div><a class="mega-all" href={url('research/')}><BookOpen size={17} aria-hidden="true"/>All 13 research pillars</a></div></div>
     </div> : path==='get-involved/' ? <a class:list={['nav-cta',{'active':active(path)}]} href={url(path)} aria-current={current(path)?'page':undefined}><Handshake size={16} stroke-width={1.75} aria-hidden="true"/>{label}</a>
      : <a class:list={['nav-link',{'active':active(path)},{'nav-flagship':path==='ananta/'}]} href={url(path)} aria-current={current(path)?'page':undefined}>{label}</a>)}
@@ -67,8 +67,8 @@ const structuredData = {'@context':'https://schema.org','@graph':[
   <div class="uf-footer-grid">
    <div class="uf-footer-id"><a class="seal-medallion" href={url('')} aria-label="Udasina Foundation home"><img src={url('logo.jpg')} alt="Udasina Foundation seal" width="108" height="108" loading="lazy" decoding="async"/></a><p class="uf-footer-name">UDASINA FOUNDATION</p><p class="uf-footer-motto">Ancient Wisdom • Modern Sciences</p><p class="uf-colophon">An independent interdisciplinary research initiative exploring life, consciousness, health, and planetary regeneration through open scientific inquiry and scholarly dialogue.</p></div>
    <nav aria-labelledby="footer-research"><h2 id="footer-research">Research &amp; Programmes</h2><a href={url('research/')}>Research Overview</a><a href={url('research/#pillars')}>The 13 Research Pillars</a><a href={url('#innovation')}>Research → Innovation</a><a href={url('#health')}>Health &amp; Conscious Living</a><a href={url('#planet')}>Planetary Regeneration</a></nav>
-   <nav aria-labelledby="footer-institution"><h2 id="footer-institution">Platform &amp; Institution</h2><a href={url('ananta/')}>ANANTA Platform</a><a href={url('publications/')}>Publications</a><a href={url('products-services/')}>Products &amp; Services</a><a href={url('about/')}>About the Foundation</a><a href={url('about/#research-integrity')}>Founding Vision &amp; Integrity</a><a href={url('get-involved/')}>Collaborate / Get Involved</a></nav>
-   <nav aria-labelledby="footer-correspondence"><h2 id="footer-correspondence">Correspondence</h2><a href={url('contact/')}>Contact &amp; Enquiries</a><a href={url('get-involved/#contribute-1')}>Research Collaboration</a><a href={url('privacy/')}>Privacy &amp; Terms</a></nav>
+   <nav aria-labelledby="footer-institution"><h2 id="footer-institution">Platform &amp; Institution</h2><a href={url('missions/')}>UDASINA Missions</a><a href={url('ananta/')}>ANANTA Platform</a><a href={url('webinars/')}>Webinar Series</a><a href={url('publications/')}>Publications</a><a href={url('products-services/')}>Products &amp; Services</a><a href={url('about/')}>About the Foundation</a><a href={url('about/#research-integrity')}>Founding Vision &amp; Integrity</a></nav>
+   <nav aria-labelledby="footer-correspondence"><h2 id="footer-correspondence">Correspondence</h2><a href={url('contact/')}>Contact &amp; Enquiries</a><a href={url('get-involved/')}>Collaborate / Get Involved</a><a href={url('get-involved/#contribute-1')}>Research Collaboration</a><a href={url('privacy/')}>Privacy &amp; Terms</a></nav>
   </div>
   <div class="uf-footer-bar"><span>© {year} Udasina Foundation. All rights reserved.</span><span class="uf-footer-tag"><span>Science</span><i aria-hidden="true">•</i><span>Consciousness</span><i aria-hidden="true">•</i><span>Life</span><i aria-hidden="true">•</i><span>Nature</span></span></div>
  </div></footer>

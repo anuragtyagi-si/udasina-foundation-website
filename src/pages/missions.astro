@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Action from '../components/Action.astro';
+import { Sprout, Clock } from '@lucide/astro';
+import { initiatives } from '../data/initiatives';
+import { pillars, pillarUrl, seo, url } from '../data/pillars';
+const abs = (path: string) => new URL(url(path), Astro.site).href;
+const data = {'@context':'https://schema.org','@graph':[
+ {'@type':'CollectionPage','@id':abs('missions/#page'),name:'UDASINA Missions',url:abs('missions/'),isPartOf:{'@id':abs('#website')},about:{'@id':abs('#organisation')}},
+ {'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:abs('')},{'@type':'ListItem',position:2,name:'UDASINA Missions',item:abs('missions/')}]},
+]};
+// Flagship projects the research pillars already name as an Initiative or a Mission, grouped by name.
+const named = [...new Set(pillars.map(p => p.flagshipTitle).filter(t => /Initiative|Mission/.test(t)))]
+ .map(title => ({ title, at: pillars.filter(p => p.flagshipTitle === title) }));
+const nn = (n: number) => String(n).padStart(2, '0');
+---
+<Layout {...seo('Missions')}>
+ <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(data).replace(/</g,'\\u003c')}/>
+ <PageHero eyebrow="KNOWLEDGE IN SERVICE" title="UDASINA Missions" description="Translation of knowledge into human and planetary welfare." plate="regenerationWide"/>
+ <section class="uf-section uf-ivory" id="about-missions"><div class="container uf-updates"><div><p class="uf-eyebrow">THE SECOND DIMENSION</p><h2>From research to welfare</h2></div><div><p class="uf-lead">The proposed application of research-informed knowledge through sustainable innovations, human welfare initiatives, animal stewardship and ecological regeneration.</p><div class="uf-end"><Action href={url('#dimensions')} icon="bookText" variant="text">The Three Fundamental Dimensions</Action></div></div></div></section>
+ <section class="uf-section uf-parchment" id="initiatives"><div class="container">
+  <div class="uf-head"><p class="uf-eyebrow">UDASINA MISSIONS</p><h2>Initiatives</h2><p class="uf-lead">{initiatives.length?'The initiatives under UDASINA Missions.':'The initiatives under UDASINA Missions will be presented here. Details are coming soon.'}</p></div>
+  <ul class="uf-inits">{initiatives.length ? initiatives.map(i => <li class="uf-init"><span class="uf-init-icon"><Sprout size={22} stroke-width={1.5} aria-hidden="true"/></span><h3>{i.name}</h3><p>{i.summary}</p>{i.url && <a class="card-link" href={i.url} rel="noopener"><Sprout size={16} aria-hidden="true"/>About the initiative<span class="sr-only">: {i.name}</span></a>}</li>)
+   : [1, 2, 3].map(n => <li class="uf-init uf-init-soon"><span class="uf-init-icon"><Sprout size={22} stroke-width={1.5} aria-hidden="true"/></span><p class="uf-label">Initiative {nn(n)}</p><h3>To be announced</h3><p>The name and description of this initiative will be added here.</p><span class="uf-chip"><Clock size={14} stroke-width={1.75} aria-hidden="true"/>Details coming soon</span></li>)}</ul>
+  {!initiatives.length && <p class="uf-fine">The cards show how initiatives will be presented. The number of initiatives is not yet fixed.</p>}
+  <div class="uf-init-cta"><p>Enquiries open with the public launch.</p><Action href={url('contact/')} icon="mail" variant="outline">Enquire<span class="sr-only"> about the initiatives</span></Action></div>
+ </div></section>
+ <section class="uf-section uf-ivory" id="in-the-pillars"><div class="container uf-updates"><div><p class="uf-eyebrow">IN THE RESEARCH PILLARS</p><h2>Proposed flagship projects</h2><p>The research pillars name these proposed flagship projects. Each links to its pillar, where its goal and milestones are set out.</p></div>
+  <ul class="uf-ledger-rows uf-named">{named.map(m => <li><a href={`${pillarUrl(m.at[0])}#flagship`}><strong>{m.title}</strong><span>Proposed in {m.at.length > 1 ? 'Pillars' : 'Pillar'} {m.at.map(p => nn(p.number)).join(', ')}: {m.at.map(p => p.title).join('; ')}</span></a></li>)}</ul>
+ </div></section>
+ <section class="uf-section uf-sage" id="take-part"><div class="container uf-updates"><div><p class="uf-eyebrow uf-eyebrow-nature">PARTICIPATION</p><h2>Ways to contribute</h2></div><div><p>The ways the Foundation intends to work with others are set out on the Get Involved page.</p><div class="uf-end"><Action href={url('get-involved/')} icon="users">Ways to Contribute</Action><Action href={url('research/#cluster-C')} icon="sprout" variant="text">Explore Ecological Research</Action></div></div></div></section>
+</Layout>

@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Action from '../components/Action.astro';
+import WebinarListing from '../components/WebinarListing.astro';
+import { webinars } from '../data/webinars';
+import { seo, url } from '../data/pillars';
+const abs = (path: string) => new URL(url(path), Astro.site).href;
+const data = {'@context':'https://schema.org','@graph':[
+ {'@type':'CollectionPage','@id':abs('webinars/#page'),name:'Webinar Series',url:abs('webinars/'),isPartOf:{'@id':abs('#website')},about:{'@id':abs('#organisation')}},
+ {'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:abs('')},{'@type':'ListItem',position:2,name:'Webinar Series',item:abs('webinars/')}]},
+]};
+---
+<Layout {...seo('Webinars')}>
+ <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(data).replace(/</g,'\\u003c')}/>
+ <PageHero eyebrow="DIALOGUE & LEARNING" title="Webinar Series" description={webinars.length?'Online sessions from the Foundation, listed with their topics, dates and speakers.':'A series of online sessions from the Foundation is in preparation. Topics, dates and speakers will be listed on this page once they are confirmed.'} plate="studio"/>
+ <section class="uf-section uf-ivory" id="sessions"><div class="container">
+  <div class="uf-head"><p class="uf-eyebrow">THE SERIES</p><h2>{webinars.length?'Sessions':'Sessions will be listed here'}</h2><p class="uf-lead">{webinars.length?'Each session is listed with its date, topic and speaker.':'Each session will appear with its date, topic and speaker.'}</p></div>
+  <WebinarListing/>
+  {!webinars.length && <p class="uf-fine">The rows show how sessions will be listed. The number of sessions is not yet fixed.</p>}
+ </div></section>
+ <section class="uf-section uf-parchment" id="enquire"><div class="container uf-updates"><div><p class="uf-eyebrow">ENQUIRIES</p><h2>Ask about the Webinar Series</h2></div><div><p>Enquiries open with the public launch.</p><div class="uf-end"><Action href={url('contact/')} icon="mail" variant="outline">Enquire<span class="sr-only"> about the Webinar Series</span></Action><Action href={url('ananta/')} icon="orbit" variant="text">Discover ANANTA</Action></div></div></div></section>
+</Layout>

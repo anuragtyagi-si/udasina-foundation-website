@@ -7,6 +7,7 @@ import Dimensions from '../components/Dimensions.astro';
 import Ecosystem from '../components/Ecosystem.astro';
 import AnantaLedger from '../components/AnantaLedger.astro';
 import AnantaBroadcast from '../components/AnantaBroadcast.astro';
+import WebinarListing from '../components/WebinarListing.astro';
 import { content, pillars, pillarUrl, plain, seo, url } from '../data/pillars';
 import { FlaskConical, ClipboardCheck, Microscope, Building, Stethoscope } from '@lucide/astro';
 import { anantaLive, anantaCopy } from '../data/ananta';
@@ -114,8 +115,17 @@ const pathways = content.categories.slice(0, 3);
   </div>
  </section>
 
+ <section class="uf-section uf-parchment" id="webinars"><div class="container uf-half uf-web-home">
+  <div>
+   <p class="uf-eyebrow" data-reveal><span class="uf-roman">VIII</span>Dialogue &amp; Learning</p><h2 data-reveal>Webinar Series</h2>
+   <p data-reveal>A series of online sessions from the Foundation is in preparation. Topics, dates and speakers will be announced once they are confirmed.</p>
+   <Action href={url('webinars/')} icon="video" variant="outline">View the Webinar Series</Action>
+  </div>
+  <div data-reveal="card"><WebinarListing rows={2} compact/></div>
+ </div></section>
+
  <section class="uf-section uf-ivory uf-collab" id="collaborate"><div class="container">
-  <div class="uf-head uf-head-tight"><p class="uf-eyebrow"><span class="uf-roman">VIII</span>{s[6].eyebrow}</p><h2>Collaborate Across Disciplines</h2><p class="uf-lead">{enquiriesOpen ? 'Bring your expertise to a shared purpose.' : 'The ways the Foundation intends to work with others.'}</p></div>
+  <div class="uf-head uf-head-tight"><p class="uf-eyebrow"><span class="uf-roman">IX</span>{s[6].eyebrow}</p><h2>Collaborate Across Disciplines</h2><p class="uf-lead">{enquiriesOpen ? 'Bring your expertise to a shared purpose.' : 'The ways the Foundation intends to work with others.'}</p></div>
   <div class="uf-pathways">{pathways.map((c, i) => { const Icon = pathwayIcons[i]; return <article class="uf-pathway" data-reveal="card"><Icon size={24} stroke-width={1.5} aria-hidden="true"/><h3>{c.title}</h3><p>{c.subtitle}</p><Action href={url(`get-involved/#contribute-${i + 1}`)} icon={(['handshake','users','mail'] as const)[i]} variant="text">{['Research collaboration','Institutional partnerships','Clinical research'][i]}</Action></article>; })}</div>
   <div class="uf-collab-foot"><div>{s[6].paragraphs.map(p => <p data-reveal>{enquiryCopy(p)}</p>)}<Action href={url('get-involved/')} icon="users">{enquiriesOpen ? 'Get Involved' : 'Ways to contribute'}</Action></div></div>
  </div></section>

@@ -572,3 +572,53 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .flagship .plate img{display:block;width:100%;height:auto}
 @media (min-width:1360px){.flagship-named{padding-inline:64px}}
 @media (max-width:1279.98px){.mega-grid>div>a{display:flex;align-items:center;min-height:44px}.mega-grid>div>a>span{padding-top:0}.mega-grid .mega-title{min-height:44px}.mega-menu .mega-all{min-height:48px}}
+
+/* Improvement round (13 Dec): Webinar Series, Missions initiatives, audit fixes */
+.uf-label{margin:0;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--uf-gold-750)}
+.uf-chip{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid var(--uf-border-strong);border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--uf-ink-secondary);white-space:nowrap;justify-self:start}
+.uf-chip svg{color:var(--uf-gold-750)}
+.uf-fine{margin-top:16px;font-size:14px;line-height:1.6;color:var(--uf-ink-muted)}
+.uf-sessions-frame{background:var(--uf-paper-pure);border:1px solid var(--uf-border-light);border-radius:8px;overflow:hidden;box-shadow:0 12px 32px rgba(2,24,65,.06)}
+.uf-sessions-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:18px 24px;background:var(--uf-navy-950);border-top:2px solid var(--uf-gold-500)}
+.uf-sessions-top p.uf-sessions-title{margin:0;opacity:1;font-family:var(--uf-font-serif);font-size:21px;line-height:1.2;color:var(--uf-ink-dark-primary)}
+.uf-sessions-top p.uf-beacon{margin:0;color:var(--uf-gold-400)}.uf-sessions-top .ananta-beacon{animation:none;opacity:1}
+.uf-sessions{list-style:none;margin:0;padding:0}
+.uf-session{display:grid;gap:14px;padding:22px 24px}
+.uf-session+.uf-session{border-top:1px solid var(--uf-border-light)}
+.uf-session-date{display:flex;flex-direction:column;gap:4px}
+.uf-session-date strong{font-family:var(--uf-font-serif);font-weight:500;font-size:18px;line-height:1.25;color:var(--uf-ink-primary)}
+.uf-session h3{margin-top:4px;font-family:var(--uf-font-serif);font-weight:500;font-size:22px;line-height:1.25}
+.uf-session-summary{margin-top:6px;font-size:15px;line-height:1.6;color:var(--uf-ink-secondary)}
+.uf-session-meta{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;color:var(--uf-ink-secondary)}
+.uf-session-meta li{display:inline-flex;align-items:center;gap:8px}.uf-session-meta svg{color:var(--uf-gold-750);flex:none}
+.uf-session .card-link{min-height:44px;display:inline-flex;align-items:center}
+@media (min-width:768px){
+ .uf-session{grid-template-columns:168px minmax(0,1fr) auto;gap:32px;align-items:center;padding:26px 32px}
+ .uf-sessions-top{padding:20px 32px}
+ .uf-sessions-frame.is-compact .uf-session{grid-template-columns:132px minmax(0,1fr);gap:24px;padding:22px 24px}
+ .uf-sessions-frame.is-compact .uf-sessions-top{padding:18px 24px}
+}
+.uf-web-home .action{margin-top:24px}
+.uf-inits{list-style:none;margin:0;padding:0;display:grid;gap:20px}
+@media (min-width:768px){.uf-inits{grid-template-columns:repeat(3,1fr);gap:24px}}
+.uf-init{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:28px 24px;background:var(--uf-paper-pure);border:1px solid var(--uf-border-light);border-top:3px solid var(--uf-nature-500);border-radius:8px}
+.uf-init-icon{display:grid;place-items:center;width:48px;height:48px;margin-bottom:8px;border-radius:50%;background:var(--uf-nature-100);color:var(--uf-nature-700)}
+.uf-init .uf-label{color:var(--uf-nature-700)}
+.uf-init h3{font-family:var(--uf-font-serif);font-weight:500;font-size:24px;line-height:1.2}
+.uf-init>p:not(.uf-label){font-size:15.5px;line-height:1.6;color:var(--uf-ink-secondary)}
+.uf-init .uf-chip,.uf-init .card-link{margin-top:auto}.uf-init .uf-chip{margin-block:14px 0}
+.uf-init .card-link{min-height:44px;display:inline-flex;align-items:center}
+.uf-init-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;margin-top:32px;padding-top:24px;border-top:1px solid var(--uf-border-strong)}
+.uf-init-cta p{margin:0;font-family:var(--uf-font-serif);font-size:20px;line-height:1.35;color:var(--uf-ink-primary)}
+.uf-named{margin:0}
+.uf-updates h2+p{margin-top:16px}
+/* Audit: 44px targets */
+.uf-eco-seal a{min-height:44px;padding-inline:12px}
+.pillar-hero .breadcrumb a{min-width:44px}
+.subnav-links a{display:inline-flex;align-items:center;min-height:44px}
+@media (min-width:981px){.nav-cta{min-height:44px}#main-navigation>.nav-link{min-width:44px;justify-content:center}}
+/* Audit: the Home ANANTA band stays within the 1882px master at 2x */
+@media (min-width:1024px){.uf-ananta:not(.uf-ananta-page){padding-block:116px}}
+/* Nine header entries stay inside the container from 1280px */
+@media (min-width:1280px){#main-navigation{gap:clamp(12px,calc(3.2vw - 29px),30px)}}
+@media (min-width:1280px) and (max-width:1599.98px){.nav-link{font-size:13px}.nav-cta{padding-inline:14px}}
