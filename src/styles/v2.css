@@ -624,3 +624,24 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 /* Nine header entries stay inside the container from 1280px */
 @media (min-width:1280px){#main-navigation{gap:clamp(12px,calc(3.2vw - 29px),30px)}}
 @media (min-width:1280px) and (max-width:1599.98px){.nav-link{font-size:13px}.nav-cta{padding-inline:14px}}
+/* ANANTA's full name */
+.uf-ananta-of{display:block;margin-top:12px;font-family:var(--uf-font-sans,'Plus Jakarta Sans Variable',sans-serif);font-size:12px;font-weight:600;letter-spacing:.2em;line-height:1.5;text-transform:none;color:var(--uf-gold-400)}
+@media (min-width:1024px){.uf-ananta-of{font-size:14px}}
+/* Contact: ways to reach the Foundation */
+.uf-reach{list-style:none;margin:0;padding:0;display:grid;gap:20px}
+@media (min-width:768px){.uf-reach{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media (min-width:1024px){.uf-reach{gap:24px}}
+.uf-reach-card{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:28px 24px;background:var(--uf-paper-pure);border:1px solid var(--uf-border-light);border-top:3px solid var(--uf-gold-500);border-radius:8px;min-width:0}
+@media (min-width:768px) and (max-width:1023.98px){.uf-reach-card{padding:28px 20px}}
+.uf-reach-icon{display:grid;place-items:center;width:48px;height:48px;margin-bottom:8px;border-radius:50%;background:var(--uf-paper-parchment);color:var(--uf-gold-750)}
+.uf-reach-card h3{font-family:var(--uf-font-serif);font-weight:500;font-size:22px;line-height:1.25;overflow-wrap:anywhere}
+.uf-reach-card h3 a{display:inline-flex;align-items:center;min-height:44px;color:var(--uf-ink-primary);text-decoration:underline;text-decoration-color:var(--uf-gold-500);text-underline-offset:5px}
+.uf-reach-card>p:not(.uf-label){font-size:15.5px;line-height:1.6;color:var(--uf-ink-secondary)}
+.uf-reach-card .action{margin-top:auto}.uf-reach-card>p:not(.uf-label)+.action{margin-block-start:14px}
+.uf-topics{margin-top:48px;padding-top:32px;border-top:1px solid var(--uf-border-strong)}
+.uf-topics ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+@media (min-width:640px){.uf-topics ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}}
+@media (min-width:1024px){.uf-topics ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.uf-topics a{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 16px;background:var(--uf-paper-pure);border:1px solid var(--uf-border-light);border-radius:8px;font-size:14.5px;font-weight:600;line-height:1.35;color:var(--uf-ink-primary);transition:border-color 200ms var(--uf-ease-out)}
+.uf-topics a:hover{border-color:var(--uf-gold-500)}.uf-topics svg{flex:none;color:var(--uf-gold-750)}
+.uf-topics li{margin:0;padding:0}.uf-reach>li,.uf-inits>li,.uf-sessions>li,.uf-session-meta>li,.uf-named>li{margin:0}.uf-session-meta>li{padding:0}
