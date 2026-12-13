@@ -9,7 +9,7 @@ import { enquiriesOpen, enquiryEmail, captchaEnabled, analyticsToken } from '../
  <PageHero eyebrow="PRIVACY &amp; TERMS" title="Privacy Notice" description="What this website collects, why, and what it does not do."/>
  <section class="uf-section uf-ivory"><div class="container uf-legal">
   <h2>Enquiry form</h2>
-  <p>{enquiriesOpen ? 'The enquiry form collects' : 'The enquiry form opens with the Foundation\'s public launch; until then this website collects no personal information. When it opens, it will collect'} your name, your email address and your message, together with the organisation and enquiry category if you choose to give them. The form is delivered through Web3Forms, a form-handling service, which passes your message to the Foundation.</p>
+  <p>{enquiriesOpen ? 'The enquiry form collects' : 'The enquiry form on the Contact page is shown as a preview and is not yet connected: nothing entered in it is sent or stored, and this website collects no personal information. Once it is connected, it will collect'} your name, your email address and your message, together with the organisation and enquiry category if you choose to give them. The form is delivered through Web3Forms, a form-handling service, which passes your message to the Foundation.</p>
   <h2>Why it is collected</h2>
   <p>The only purpose is to respond to your enquiry. Your details are not used for marketing and are not sold or shared for advertising.</p>
   <h2>How long it is kept</h2>
@@ -19,7 +19,7 @@ import { enquiriesOpen, enquiryEmail, captchaEnabled, analyticsToken } from '../
   <h2>Analytics</h2>
   <p>{analyticsToken ? 'This website uses Cloudflare Web Analytics, a privacy-friendly service that counts visits without cookies and without building visitor profiles. Its script is loaded from Cloudflare.' : 'At launch the Foundation intends to use Cloudflare Web Analytics, a privacy-friendly service that counts visits without cookies and without building visitor profiles. It is not active on this version of the website.'}</p>
   <h2>Spam protection</h2>
-  <p>{captchaEnabled ? 'The enquiry form shows an hCaptcha check to prevent automated abuse. Its script is loaded from hCaptcha, which processes the technical data needed to tell people from automated traffic.' : 'When the form opens it may show an hCaptcha check to prevent automated abuse. hCaptcha would then load its own script and process the technical data needed to tell people from automated traffic. It is not active on this version of the website.'}</p>
+  <p>{captchaEnabled ? 'The enquiry form shows an hCaptcha check to prevent automated abuse. Its script is loaded from hCaptcha, which processes the technical data needed to tell people from automated traffic.' : 'Once the form is connected it may show an hCaptcha check to prevent automated abuse. hCaptcha would then load its own script and process the technical data needed to tell people from automated traffic. It is not active on this version of the website.'}</p>
   <h2>Questions and requests</h2>
   <p>{enquiryEmail ? <>To ask about, correct or delete information you have sent, write to the Foundation at <a href={`mailto:${enquiryEmail}`}>{enquiryEmail}</a>.</> : <>To ask about, correct or delete information you have sent, use the Foundation's published enquiry route on the <a href={url('contact/')}>Contact page</a>.</>}</p>
   <h2>Terms of use</h2>

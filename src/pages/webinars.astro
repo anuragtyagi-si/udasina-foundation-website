@@ -4,7 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import Action from '../components/Action.astro';
 import WebinarListing from '../components/WebinarListing.astro';
 import { webinars } from '../data/webinars';
-import { ListOrdered, Target, Stethoscope } from '@lucide/astro';
+import { MonitorPlay, Compass, GraduationCap } from '@lucide/astro';
 import { seo, url } from '../data/pillars';
 const abs = (path: string) => new URL(url(path), Astro.site).href;
 const data = {'@context':'https://schema.org','@graph':[
@@ -14,20 +14,20 @@ const data = {'@context':'https://schema.org','@graph':[
 ---
 <Layout {...seo('Webinars')}>
  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(data).replace(/</g,'\\u003c')}/>
- <PageHero eyebrow="DIALOGUE & LEARNING" title="Webinar Series" description={webinars.length?'Online sessions from the Foundation, listed with their topics, dates and speakers.':'A sequence-based series of online sessions is in preparation: connected sessions, held in order, that take one disease at a time. Details are to be announced.'} plate="collaboration"/>
+ <PageHero eyebrow="DIALOGUE & LEARNING" title="Webinar Series" description={webinars.length?'Online sessions from the Foundation, listed with their topics, dates and speakers.':'A general series of online sessions is in preparation, with Professors, Scientists and doctors invited to contribute. Details are to be announced.'} plate="collaboration"/>
  <section class="uf-section uf-parchment" id="vision"><div class="container">
-  <div class="uf-head"><p class="uf-eyebrow">THE VISION</p><h2>A connected series, one disease at a time</h2><p class="uf-lead">The sessions are intended to explore, as open dialogue and inquiry, how each focus may correlate with spiritual science.</p></div>
+  <div class="uf-head"><p class="uf-eyebrow">THE VISION</p><h2>A general series for education and dialogue</h2><p class="uf-lead">The Webinar Series is planned as a general series of online sessions from the Foundation.</p></div>
   <ul class="uf-inits">
-   <li class="uf-init"><span class="uf-init-icon"><ListOrdered size={22} stroke-width={1.5} aria-hidden="true"/></span><h3>A series in sequence</h3><p>The webinars are planned as a connected series held in sequence, not as isolated one-off sessions.</p></li>
-   <li class="uf-init"><span class="uf-init-icon"><Target size={22} stroke-width={1.5} aria-hidden="true"/></span><h3>One disease at a time</h3><p>Each part of the series is intended to take a single disease as its focus. Cancer has been mentioned only as an example; no focus has been fixed.</p></li>
-   <li class="uf-init"><span class="uf-init-icon"><Stethoscope size={22} stroke-width={1.5} aria-hidden="true"/></span><h3>Practitioners in dialogue</h3><p>The Foundation intends to invite practitioners of homeopathic and allopathic medicine, and of related complementary approaches, to take part.</p></li>
+   <li class="uf-init"><span class="uf-init-icon"><MonitorPlay size={22} stroke-width={1.5} aria-hidden="true"/></span><h3>A series in preparation</h3><p>The webinars are planned as a series of online sessions. Dates are to be announced.</p></li>
+   <li class="uf-init"><span class="uf-init-icon"><Compass size={22} stroke-width={1.5} aria-hidden="true"/></span><h3>General in scope</h3><p>The series is general. Its topics have not been fixed and will be listed on this page once they are confirmed.</p></li>
+   <li class="uf-init"><span class="uf-init-icon"><GraduationCap size={22} stroke-width={1.5} aria-hidden="true"/></span><h3>Invited contributors</h3><p>The Foundation intends to invite Professors, Scientists and doctors to contribute. No speaker has been announced.</p></li>
   </ul>
-  <p class="uf-fine">The series is for education and dialogue. It is not medical advice and makes no claim about the treatment of any disease. Details are to be announced.</p>
+  <p class="uf-fine">The series is for education and dialogue. It is not medical advice. Details are to be announced.</p>
  </div></section>
  <section class="uf-section uf-ivory" id="sessions"><div class="container">
   <div class="uf-head"><p class="uf-eyebrow">THE SERIES</p><h2>{webinars.length?'Sessions':'Sessions will be listed here'}</h2><p class="uf-lead">{webinars.length?'Each session is listed with its date, topic and speaker.':'Each session will appear with its date, topic and speaker.'}</p></div>
   <WebinarListing/>
   {!webinars.length && <p class="uf-fine">The rows show how sessions will be listed. The number of sessions is not yet fixed.</p>}
  </div></section>
- <section class="uf-section uf-parchment" id="enquire"><div class="container uf-updates"><div><p class="uf-eyebrow">ENQUIRIES</p><h2>Ask about the Webinar Series</h2></div><div><p>Enquiries open with the public launch. Practitioners who wish to contribute can find the routes on the Get Involved page.</p><div class="uf-end"><Action href={url('contact/?type=Conferences')} icon="mail" variant="outline">Enquire<span class="sr-only"> about the Webinar Series</span></Action><Action href={url('get-involved/#practitioners')} icon="users" variant="text">Practitioner Pathways</Action><Action href={url('ananta/')} icon="orbit" variant="text">Discover ANANTA</Action></div></div></div></section>
+ <section class="uf-section uf-parchment" id="enquire"><div class="container uf-updates"><div><p class="uf-eyebrow">ENQUIRIES</p><h2>Ask about the Webinar Series</h2></div><div><p>Enquiries open with the public launch. Professors, Scientists and doctors who wish to contribute can find the route on the Get Involved page.</p><div class="uf-end"><Action href={url('contact/?type=Conferences')} icon="mail" variant="outline">Enquire<span class="sr-only"> about the Webinar Series</span></Action><Action href={url('get-involved/#series')} icon="users" variant="text">Contributor Pathways</Action><Action href={url('ananta/')} icon="orbit" variant="text">Discover ANANTA</Action></div></div></div></section>
 </Layout>

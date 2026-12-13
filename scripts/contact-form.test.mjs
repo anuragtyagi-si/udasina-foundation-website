@@ -8,7 +8,7 @@ const source = readFileSync(new URL('../src/pages/contact.astro', import.meta.ur
 const script = source.match(/<script>([\s\S]*?)<\/script>/)[1];
 const code = ts.transpileModule(script, { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText;
 
-function setup(key, fetchResult, captcha = null) {
+function setup(key, fetchResult, captcha = null, backend = 'web3forms') {
   let submit, calls = 0, captchaResets = 0, enabled = false, reset = false, prevented = false;
   const feedback = { hidden: true, textContent: '', focus() {} };
   const label = { textContent: 'Submit Enquiry' };
@@ -21,7 +21,7 @@ function setup(key, fetchResult, captcha = null) {
   };
   const progress = { textContent: '' };
   const form = {
-    action: 'https://api.web3forms.com/submit',
+    action: 'https://api.web3forms.com/submit', dataset: { backend },
     addEventListener(type, fn) { if (type === 'submit') submit = fn; },
     querySelector: selector => selector === '.h-captcha' ? (captcha ? {} : null) : button,
     reset() { reset = true; },
@@ -115,4 +115,14 @@ test('captcha resets after success and after provider rejection', async () => {
   await rejected.submit();
   assert.equal(rejected.captchaResets(), 1);
   assert.match(rejected.feedback.textContent, /could not be submitted/);
+});
+
+test('preview form with no backend never fetches, even if a key-like value is present', async () => {
+  for (const key of [null, 'anything']) {
+    const ui = setup(key, () => { throw Error('must not fetch'); }, null, 'none');
+    await ui.submit();
+    assert.deepEqual(ui.state(), { calls: 0, enabled: true, reset: false, prevented: true });
+    assert.match(ui.feedback.textContent, /not yet connected\. Nothing has been sent/);
+    assert.doesNotMatch(ui.feedback.textContent, /success|thank/i);
+  }
 });

@@ -140,7 +140,7 @@ requested.update([base + 'robots.txt', base + 'sitemap.xml', base + 'favicon.ico
 contact_html = (root / 'contact/index.html').read_text()
 all_html = ''.join(p.read_text() for p in html_files)
 assert 'To be confirmed' not in all_html and 'REPLACE_WITH_WEB3FORMS_KEY' not in all_html
-if '<form' in contact_html:
+if 'name="access_key"' in contact_html:
     # Enquiries open: a verified key was supplied at build time.
     assert 'action="https://api.web3forms.com/submit"' in contact_html
     assert re.search(r'<fieldset[^>]*\bid="enquiry-fields"[^>]*\bdisabled', contact_html)
@@ -150,7 +150,12 @@ else:
     assert "enquiry desk opens with its public launch" in contact_html
     assert 'not open yet' not in all_html.lower()
     # ?type= only preselects an enquiry type on Contact; it opens nothing.
-    assert '<form' not in all_html and not re.search(r'contact/\?(?!type=)', all_html)
+    assert not re.search(r'contact/\?(?!type=)', all_html)
+    # The form is a preview with no backend: no action, no key, no provider host, placeholder mailbox labelled.
+    assert all_html.count('<form') == 1 and 'data-backend="none"' in contact_html
+    assert 'web3forms.com' not in contact_html and 'access_key' not in contact_html and 'mailto:' not in all_html
+    assert re.search(r'<fieldset[^>]*\bid="enquiry-fields"[^>]*\bdisabled', contact_html)
+    assert 'Placeholder — mailbox to be confirmed at launch' in contact_html and 'Nothing you enter here is sent or stored' in contact_html
 
 if args.serve_origin:
     for path in sorted(requested):

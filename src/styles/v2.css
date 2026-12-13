@@ -740,3 +740,7 @@ a,button,summary,label,[role=button]{touch-action:manipulation}
 .action,.nav-cta{position:relative;z-index:1}
 @media (max-width:1279.98px){#main-navigation:not(.is-open){visibility:hidden;pointer-events:none}}
 @media (hover:none){.action:hover,.nav-cta:hover,.uf-cx-card:hover{transform:none}}
+
+/* Contact form preview notice */
+.contact-form .form-preview{margin:0 0 28px;padding:16px 18px;border:1px solid var(--uf-border-gold-light);border-left:3px solid var(--uf-gold-500);border-radius:8px;background:var(--uf-gold-100);font-size:15px;line-height:1.6;color:var(--uf-ink-primary);overflow-wrap:anywhere}
+.contact-form .form-preview strong{display:block;font-weight:700}
