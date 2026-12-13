@@ -26,7 +26,7 @@ const products: { id: string; name: string; text: string; plate: PlateName; posi
    {products.map(p=><article class="uf-offer" id={p.id}>
     <Plate name={p.plate} ratio={[8,9]} position={p.position} sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc((100vw - 96px) / 2), (max-width: 1320px) calc((100vw - 128px) / 3), 411px"/>
     <div class="uf-offer-body"><p class="uf-offer-kind">Upcoming product</p><h3>{p.name}</h3><p>{p.id==='clay-water-bottle'?<>An upcoming clay bottle for storing drinking water, related to the Foundation's water research (<a href={pillarUrl(pillars[2])}>Pillar 03</a>). Details will follow.</>:p.text}</p>
-     <Action href={url('contact/')} icon="mail" variant="outline">Enquire<span class="sr-only"> about the {p.name}</span></Action></div>
+     <Action href={`${url('contact/')}?type=Products`} icon="mail" variant="outline">Enquire<span class="sr-only"> about the {p.name}</span></Action></div>
    </article>)}
    <article class="uf-offer uf-offer-soon"><div class="uf-offer-body"><Sparkles size={24} stroke-width={1.5} aria-hidden="true"/><p class="uf-offer-kind">Coming soon</p><h3>More products in preparation</h3><p>Further products will be added to this page as they are ready.</p></div></article>
   </div>
@@ -37,7 +37,7 @@ const products: { id: string; name: string; text: string; plate: PlateName; posi
   <article class="uf-service uf-dark" id="energy-scan">
    <Plate name="wellness" ratio={[3,2]} sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1320px) calc((100vw - 80px) / 2), 640px"/>
    <div class="uf-service-body"><div><p class="uf-service-place"><MapPin size={16} stroke-width={1.75} aria-hidden="true"/>Delhi NCR</p><h3>Energy Scan (Biowell)</h3></div>
-   <div><p>An Energy Scan session with the Biowell device, envisioned in Delhi NCR as a wellness experience. It is not a medical service or a medical test, and it does not diagnose or treat any condition.</p><p>Session details will be shared when enquiries open.</p><Action href={url('contact/')} icon="mail" variant="gold">Enquire<span class="sr-only"> about the Energy Scan</span></Action></div></div>
+   <div><p>An Energy Scan session with the Biowell device, envisioned in Delhi NCR as a wellness experience. It is not a medical service or a medical test, and it does not diagnose or treat any condition.</p><p>Session details will be shared when enquiries open.</p><Action href={`${url('contact/')}?type=Bio-Well`} icon="mail" variant="gold">Enquire<span class="sr-only"> about the Energy Scan</span></Action></div></div>
   </article>
  </div></section>
 </Layout>

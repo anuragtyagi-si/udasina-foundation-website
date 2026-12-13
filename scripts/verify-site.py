@@ -149,7 +149,8 @@ else:
     # Enquiries closed: stated once, positively; no form anywhere, no CTA into a dead route.
     assert "enquiry desk opens with its public launch" in contact_html
     assert 'not open yet' not in all_html.lower()
-    assert '<form' not in all_html and 'contact/?' not in all_html
+    # ?type= only preselects an enquiry type on Contact; it opens nothing.
+    assert '<form' not in all_html and not re.search(r'contact/\?(?!type=)', all_html)
 
 if args.serve_origin:
     for path in sorted(requested):
