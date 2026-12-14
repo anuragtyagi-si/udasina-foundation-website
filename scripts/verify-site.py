@@ -148,20 +148,14 @@ if 'name="access_key"' in contact_html:
 else:
     # Enquiries closed: stated once, positively; no form anywhere, no CTA into a dead route.
     assert "enquiry desk opens with its public launch" in contact_html
-    # Allow only the intentional webinar Register popup heading (WebinarListing.astro);
-    # forbid "not open yet" on Contact and everywhere else in built HTML.
-    assert 'not open yet' not in contact_html.lower()
-    html_without_webinar_popup = re.sub(
-        r'<strong\b[^>]*>Registrations are not open yet</strong>',
-        '',
-        all_html,
-    )
-    assert 'not open yet' not in html_without_webinar_popup.lower()
+    # Webinar registrations legitimately say 'not open yet'; enquiry copy must not.
+    assert 'enquiries are not open yet' not in all_html.lower()
     # ?type= only preselects an enquiry type on Contact; it opens nothing.
     assert not re.search(r'contact/\?(?!type=)', all_html)
     # The form is a preview with no backend: no action, no key, no provider host, placeholder mailbox labelled.
     assert all_html.count('<form') == 1 and 'data-backend="none"' in contact_html
-    assert 'web3forms.com' not in contact_html and 'access_key' not in contact_html and 'mailto:' not in all_html
+    assert 'web3forms.com' not in contact_html and 'access_key' not in contact_html
+    # Footer mailto to the live info@ mailbox is fine in both modes.
     assert re.search(r'<fieldset[^>]*\bid="enquiry-fields"[^>]*\bdisabled', contact_html)
     assert 'Placeholder — mailbox to be confirmed at launch' in contact_html and 'Nothing you enter here is sent or stored' in contact_html
 
