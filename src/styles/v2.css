@@ -744,3 +744,38 @@ a,button,summary,label,[role=button]{touch-action:manipulation}
 /* Contact form preview notice */
 .contact-form .form-preview{margin:0 0 28px;padding:16px 18px;border:1px solid var(--uf-border-gold-light);border-left:3px solid var(--uf-gold-500);border-radius:8px;background:var(--uf-gold-100);font-size:15px;line-height:1.6;color:var(--uf-ink-primary);overflow-wrap:anywhere}
 .contact-form .form-preview strong{display:block;font-weight:700}
+
+/* 14 Dec 2026 fix round (Anurag preview review) */
+/* Pillar sidebar: stick as ONE unit. Previously every child div was sticky at
+   the same top offset, so Scope/Initiative/Research-integrity overlapped. */
+@media (min-width:981px){
+ .pillar-sidebar{position:sticky;top:calc(var(--header-height) + var(--pillar-nav-height) + 24px);align-self:start}
+ .pillar-sidebar>div{position:static}
+}
+/* Beacon dots: active red/gold glow (Details coming soon + Forthcoming) */
+@keyframes uf-beacon-glow{
+ 0%,100%{background:var(--uf-gold-400);box-shadow:0 0 0 0 rgba(240,184,64,.55),0 0 6px 2px rgba(240,184,64,.75)}
+ 50%{background:#e5484d;box-shadow:0 0 0 6px rgba(229,72,77,0),0 0 11px 3px rgba(229,72,77,.85)}
+}
+.uf-sessions-top .ananta-beacon,.uf-forth-panel .ananta-beacon{animation:uf-beacon-glow 1.6s ease-in-out infinite;opacity:1}
+@media (prefers-reduced-motion:reduce){
+ .uf-sessions-top .ananta-beacon,.uf-forth-panel .ananta-beacon{animation:none;opacity:1;box-shadow:0 0 6px 2px rgba(240,184,64,.75)}
+}
+/* Webinar Register button + not-yet-open popup */
+.uf-register-wrap{position:relative;justify-self:start}
+.uf-register{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:11px 20px;border-radius:999px;border:1px solid var(--uf-navy-950);background:var(--uf-navy-950);color:var(--uf-gold-400);font-size:13px;font-weight:650;letter-spacing:.05em;cursor:pointer;transition:background-color 220ms var(--uf-ease-out),color 220ms var(--uf-ease-out),border-color 220ms var(--uf-ease-out)}
+.uf-register svg{flex:none}
+.uf-register:hover{background:var(--uf-gold-500);border-color:var(--uf-gold-500);color:var(--uf-navy-950)}
+.uf-register[aria-expanded="true"]{background:var(--uf-gold-400);border-color:var(--uf-gold-400);color:var(--uf-navy-950)}
+.uf-register:focus-visible{outline:3px solid var(--uf-gold-400);outline-offset:3px}
+.uf-register-pop{position:absolute;right:0;bottom:calc(100% + 12px);z-index:30;width:min(280px,78vw);padding:16px 18px;border-radius:10px;background:var(--uf-navy-950);border:1px solid rgba(240,184,64,.45);box-shadow:0 16px 40px rgba(2,24,65,.28);color:var(--uf-ink-dark-secondary)}
+.uf-register-pop::after{content:"";position:absolute;right:34px;top:100%;border:7px solid transparent;border-top-color:var(--uf-navy-950)}
+.uf-register-pop strong{display:block;font-family:var(--uf-font-serif);font-size:16px;font-weight:500;color:var(--uf-ink-dark-primary);margin-bottom:5px}
+.uf-register-pop p{margin:0;font-size:13px;line-height:1.6}
+.uf-register-pop[hidden]{display:none}
+@media (max-width:767.98px){.uf-register-pop{right:auto;left:0}.uf-register-pop::after{right:auto;left:34px}}
+/* ANANTA channel slot: integration-ready frame for the future YouTube channel */
+.uf-channel-slot{margin-top:28px;max-width:560px}
+.uf-channel-frame{aspect-ratio:16/9;display:grid;place-items:center;border-radius:10px;background:var(--uf-navy-950);border:1px solid rgba(240,184,64,.4)}
+.uf-channel-play{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:rgba(240,184,64,.14);border:1px solid rgba(240,184,64,.55);color:var(--uf-gold-400)}
+.uf-channel-slot p{margin:14px 0 0;font-size:14px;line-height:1.65;color:var(--uf-ink-secondary)}
