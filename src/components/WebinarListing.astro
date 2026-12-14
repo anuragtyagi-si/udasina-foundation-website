@@ -1,7 +1,7 @@
 ---
 import { Mic, MonitorPlay, CalendarDays, TicketCheck } from '@lucide/astro';
 import { webinars } from '../data/webinars';
-// With no records the listing shows unfilled rows, so the layout is ready and nothing is invented.
+// With no records the listing shows one honest in-preparation statement; nothing is invented.
 interface Props { rows?: number; compact?: boolean }
 const { rows = 3, compact = false } = Astro.props;
 const listed = compact ? webinars.slice(0, rows) : webinars;
@@ -13,9 +13,9 @@ const listed = compact ? webinars.slice(0, rows) : webinars;
    <div class="uf-session-date"><span class="uf-label">Date</span><strong>{w.date}</strong></div>
    <div><h3>{w.title}</h3>{w.summary && <p class="uf-session-summary">{w.summary}</p>}<ul class="uf-session-meta"><li><Mic size={16} stroke-width={1.75} aria-hidden="true"/>{w.speaker}</li><li><MonitorPlay size={16} stroke-width={1.75} aria-hidden="true"/>Online session</li></ul></div>
    {w.url && <a class="card-link" href={w.url} rel="noopener"><CalendarDays size={16} aria-hidden="true"/>Session details<span class="sr-only">: {w.title}</span></a>}
-  </li>) : Array.from({ length: rows }, (_, i) => <li class="uf-session">
-   <div class="uf-session-date"><span class="uf-label">Date</span><strong>To be announced</strong></div>
-   <div><p class="uf-label">Session {String(i + 1).padStart(2, '0')}</p><h3>Topic to be announced</h3><ul class="uf-session-meta"><li><Mic size={16} stroke-width={1.75} aria-hidden="true"/>Speaker to be announced</li><li><MonitorPlay size={16} stroke-width={1.75} aria-hidden="true"/>Online session</li></ul></div>
+  </li>) : <li class="uf-session">
+   <div class="uf-session-date"><span class="uf-label">Series</span><strong>In preparation</strong></div>
+   <div><p class="uf-label">Webinar Series</p><h3>Sessions to be announced</h3><p class="uf-session-summary">The inaugural sessions are being prepared. Dates, topics and speakers will be announced here first.</p><ul class="uf-session-meta"><li><Mic size={16} stroke-width={1.75} aria-hidden="true"/>Invited Professors, Scientists and doctors</li><li><MonitorPlay size={16} stroke-width={1.75} aria-hidden="true"/>Online sessions</li></ul></div>
    {!compact && <div class="uf-register-wrap">
     <button type="button" class="uf-register" aria-expanded="false" aria-haspopup="true"><TicketCheck size={16} stroke-width={1.75} aria-hidden="true"/>Register</button>
     <div class="uf-register-pop" role="status" hidden>
@@ -23,7 +23,7 @@ const listed = compact ? webinars.slice(0, rows) : webinars;
      <p>Webinars are not yet open for registrations. Session dates, topics and speakers will be announced here first.</p>
     </div>
    </div>}
-  </li>)}
+  </li>}
  </ol>
 </div>
 <script>

@@ -19,7 +19,7 @@ const products: { id: string; name: string; text: string; plate: PlateName; posi
 ---
 <Layout {...seo('Products & Services')}>
  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(data).replace(/</g,'\\u003c')}/>
- <PageHero eyebrow="FROM THE FOUNDATION" title="Products & Services" description="Products and a wellness service the Foundation envisions. Details will be added as they are confirmed. Enquiries open with the public launch."/>
+ <PageHero eyebrow="FROM THE FOUNDATION" title="Products & Services" description="Products and a wellness service the Foundation envisions. Details will be added as they are confirmed. Enquiries are open through the contact form."/>
  <section class="uf-section uf-ivory" id="products"><div class="container">
   <div class="uf-head"><p class="uf-eyebrow">PRODUCTS</p><h2>Upcoming products</h2><p class="uf-lead">These products are in the vision stage. Specifications and availability have not been announced.</p></div>
   <div class="uf-offers">
@@ -37,7 +37,7 @@ const products: { id: string; name: string; text: string; plate: PlateName; posi
   <article class="uf-service uf-dark" id="energy-scan">
    <Plate name="wellness" ratio={[3,2]} sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1320px) calc((100vw - 80px) / 2), 640px"/>
    <div class="uf-service-body"><div><p class="uf-service-place"><MapPin size={16} stroke-width={1.75} aria-hidden="true"/>Delhi NCR</p><h3>Energy Scan (Bio-Well)</h3></div>
-   <div><p>An Energy Scan session with the Bio-Well device, envisioned in Delhi NCR as a wellness experience. It is not a medical service or a medical test, and it does not diagnose or treat any condition.</p><p>Session details will be shared when enquiries open.</p><Action href={`${url('contact/')}?type=Bio-Well`} icon="mail" variant="gold">Enquire<span class="sr-only"> about the Energy Scan</span></Action></div></div>
+   <div><p>An Energy Scan session with the Bio-Well device, envisioned in Delhi NCR as a wellness experience. It is not a medical service or a medical test, and it does not diagnose or treat any condition.</p><p>Enquiries are open — session details are shared in response to an enquiry.</p><Action href={`${url('contact/')}?type=Bio-Well`} icon="mail" variant="gold">Enquire<span class="sr-only"> about the Energy Scan</span></Action></div></div>
   </article>
  </div></section>
 </Layout>
