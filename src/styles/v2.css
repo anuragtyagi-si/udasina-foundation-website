@@ -778,3 +778,11 @@ a,button,summary,label,[role=button]{touch-action:manipulation}
 .uf-channel-frame{aspect-ratio:16/9;display:grid;place-items:center;border-radius:10px;background:var(--uf-navy-950);border:1px solid rgba(240,184,64,.4)}
 .uf-channel-play{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:rgba(240,184,64,.14);border:1px solid rgba(240,184,64,.55);color:var(--uf-gold-400)}
 .uf-channel-slot p{margin:14px 0 0;font-size:14px;line-height:1.65;color:var(--uf-ink-secondary)}
+
+/* Responsive hardening: keep layouts inside the viewport when text runs wider than designed (fallback fonts, user text spacing, zoom). */
+.uf-filters{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(8em,calc(50% - 5px))),1fr))}
+.uf-filters button{min-width:0;flex-wrap:wrap;padding-inline:clamp(8px,3.2vw,16px)}
+.uf-init-cta p{min-width:0;overflow-wrap:anywhere}
+@media (max-width:389.98px){.uf-hero .uf-motto{letter-spacing:clamp(.1em,calc(2vw - 5.3px),.14em)}}
+@media (max-width:767px){.pillar-toc summary::after{margin-right:4px}}
+@media (min-width:1280px) and (max-width:1599.98px){.brand{flex-shrink:1;min-width:0}#main-navigation{flex-shrink:0}}
