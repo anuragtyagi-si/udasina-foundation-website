@@ -780,8 +780,8 @@ a,button,summary,label,[role=button]{touch-action:manipulation}
 .uf-channel-slot p{margin:14px 0 0;font-size:14px;line-height:1.65;color:var(--uf-ink-secondary)}
 
 /* Responsive hardening: keep layouts inside the viewport when text runs wider than designed (fallback fonts, user text spacing, zoom). */
-.uf-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
-.uf-filters button{min-width:0;padding-inline:clamp(8px,3.2vw,16px)}
+.uf-filters{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(8em,calc(50% - 5px))),1fr))}
+.uf-filters button{min-width:0;flex-wrap:wrap;padding-inline:clamp(8px,3.2vw,16px)}
 .uf-init-cta p{min-width:0;overflow-wrap:anywhere}
 @media (max-width:389.98px){.uf-hero .uf-motto{letter-spacing:clamp(.1em,calc(2vw - 5.3px),.14em)}}
 @media (max-width:767px){.pillar-toc summary::after{margin-right:4px}}
