@@ -786,3 +786,5 @@ a,button,summary,label,[role=button]{touch-action:manipulation}
 @media (max-width:389.98px){.uf-hero .uf-motto{letter-spacing:clamp(.1em,calc(2vw - 5.3px),.14em)}}
 @media (max-width:767px){.pillar-toc summary::after{margin-right:4px}}
 @media (min-width:1280px) and (max-width:1599.98px){.brand{flex-shrink:1;min-width:0}#main-navigation{flex-shrink:0}}
+/* hCaptcha renders a fixed 302px iframe; scale it to stay inside the form card on phones narrower than 376px. */
+@media (max-width:375.98px){.h-captcha iframe{transform:scale(.8);transform-origin:0 0}}
