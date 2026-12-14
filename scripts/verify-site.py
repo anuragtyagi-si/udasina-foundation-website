@@ -148,7 +148,15 @@ if 'name="access_key"' in contact_html:
 else:
     # Enquiries closed: stated once, positively; no form anywhere, no CTA into a dead route.
     assert "enquiry desk opens with its public launch" in contact_html
-    assert 'not open yet' not in all_html.lower()
+    # Allow only the intentional webinar Register popup heading (WebinarListing.astro);
+    # forbid "not open yet" on Contact and everywhere else in built HTML.
+    assert 'not open yet' not in contact_html.lower()
+    html_without_webinar_popup = re.sub(
+        r'<strong\b[^>]*>Registrations are not open yet</strong>',
+        '',
+        all_html,
+    )
+    assert 'not open yet' not in html_without_webinar_popup.lower()
     # ?type= only preselects an enquiry type on Contact; it opens nothing.
     assert not re.search(r'contact/\?(?!type=)', all_html)
     # The form is a preview with no backend: no action, no key, no provider host, placeholder mailbox labelled.
