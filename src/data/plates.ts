@@ -58,7 +58,7 @@ export const pillarPlates: { name: PlateName; position: string }[] = [
   { name: 'pillar05', position: 'centre' }, { name: 'health', position: 'right' },
   { name: 'food', position: 'centre' }, { name: 'regeneration', position: 'right' },
   { name: 'regeneration', position: 'centre' }, { name: 'pillar10', position: 'centre' },
-  { name: 'regeneration', position: 'bottom' }, { name: 'collaboration', position: 'centre' },
+  { name: 'khad', position: 'centre' }, { name: 'collaboration', position: 'centre' },
   { name: 'pillar13', position: 'centre' },
 ];
 
