@@ -10,7 +10,7 @@ const point = (i: number) => { const a = (-90 + i * 360 / total) * Math.PI / 180
   {pillars.map((_, i) => { const [x, y] = point(i); return <line x1="550" y1="350" x2={x.toFixed(1)} y2={y.toFixed(1)}/>; })}
  </svg>
  <div class="uf-eco-seal">
-  <img src={url('logo.jpg')} width="96" height="96" alt="" loading="lazy" decoding="async"/>
+  <img src={url('logo-324.webp')} srcset={`${url('logo-108.webp')} 108w, ${url('logo-216.webp')} 216w, ${url('logo-324.webp')} 324w, ${url('logo-432.webp')} 432w`} sizes="96px" width="96" height="96" alt="" loading="lazy" decoding="async"/>
   <strong>Udasina Foundation</strong>
   <a href={url('research/')}>13 Research Pillars</a>
   <a href={url('ananta/')}>ANANTA <span aria-hidden="true">∞</span></a>
