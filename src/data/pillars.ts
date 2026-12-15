@@ -97,7 +97,7 @@ export const pillars = content.pillars.map((p, i) => {
     milestones: ['Define research questions and an evaluation protocol.', 'Undertake the proposed investigation, subject to resources and relevant approvals.', 'Evaluate findings, limitations and potential societal relevance.'],
     outputs: [
       { type: 'Research protocol', title: 'Study design and evaluation framework', status: 'Planned', year: null },
-      { type: 'Research communication', title: p.flagshipTitle, status: 'Proposed', year: null },
+      ...(p.flagshipTitle ? [{ type: 'Research communication', title: p.flagshipTitle, status: 'Proposed', year: null }] : []),
       { type: 'Educational playlist', title: p.playlist, status: 'Coming soon', year: null },
     ],
     relatedPillars: cluster.members.filter(n => n !== p.number),

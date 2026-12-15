@@ -14,13 +14,13 @@ const data = {'@context':'https://schema.org','@graph':[
 ---
 <Layout {...seo('Webinars')}>
  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(data).replace(/</g,'\\u003c')}/>
- <PageHero eyebrow="DIALOGUE & LEARNING" title="Webinar Series" description={webinars.length?'Online sessions from the Foundation, listed with their topics, dates and speakers.':'A general series of online sessions is in preparation, with Professors, Scientists and doctors invited to contribute. Details are to be announced.'} plate="collaboration"/>
+ <PageHero eyebrow="DIALOGUE & LEARNING" title="Webinar Series" description={webinars.length?'Online sessions from the Foundation, listed with their topics, dates and speakers.':'A general series of online sessions is in preparation, with Professors, Scientists and doctors to be invited to contribute. Details are to be announced.'} plate="collaboration"/>
  <section class="uf-section uf-parchment" id="vision"><div class="container">
   <div class="uf-head"><p class="uf-eyebrow">THE VISION</p><h2>A general series for education and dialogue</h2><p class="uf-lead">The Webinar Series is planned as a general series of online sessions from the Foundation.</p></div>
   <ul class="uf-inits">
    <li class="uf-init"><span class="uf-init-icon"><MonitorPlay size={22} stroke-width={1.5} aria-hidden="true"/></span><h3>A series in preparation</h3><p>The webinars are planned as a series of online sessions. Dates are to be announced.</p></li>
    <li class="uf-init"><span class="uf-init-icon"><Compass size={22} stroke-width={1.5} aria-hidden="true"/></span><h3>General in scope</h3><p>The series is general. Its topics have not been fixed and will be listed on this page once they are confirmed.</p></li>
-   <li class="uf-init"><span class="uf-init-icon"><GraduationCap size={22} stroke-width={1.5} aria-hidden="true"/></span><h3>Invited contributors</h3><p>The Foundation intends to invite Professors, Scientists and doctors to contribute. No speaker has been announced.</p></li>
+   <li class="uf-init"><span class="uf-init-icon"><GraduationCap size={22} stroke-width={1.5} aria-hidden="true"/></span><h3>Contributors to be invited</h3><p>The Foundation intends to invite Professors, Scientists and doctors to contribute. No speaker has been confirmed or announced.</p></li>
   </ul>
   <p class="uf-fine">The series is for education and dialogue. It is not medical advice. Details are to be announced.</p>
  </div></section>
