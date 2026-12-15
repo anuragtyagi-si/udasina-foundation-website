@@ -49,7 +49,7 @@ const structuredData = {'@context':'https://schema.org','@graph':[
  <header class="site-banner">
  <div class="site-header">
   <div class="container header-inner">
-   <a class="brand" href={url('')} aria-label="UDASINA FOUNDATION home"><img src={url('logo.jpg')} alt="Udasina Foundation seal" width="64" height="64"/><i class="brand-rule" aria-hidden="true"></i><span class="brand-text"><span class="brand-name">UDASINA FOUNDATION</span><span class="brand-motto"><span class="sr-only"> — </span>Ancient Wisdom • Modern Sciences</span></span></a>
+   <a class="brand" href={url('')} aria-label="UDASINA FOUNDATION home"><img src={url('logo.jpg')} alt="Udasina Foundation seal" width="84" height="84"/><i class="brand-rule" aria-hidden="true"></i><span class="brand-text"><span class="brand-name">UDASINA FOUNDATION</span><span class="brand-legal"><span class="sr-only"> — </span>Private section 8 company limited by Guarantee without shares</span></span></a>
    <button class="menu-toggle" aria-expanded="false" aria-controls="main-navigation"><Menu class="menu-open" size={23} aria-hidden="true"/><X class="menu-close" size={23} aria-hidden="true"/><span>Menu</span></button>
    <nav id="main-navigation" aria-label="Main navigation">
     {nav.map(([label,path])=>path==='research/' ? <div class="research-nav">
@@ -79,7 +79,7 @@ const structuredData = {'@context':'https://schema.org','@graph':[
   const toggle=document.querySelector<HTMLButtonElement>('.research-toggle');
   const mega=document.querySelector<HTMLElement>('#research-mega');
   const research=document.querySelector('.research-nav');
-  const mobile=window.matchMedia('(max-width: 1279.98px)');
+  const mobile=window.matchMedia('(max-width: 1399.98px)');
   let previousMobile=mobile.matches;
   let breakpointFocus:HTMLElement|null=null;
   // CSS may blur a disappearing control before the media-query callback runs.
