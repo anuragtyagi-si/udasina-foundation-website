@@ -88,6 +88,7 @@ const pillarAllowlist = pillars.map(p => ({ slug: p.slug, number: String(p.numbe
   else if(match){el.classList.add('is-picked');el.querySelector<HTMLElement>('.uf-etype-picked')?.removeAttribute('hidden');}
  }
  const message=document.querySelector<HTMLTextAreaElement>('#message');
+ const pillarMessagePrefix=matchedPillar?`Perspective on Research Pillar ${matchedPillar.number} — ${matchedPillar.title}:`:'';
  if(matchedPillar){
   const label=`Pillar ${matchedPillar.number} — ${matchedPillar.title}`;
   if(pillarInput)pillarInput.value=`${label} (${matchedPillar.slug})`;
@@ -95,7 +96,7 @@ const pillarAllowlist = pillars.map(p => ({ slug: p.slug, number: String(p.numbe
   pillarContext?.removeAttribute('hidden');
   if(pillarHeroTitle)pillarHeroTitle.textContent=label;
   pillarHeroContext?.removeAttribute('hidden');
-  if(message&&!message.value)message.value=`Perspective on Research ${label}:\n\n`;
+  if(message&&!message.value)message.value=`${pillarMessagePrefix}\n\n`;
  }
  syncSubject();
  form?.addEventListener('reset',()=>requestAnimationFrame(syncSubject));
@@ -107,6 +108,8 @@ const pillarAllowlist = pillars.map(p => ({ slug: p.slug, number: String(p.numbe
   const data=new FormData(form);
   const show=(text:string)=>{feedback.textContent=text;feedback.hidden=false;feedback.focus();};
   if(form.dataset?.backend==='none'||!data.get('access_key')||data.get('access_key')==='REPLACE_WITH_WEB3FORMS_KEY'){show('This form is not yet connected. Nothing has been sent and nothing has been stored. Please return when the Foundation publishes its verified contact details.');return;}
+  const submittedMessage=String(data.get('message')??'').trim();
+  if(pillarMessagePrefix&&(!submittedMessage||submittedMessage===pillarMessagePrefix)){show('Please share your perspective before submitting.');return;}
   const captcha=form.querySelector('.h-captcha');
   if(captcha&&!data.get('h-captcha-response')){show('Please complete the verification check before submitting.');return;}
   const resetCaptcha=()=>{if(captcha)(window as {hcaptcha?:{reset:()=>void}}).hcaptcha?.reset();};

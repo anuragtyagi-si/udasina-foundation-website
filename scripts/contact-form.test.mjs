@@ -76,7 +76,7 @@ function setup(key, fetchResult, captcha = null, backend = 'web3forms', { search
       querySelectorAll: selector => selector === '[data-enquiry-type]' ? radios : [],
     },
     window: { location: { search }, hcaptcha: { reset() { captchaResets++; } } }, URLSearchParams,
-    FormData: class { get(name) { return name === 'access_key' ? key : name === 'h-captcha-response' ? (captcha?.token ?? null) : null; } },
+    FormData: class { get(name) { return name === 'access_key' ? key : name === 'h-captcha-response' ? (captcha?.token ?? null) : name === 'message' ? message.value : null; } },
     fetch: async (url, options) => {
       calls++;
       assert.equal(url, form.action);
@@ -212,4 +212,16 @@ test('invalid, unknown, or XSS ?pillar= values are safely ignored with zero refl
     assert.equal(ui.message.value, '');
     assert.equal(ui.subject.value, 'Udasina Foundation — Website enquiry');
   }
+});
+
+test('open pillar enquiry blocks submission when message only contains the prefilled heading', async () => {
+  const ui = setup('verified-public-test-key', () => ({ ok: true, json: async () => ({ success: true }) }), null, 'web3forms', { search: '?pillar=bio-circularity' });
+  await ui.submit();
+  assert.equal(ui.state().calls, 0);
+  assert.equal(ui.feedback.hidden, false);
+  assert.match(ui.feedback.textContent, /Please share your perspective/);
+  ui.message.value += 'Looking forward to sharing empirical notes on circular bioprocessing.';
+  await ui.submit();
+  assert.equal(ui.state().calls, 1);
+  assert.equal(ui.state().reset, true);
 });
