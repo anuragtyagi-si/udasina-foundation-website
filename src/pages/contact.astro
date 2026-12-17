@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
-import { content,seo,url } from '../data/pillars';
+import { content,pillars,seo,url } from '../data/pillars';
 import Action from '../components/Action.astro';
 import { Send,ChevronDown } from '@lucide/astro';
 import { accessKey,enquiriesOpen,captchaEnabled,hcaptchaSiteKey,enquiryEmail,plannedEnquiryEmail,placeholderEmailLabel } from '../data/enquiries';
@@ -16,10 +16,12 @@ const topicIcons=[Microscope,Building,Stethoscope,GraduationCap,BookOpen,Handsha
 // Public Web3Forms access keys identify the destination inbox, not a private API token.
 // The closed-state description lives in content.json; the open-state one applies once a key is set.
 const contactSeo = { ...seo('Contact'), description: enquiriesOpen ? 'Contact Udasina Foundation for research enquiries, institutional collaboration and expressions of interest — through the enquiry form or info@udasinafoundation.org.' : seo('Contact').description };
+const pillarAllowlist = pillars.map(p => ({ slug: p.slug, number: String(p.number).padStart(2, '0'), title: p.title }));
 ---
 <Layout {...contactSeo}>
  <PageHero eyebrow="CONNECT WITH THE FOUNDATION" title="Correspondence" description={enquiriesOpen?'For research enquiries, institutional collaboration, educational initiatives, funding discussions or expressions of interest, please use the form below.':"The Foundation's enquiry desk opens with its public launch."} plate="collaboration">
   {enquiryEmail&&<p class="uf-hero-mail"><Mail size={18} aria-hidden="true"/><span>Write to the Foundation at <a href={`mailto:${enquiryEmail}`}>{enquiryEmail}</a>.</span></p>}
+  <div class="uf-pillar-hero-ctx" id="pillar-hero-context" role="status" hidden><span class="uf-pillar-hero-label">Selected research pillar</span><strong id="pillar-hero-title"></strong><a href="#enquiry-form" class="uf-pillar-hero-jump">Go to enquiry form</a></div>
   <div class="link-row uf-cx-hero-actions"><Action href={url('get-involved/')} icon="users" variant="gold">Get Involved</Action>{!enquiriesOpen&&<Action href={url('research/')} icon="compass" variant="light">Explore Our Research</Action>}</div>
  </PageHero>
  <section class="uf-section uf-ivory uf-cx" id="reach"><div class="container">
@@ -39,7 +41,7 @@ const contactSeo = { ...seo('Contact'), description: enquiriesOpen ? 'Contact Ud
   <div class="uf-topics"><p class="uf-eyebrow uf-cx-band-eyebrow">WHO THE DESK IS FOR</p><ul>{content.categories.map((c,i)=>{const Icon=topicIcons[i];return <li><a href={`${url('get-involved/')}#contribute-${i+1}`}><Icon size={18} stroke-width={1.6} aria-hidden="true"/><span>{c.enquiryCategory}</span></a></li>})}</ul></div>
  </div></section>
  <section class="section" id="form"><div class="container contact-open">
- <form class="contact-form" action={enquiriesOpen?'https://api.web3forms.com/submit':undefined} method="POST" id="enquiry-form" data-backend={enquiriesOpen?'web3forms':'none'}><h2>{enquiriesOpen?'Send an Enquiry':'Enquiry Form'}</h2>{enquiriesOpen?<input type="hidden" name="access_key" value={accessKey}/>:<p class="form-notice form-preview"><strong>Form preview: not yet connected.</strong> This form cannot send messages yet. Nothing you enter here is sent or stored. The mailbox {plannedEnquiryEmail} is a placeholder, to be confirmed at launch.</p>}<input type="hidden" name="subject" id="enquiry-subject" value="Udasina Foundation — Website enquiry"/><input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" aria-hidden="true"/><!-- Keep controls disabled without JS, so the placeholder can never be posted natively. -->
+ <form class="contact-form" action={enquiriesOpen?'https://api.web3forms.com/submit':undefined} method="POST" id="enquiry-form" data-backend={enquiriesOpen?'web3forms':'none'} data-pillars={JSON.stringify(pillarAllowlist)}><h2>{enquiriesOpen?'Send an Enquiry':'Enquiry Form'}</h2>{enquiriesOpen?<input type="hidden" name="access_key" value={accessKey}/>:<p class="form-notice form-preview"><strong>Form preview: not yet connected.</strong> This form cannot send messages yet. Nothing you enter here is sent or stored. The mailbox {plannedEnquiryEmail} is a placeholder, to be confirmed at launch.</p>}<div class="pillar-context" id="pillar-context" role="region" aria-label="Selected research pillar" hidden><p class="pillar-context-eyebrow">RESEARCH PILLAR PERSPECTIVE</p><p class="pillar-context-title" id="pillar-context-title"></p><p class="pillar-context-note">{enquiriesOpen?'Your perspective will be associated with this research pillar.':'Selected pillar context — prefilled in the form preview below.'}</p></div><input type="hidden" name="subject" id="enquiry-subject" value="Udasina Foundation — Website enquiry"/><input type="hidden" name="pillar" id="enquiry-pillar" value=""/><input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" aria-hidden="true"/><!-- Keep controls disabled without JS, so the placeholder can never be posted natively. -->
  <fieldset id="enquiry-fields" disabled><legend class="sr-only">Your enquiry</legend><fieldset class="etype-group"><legend>Enquiry type <span>(required)</span></legend><div class="etype-options">{enquiryTypes.map((t,i)=>{const Icon=typeIcons[i];return <label class="etype-option"><input type="radio" name="enquiry_type" value={t.label} data-enquiry-type={t.id} required/><Icon size={20} stroke-width={1.6} aria-hidden="true"/><span>{t.label}</span></label>})}</div><p class="etype-help">Enquiry only. The site takes no orders, payments or donations. The Bio-Well Energy Scan is a wellness experience, not a medical service.</p></fieldset><div class="form-fields"><div class="field"><label for="name">Name <span>(required)</span></label><input name="name" id="name" autocomplete="name" placeholder="Your full name" required maxlength="150"/></div><div class="field"><label for="email">Email <span>(required)</span></label><input type="email" name="email" id="email" autocomplete="email" placeholder="Your email address" required maxlength="254"/></div><div class="field field-full"><label for="organisation">Organisation <span>(optional)</span></label><input name="organisation" id="organisation" autocomplete="organization" placeholder="Organisation or institution" maxlength="200"/></div><div class="field field-full"><label for="category">Category <span>(required)</span></label><div class="category-select"><select name="category" id="category" required><option value="">Select your enquiry category</option>{content.categories.map(c=><option value={c.enquiryCategory}>{c.enquiryCategory}</option>)}</select><span class="category-value" aria-hidden="true">Select your enquiry category</span><ChevronDown class="category-chevron" size={18} aria-hidden="true"/></div></div><div class="field field-full"><label for="message">Message <span>(required)</span></label><textarea name="message" id="message" placeholder="Describe your enquiry or area of interest" required rows="6" maxlength="5000"></textarea></div></div>{captchaEnabled&&<div class="h-captcha" data-captcha="true" data-sitekey={hcaptchaSiteKey}></div>}<div class="form-bottom">{enquiriesOpen?<p>By submitting, you agree that your name, email and message are sent through Web3Forms to the Foundation so it can respond, as set out in the <a href={url('privacy/')}>privacy notice</a>. Please do not include sensitive medical information.</p>:<p>This form is a preview. Pressing the button sends nothing. See the <a href={url('privacy/')}>privacy notice</a>.</p>}<button type="submit" class="action action-primary"><Send size={17} aria-hidden="true"/><span>Submit Enquiry</span></button></div></fieldset><div class="form-feedback" id="form-feedback" role="status" tabindex="-1" hidden></div><noscript><p class="form-notice">JavaScript is required to submit an enquiry.</p></noscript></form></div></section>
  {captchaEnabled&&<script is:inline src="https://js.hcaptcha.com/1/api.js" async defer></script>}
  <p id="submission-status" class="sr-only" role="status" aria-atomic="true"></p>
@@ -56,21 +58,47 @@ const contactSeo = { ...seo('Contact'), description: enquiriesOpen ? 'Contact Ud
  showCategory();
  category?.addEventListener('change',showCategory);
  form?.addEventListener('reset',()=>requestAnimationFrame(showCategory));
+ // ?pillar= validates against the 13-pillar allowlist (slug or legacy 1–13) with no raw reflection.
+ type PillarMeta={slug:string;number:string;title:string};
+ let pillarAllowlist:PillarMeta[]=[];
+ try{
+  const rawList=form?.dataset?.pillars;
+  if(rawList){
+   const parsed=JSON.parse(rawList);
+   if(Array.isArray(parsed))pillarAllowlist=parsed.filter((x):x is PillarMeta=>typeof x?.slug==='string'&&typeof x?.number==='string'&&typeof x?.title==='string');
+  }
+ }catch{pillarAllowlist=[];}
+ const rawPillar=params.get('pillar')?.trim().toLowerCase()??'';
+ const matchedPillar=rawPillar?pillarAllowlist.find(p=>p.slug===rawPillar||(/^([1-9]|1[0-3])$/.test(rawPillar)&&p.number===rawPillar.padStart(2,'0')))??null:null;
+ const pillarInput=document.querySelector<HTMLInputElement>('#enquiry-pillar');
+ const pillarContext=document.querySelector<HTMLElement>('#pillar-context');
+ const pillarContextTitle=document.querySelector<HTMLElement>('#pillar-context-title');
+ const pillarHeroContext=document.querySelector<HTMLElement>('#pillar-hero-context');
+ const pillarHeroTitle=document.querySelector<HTMLElement>('#pillar-hero-title');
  // ?type= preselects the enquiry type; the email subject is prefixed with it, e.g. "[Products] …".
  const wanted=params.get('type')?.toLowerCase();
  const typed=[...(document.querySelectorAll?.<HTMLElement>('[data-enquiry-type]')??[])];
  const subject=document.querySelector<HTMLInputElement>('#enquiry-subject');
  const baseSubject=subject?.value??'';
- const syncSubject=()=>{const picked=typed.find(el=>el instanceof HTMLInputElement&&el.checked) as HTMLInputElement|undefined;if(subject)subject.value=picked?`[${picked.value}] ${baseSubject}`:baseSubject;};
+ const pillarSubject=matchedPillar?`Udasina Foundation — Perspective on Pillar ${matchedPillar.number}: ${matchedPillar.title}`:baseSubject;
+ const syncSubject=()=>{const picked=typed.find(el=>el instanceof HTMLInputElement&&el.checked) as HTMLInputElement|undefined;const currentBase=pillarInput?.value?pillarSubject:baseSubject;if(subject)subject.value=picked?`[${picked.value}] ${currentBase}`:currentBase;};
  for(const el of typed){
   const match=wanted!==undefined&&el.dataset.enquiryType?.toLowerCase()===wanted;
   if(el instanceof HTMLInputElement){if(match)el.checked=true;el.addEventListener('change',syncSubject);}
   else if(match){el.classList.add('is-picked');el.querySelector<HTMLElement>('.uf-etype-picked')?.removeAttribute('hidden');}
  }
+ const message=document.querySelector<HTMLTextAreaElement>('#message');
+ if(matchedPillar){
+  const label=`Pillar ${matchedPillar.number} — ${matchedPillar.title}`;
+  if(pillarInput)pillarInput.value=`${label} (${matchedPillar.slug})`;
+  if(pillarContextTitle)pillarContextTitle.textContent=label;
+  pillarContext?.removeAttribute('hidden');
+  if(pillarHeroTitle)pillarHeroTitle.textContent=label;
+  pillarHeroContext?.removeAttribute('hidden');
+  if(message&&!message.value)message.value=`Perspective on Research ${label}:\n\n`;
+ }
  syncSubject();
  form?.addEventListener('reset',()=>requestAnimationFrame(syncSubject));
- const message=document.querySelector<HTMLTextAreaElement>('#message');
- const pillar=params.get('pillar');if(message&&pillar&&/^([1-9]|1[0-3])$/.test(pillar))message.value=`I would like to enquire about Research Pillar ${pillar}.\n\n`;
  form?.addEventListener('submit',async event=>{
   event.preventDefault();
   if(submitting)return;

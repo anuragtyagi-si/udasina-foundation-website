@@ -150,14 +150,30 @@ else:
     assert "enquiry desk opens with its public launch" in contact_html
     # Webinar registrations legitimately say 'not open yet'; enquiry copy must not.
     assert 'enquiries are not open yet' not in all_html.lower()
-    # ?type= only preselects an enquiry type on Contact; it opens nothing.
-    assert not re.search(r'contact/\?(?!type=)', all_html)
+    # ?type= and ?pillar= only preselect/prefill context on Contact; they open nothing.
+    assert not re.search(r'contact/\?(?!(?:type|pillar)=)', all_html)
     # The form is a preview with no backend: no action, no key, no provider host, placeholder mailbox labelled.
     assert all_html.count('<form') == 1 and 'data-backend="none"' in contact_html
     assert 'web3forms.com' not in contact_html and 'access_key' not in contact_html
     # Footer mailto to the live info@ mailbox is fine in both modes.
     assert re.search(r'<fieldset[^>]*\bid="enquiry-fields"[^>]*\bdisabled', contact_html)
     assert 'Placeholder — mailbox to be confirmed at launch' in contact_html and 'Nothing you enter here is sent or stored' in contact_html
+
+# All 13 pillar pages must carry the per-pillar "Join the Scholarly Dialogue" section linking to contact/?pillar=<slug>.
+import unicodedata
+content_pillars = json.loads(Path('src/data/content.json').read_text())['pillars']
+assert len(content_pillars) == 13, f'Expected 13 pillars; found {len(content_pillars)}'
+for p in content_pillars:
+    slug = re.sub(r'\s+', '-', re.sub(r'[^a-z0-9 -]', '', re.sub(r'&', 'and', re.sub(r'[–—]', '-', unicodedata.normalize('NFKD', p['title'].lower())))))
+    nn = f"{p['number']:02d}"
+    pillar_html = (root / 'research' / slug / 'index.html').read_text()
+    assert 'Join the Scholarly Dialogue' in pillar_html, f'Missing dialogue heading on Pillar {nn}'
+    assert 'Scholars, practitioners and curious minds from every background are welcome to share their perspective on this pillar.' in pillar_html, f'Missing verbatim supporting line on Pillar {nn}'
+    assert 'Share Your Thoughts' in pillar_html, f'Missing CTA text on Pillar {nn}'
+    assert f'Pillar {nn} — {p["title"]}' in pillar_html or f'Pillar {nn} — {p["title"].replace("&", "&amp;")}' in pillar_html, f'Missing pillar context on Pillar {nn}'
+    expected_href = f'href="{base}contact/?pillar={slug}"'
+    assert expected_href in pillar_html, f'Missing {expected_href} on Pillar {nn}'
+assert 'id="flagship"' not in (root / 'research/consciousness-resonance-and-bioinformation/index.html').read_text(), 'Pillar 01 must not have a flagship section'
 
 if args.serve_origin:
     for path in sorted(requested):

@@ -3,7 +3,6 @@ import Layout from '../../layouts/Layout.astro';
 import Action from '../../components/Action.astro';
 import { ananta, anantaLive, anantaState } from '../../data/ananta';
 import { BookOpen, List, Play } from '@lucide/astro';
-import { enquiriesOpen } from '../../data/enquiries';
 import {pillars,pillarUrl,roleLabel,seo,url} from '../../data/pillars';
 import Plate from '../../components/Plate.astro';
 import { pillarPlates } from '../../data/plates';
@@ -21,7 +20,7 @@ const related=pillars.filter(x=>(p.relatedPillars as readonly number[]).includes
 // DRAFT: supplementary evaluation and AI principles below are proposals, not adopted policies.
 const frontier=[1,3,4,6,13].includes(p.number);
 const hasFlagship=Boolean(p.flagshipTitle && p.flagship);
-const toc=[['Research brief','brief'],['Research focus','focus'],...(hasFlagship?[['Flagship project','flagship']]:[]),['Status & outputs','status'],['Related pillars','related']];
+const toc=[['Research brief','brief'],['Research focus','focus'],...(hasFlagship?[['Flagship project','flagship']]:[]),['Status & outputs','status'],['Scholarly dialogue','dialogue'],['Related pillars','related']];
 const breadcrumbs={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[
  {'@type':'ListItem',position:1,name:'Home',item:new URL(url(''),Astro.site).href},
  {'@type':'ListItem',position:2,name:'Research Pillars',item:new URL(url('research/'),Astro.site).href},
@@ -45,9 +44,9 @@ const breadcrumbs={'@context':'https://schema.org','@type':'BreadcrumbList',item
  <section id="status"><p class="eyebrow">STATUS</p><h2>Status &amp; planned outputs</h2><ul class="uf-output-list">{p.outputs.filter(o=>o.type!=='Educational playlist').map(o=><li><span>{o.type}</span>{o.title}</li>)}
   <li><span>People</span>Research lead, affiliations and oversight to be announced</li>
   <li id="watch"><span>ANANTA</span>{p.playlist} {playlistLive?<a class="card-link" href={ananta.playlistUrls[p.number]!}><Play size={16} aria-hidden="true"/>Watch playlist</a>:<a class="card-link" href={url('ananta/#topics')}><BookOpen size={16} aria-hidden="true"/>Preview planned topics</a>}</li></ul></section>
+ <section id="dialogue" class="pillar-dialogue" aria-labelledby="dialogue-heading"><div class="pillar-dialogue-card"><div class="pillar-dialogue-copy"><p class="pillar-dialogue-eyebrow">Pillar {nn} — {p.title}</p><h2 id="dialogue-heading">Join the Scholarly Dialogue</h2><p class="pillar-dialogue-lead">Scholars, practitioners and curious minds from every background are welcome to share their perspective on this pillar.</p></div><div class="pillar-dialogue-action"><Action href={url(`contact/?pillar=${p.slug}`)} icon="message" variant="gold" size="lg">Share Your Thoughts</Action></div></div></section>
  <section id="related"><p class="eyebrow">CONNECTED INQUIRY</p><h2>Related research pillars</h2><div class="related-list">{related.map(r=><a href={pillarUrl(r)}><span>{String(r.number).padStart(2,'0')}</span>{r.title}</a>)}</div></section></div></div>
  <nav class="container pillar-prev-next" aria-label="Previous and next research pillars">{[-1,1].map((delta)=>{const next=pillars[(p.number-1+delta+pillars.length)%pillars.length];return <a href={pillarUrl(next)}><BookOpen size={18} aria-hidden="true"/>{delta<0?'Previous':'Next'} Pillar — {String(next.number).padStart(2,'0')} {next.title}</a>})}</nav>
- <section class="pillar-collaborate"><div class="container">{enquiriesOpen?<><div><h2>Contribute to the inquiry.</h2><p>Express your interest in research, knowledge exchange or institutional collaboration.</p></div><Action href={url(`contact/?pillar=${p.number}`)} icon="handshake" variant="primary">Collaborate With Us</Action></>:<><div><h2>Collaborate on this pillar</h2></div><Action href={url('get-involved/')} icon="users" variant="outline">Get Involved</Action></>}</div></section>
 </Layout>
 <script>
  const toc=document.querySelector<HTMLDetailsElement>('.pillar-toc');

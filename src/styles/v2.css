@@ -794,3 +794,30 @@ a,button,summary,label,[role=button]{touch-action:manipulation}
 @media (min-width:1400px) and (max-width:1599.98px){.brand{flex-shrink:0}#main-navigation{flex-shrink:0}}
 /* hCaptcha renders a fixed 302px iframe; scale it to stay inside the form card on phones narrower than 376px. */
 @media (max-width:375.98px){.h-captcha iframe{transform:scale(.8);transform-origin:0 0}}
+
+/* Per-pillar "Join the Scholarly Dialogue" section */
+.pillar-dialogue{scroll-margin-top:calc(var(--header-height) + var(--pillar-nav-height,56px) + 24px)}
+.pillar-dialogue-card{display:flex;flex-direction:column;align-items:flex-start;gap:24px;padding:clamp(24px,4vw,44px);border-radius:var(--uf-radius-card);background:var(--uf-navy-950);border:1px solid var(--uf-border-gold-dark);border-top:2px solid var(--uf-gold-500);box-shadow:var(--uf-shadow-card-hover)}
+.pillar-dialogue-copy{min-width:0;max-width:56ch}
+.pillar-content .pillar-dialogue-eyebrow{margin:0 0 10px;font-family:var(--uf-font-sans);font-size:var(--uf-text-eyebrow);font-weight:600;letter-spacing:var(--uf-tracking-eyebrow);text-transform:uppercase;color:var(--uf-gold-400);overflow-wrap:anywhere}
+.pillar-content .pillar-dialogue-card h2{margin:0;font-family:var(--uf-font-serif);font-size:var(--uf-text-h2);font-weight:500;line-height:var(--uf-leading-h2);letter-spacing:var(--uf-tracking-heading);color:var(--uf-ink-dark-primary);text-wrap:balance}
+.pillar-content .pillar-dialogue-lead{margin:14px 0 0;font-size:var(--uf-text-body);line-height:var(--uf-leading-body);color:var(--uf-ink-dark-secondary);overflow-wrap:anywhere}
+.pillar-dialogue-action{flex-shrink:0;width:100%}
+.pillar-dialogue-action .action{min-height:48px;width:100%;justify-content:center}
+.pillar-dialogue-action .action:focus-visible{outline:3px solid var(--uf-gold-400);outline-offset:3px}
+@media (min-width:640px){.pillar-dialogue-action{width:auto}.pillar-dialogue-action .action{width:auto}}
+@media (min-width:860px){.pillar-dialogue-card{flex-direction:row;align-items:center;justify-content:space-between;gap:36px}}
+@media (prefers-reduced-motion:reduce){.pillar-dialogue-action .action{transition:none;transform:none}}
+
+/* Contact page ?pillar= context banner (hero + form) */
+.uf-pillar-hero-ctx[hidden],.pillar-context[hidden]{display:none}
+.uf-pillar-hero-ctx{margin-top:22px;padding:14px 18px;max-width:620px;border-radius:var(--uf-radius-card);background:var(--uf-navy-900);border:1px solid var(--uf-border-gold-medallion);border-left:3px solid var(--uf-gold-500);display:flex;flex-direction:column;align-items:flex-start;gap:4px;overflow-wrap:anywhere}
+.uf-pillar-hero-label{font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--uf-gold-400)}
+.uf-pillar-hero-ctx strong{font-family:var(--uf-font-serif);font-size:clamp(18px,2.2vw,21px);font-weight:500;line-height:1.3;color:var(--uf-ink-dark-primary)}
+.uf-pillar-hero-jump{display:inline-flex;align-items:center;min-height:44px;margin-top:2px;font-size:14px;font-weight:600;color:var(--uf-gold-400);text-decoration:underline;text-underline-offset:4px}
+.uf-pillar-hero-jump:hover{color:var(--uf-ink-dark-primary)}
+.uf-pillar-hero-jump:focus-visible{outline:3px solid var(--uf-gold-400);outline-offset:3px;border-radius:4px}
+.pillar-context{margin:0 0 24px;padding:16px 20px;border:1px solid var(--uf-border-nature-horizon);border-left:3px solid var(--uf-nature-500);border-radius:var(--uf-radius-card);background:var(--uf-nature-50);color:var(--uf-ink-primary);overflow-wrap:anywhere}
+.pillar-context-eyebrow{margin:0 0 4px;font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--uf-nature-700)}
+.pillar-context-title{margin:0;font-family:var(--uf-font-serif);font-size:clamp(18px,2vw,21px);font-weight:500;line-height:1.3;color:var(--uf-ink-primary)}
+.pillar-context-note{margin:6px 0 0;font-size:14.5px;line-height:1.55;color:var(--uf-ink-secondary)}

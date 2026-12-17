@@ -1,6 +1,6 @@
 ---
-import { Microscope, Play, Mail, Users, BookOpen, BookOpenText, Layers, Leaf, Send, Bell, BellRing, Tv, ShieldCheck, List, Compass, Orbit, LayoutGrid, FlaskConical, HeartPulse, Sprout, Handshake, House, Video } from '@lucide/astro';
-const icons = {research:Microscope,play:Play,mail:Mail,users:Users,book:BookOpen,bookText:BookOpenText,layers:Layers,leaf:Leaf,send:Send,bell:Bell,bellRing:BellRing,tv:Tv,shield:ShieldCheck,list:List,compass:Compass,orbit:Orbit,grid:LayoutGrid,flask:FlaskConical,heart:HeartPulse,sprout:Sprout,handshake:Handshake,home:House,video:Video};
+import { Microscope, Play, Mail, Users, BookOpen, BookOpenText, Layers, Leaf, Send, Bell, BellRing, Tv, ShieldCheck, List, Compass, Orbit, LayoutGrid, FlaskConical, HeartPulse, Sprout, Handshake, House, Video, MessageSquare } from '@lucide/astro';
+const icons = {research:Microscope,play:Play,mail:Mail,users:Users,book:BookOpen,bookText:BookOpenText,layers:Layers,leaf:Leaf,send:Send,bell:Bell,bellRing:BellRing,tv:Tv,shield:ShieldCheck,list:List,compass:Compass,orbit:Orbit,grid:LayoutGrid,flask:FlaskConical,heart:HeartPulse,sprout:Sprout,handshake:Handshake,home:House,video:Video,message:MessageSquare};
 interface Props { href: string; icon?: keyof typeof icons; variant?: 'primary'|'outline'|'light'|'text'|'gold'|'ghost'; size?: 'sm'|'md'|'lg'; }
 const { href, icon = 'research', variant = 'primary', size = 'md' } = Astro.props;
 const Icon = icons[icon];
