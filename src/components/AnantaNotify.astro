@@ -24,7 +24,7 @@ const captcha=ready && hcaptchaSiteKey!==null;
  {anantaLive && ananta.channelUrl ? <a href={ananta.channelUrl} class="action action-outline"><Tv size={18} aria-hidden="true"/>Subscribe on YouTube</a> : <p class="caption">Official YouTube Channel — Coming Soon. The verified channel link will appear here at launch.</p>}
  <a class="card-link" href={url('contact/')}><Mail size={16} aria-hidden="true"/>View contact information</a></div>
 </div></section>}
-{captcha&&<script is:inline src="https://js.hcaptcha.com/1/api.js" async defer></script>}
+{captcha&&<script is:inline src="https://web3forms.com/client/script.js" async defer></script>}
 <script>
  const form=document.querySelector<HTMLFormElement>('#ananta-notify');
  form?.addEventListener('submit',async event=>{
