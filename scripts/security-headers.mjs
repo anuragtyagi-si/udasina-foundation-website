@@ -22,11 +22,11 @@ await scan('dist');
 const read=p=>readFile(p,'utf8').catch(()=>'');
 const [anantaHtml,contactHtml,homeHtml]=await Promise.all(['dist/ananta/index.html','dist/contact/index.html','dist/index.html'].map(read));
 const video=anantaHtml.includes('data-video='); // privacy-enhanced click-to-load iframe, live builds only
-const captcha=[contactHtml,anantaHtml].some(h=>h.includes('js.hcaptcha.com'));
+const captcha=[contactHtml,anantaHtml].some(h=>h.includes('h-captcha'));
 const analytics=homeHtml.includes('static.cloudflareinsights.com');
 const HCAPTCHA='https://hcaptcha.com https://*.hcaptcha.com';
 const add={'script-src':[...hashes],'style-src':[],'connect-src':[],'frame-src':[]};
-if(captcha) for(const d of Object.keys(add)) add[d].push(HCAPTCHA);
+if(captcha){for(const d of Object.keys(add)) add[d].push(HCAPTCHA);add['script-src'].push('https://web3forms.com');}
 if(analytics){add['script-src'].push('https://static.cloudflareinsights.com');add['connect-src'].push('https://cloudflareinsights.com');}
 if(video) add['frame-src'].push('https://www.youtube-nocookie.com');
 let headers=await readFile('public/_headers','utf8');
